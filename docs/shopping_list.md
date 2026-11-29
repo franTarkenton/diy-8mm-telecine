@@ -4,7 +4,7 @@ This shopping list covers every component in [PROJECT_SPEC.md](../PROJECT_SPEC.m
 
 Vendors are ordered by preference: **Canadian Distributors first → AliExpress → Amazon.ca / Other**.
 
-> **Estimated Total Budget (CAD, before shipping & tax):** **~\$385 – \$585 CAD** *(or **~\$300 – \$455 CAD** if you already own an external USB 3.0 SSD)*.
+> **Estimated Total Budget (CAD, before shipping & tax):** **~\$400 – \$606 CAD** *(or **~\$315 – \$476 CAD** if you already own an external USB 3.0 SSD)*.
 
 ---
 
@@ -42,7 +42,7 @@ Standard 8mm frames are tiny (4.5 mm × 3.3 mm). A fixed 35mm C-mount CCTV lens 
 | **28BYJ-48 5V Stepper Motor + ULN2003 Driver Board** | Buy the **5V** version bundled with the green/blue **ULN2003** breakout board. Buying a 2-pack or 5-pack is cheap and gives you a spare. | **Canadian:** [BC Robotics (motor SKU `ROB-004`)](https://bc-robotics.com/?s=stepper+motor+5v) · [X2 Robotics](https://www.x2robotics.ca/)<br>**AliExpress:** [28BYJ-48 + ULN2003](https://www.aliexpress.com/wholesale?SearchText=28BYJ-48+ULN2003+5V+stepper+motor)<br>**Amazon.ca:** [28BYJ-48 + ULN2003 kit](https://www.amazon.ca/s?k=28BYJ-48+ULN2003+stepper+motor+driver) | \$5 – \$15 |
 | **Female-to-Female DuPont Jumper Wires (20cm, 40-pin ribbon)** | You need 6 wires for the ULN2003 (`IN1–IN4`, `5V`, `GND`). Peel off what you need from a 40-pin ribbon. | **Canadian:** [BC Robotics](https://bc-robotics.com/?s=dupont+jumper+wires) · [Elmwood Electronics](https://elmwoodelectronics.ca/search?q=female+to+female+jumper+wires) · [Universal-Solder](https://universal-solder.ca/?s=dupont+jumper+wires)<br>**AliExpress:** [Female-to-Female DuPont](https://www.aliexpress.com/wholesale?SearchText=female+to+female+dupont+jumper+wires+20cm) | \$4 – \$8 |
 | **Dedicated 5V Motor Power Adapter (Recommended)** | Keeps motor noise off the Pi's 5V rail while writing to the USB 3.0 SSD. Easiest solderless setup: a **5V 2A barrel power supply** + **DC barrel-to-screw-terminal adapter** + **Male-to-Female DuPont wires** (or a 5V MB102 breadboard power module). | **Canadian:** [BC Robotics](https://bc-robotics.com/?s=5v+power+supply) · [Elmwood Electronics](https://elmwoodelectronics.ca/search?q=breadboard+power+supply)<br>**Amazon.ca:** [MB102 5V breadboard power module](https://www.amazon.ca/s?k=MB102+breadboard+power+supply+5V) | \$8 – \$15 |
-| **28BYJ-48 (5mm Double-D) to LEGO Technic Axle Coupler** | *Important catch:* The 28BYJ-48 has a 5mm metal shaft with two flat sides, while LEGO Technic uses a cross-axle. Grab a 5mm-to-Technic coupler (or 3D-print one) so it connects cleanly to your worm gear! | **AliExpress:** [5mm to Technic axle coupler](https://www.aliexpress.com/wholesale?SearchText=28BYJ-48+lego+technic+coupler)<br>**Alternative:** Local library 3D printer (free/cheap STL on Printables/Thingiverse: *"28BYJ-48 LEGO Technic adapter"*) | \$2 – \$8 |
+| **5mm × 5mm Flexible Aluminum Shaft Coupler** *(for 28BYJ-48 to Step 16 `10L` axle)* | Clamps directly onto both the `5.0 mm` 28BYJ-48 flat motor shaft and the `4.8 mm` LEGO `10L` cross-axle while flexing to absorb slight alignment error. **DIY hardware-store alternative (~$1):** push `~25 mm` of **`3/16"` (`4.8 mm`) ID clear vinyl tubing** over both shafts and cinch 2 small zip-ties. | **Canadian:** [BC Robotics](https://bc-robotics.com/?s=5mm+shaft+coupler)<br>**Amazon.ca:** [5mm to 5mm flexible shaft coupler](https://www.amazon.ca/s?k=5mm+to+5mm+flexible+shaft+coupler)<br>**AliExpress:** [5mm to 5mm flexible shaft coupler](https://www.aliexpress.com/wholesale?SearchText=5mm+to+5mm+flexible+shaft+coupler) | \$3 – \$8 |
 | **Section 3 Subtotal** | | | **\$19 – \$46** |
 
 ---
@@ -68,20 +68,22 @@ Each 12.3 MP 12-bit DNG frame is ~18–24 MB (~70–90 GB per 50-foot / 3,600-fr
 
 ---
 
-## 6. Mechanical Frame (Compatible LEGO Technic Parts)
+## 6. Mechanical Frame (Exact Verified LEGO / Compatible Technic Parts)
 
-You have two great ways to source the Technic structure:
-- **Option A — Lowest cost (AliExpress):** Order a bulk Technic liftarm/gear/pin kit + a few specific part packs (2–3 weeks shipping to Canada).
-- **Option B — Exact parts, fast Canadian shipping (BrickLink):** Create a wanted list on [BrickLink.com](https://www.bricklink.com/) and filter stores by **Seller Country: Canada**.
+Our `48×48` engineering CAD ([cad/telecine_flatbed.ldr](../cad/telecine_flatbed.ldr) & [docs/telecine_lego_booklet.pdf](telecine_lego_booklet.pdf)) is verified for **zero brick collisions, full 7-inch (400 ft) horizontal reel clearance, a precision 1.6 mm smooth SNOT film gate, dual-wall worm-axle support, and only 1× `5×7` Technic Frame (`64179`)**.
 
-| Component | Specific Parts / Specs | Where to Buy | Est. CAD |
+You have two ways to source the Technic structure:
+- **Option A — Exact part-by-part match, fast Canadian shipping (BrickLink):** Create a wanted list on [BrickLink.com](https://www.bricklink.com/) using the exact part numbers below and filter stores by **Seller Country: Canada**. *(For a complete piece-by-piece count by color, see [docs/lego_build_guide.md](lego_build_guide.md).)*
+- **Option B — Lowest cost bulk + singles (AliExpress):** Order a bulk Technic liftarm/brick kit plus the specific `48×48` baseplate, smooth `58090`/`55982` rollers, and SNOT gate parts (`87087`/`4070`).
+
+| Component | Exact Verified LEGO Parts & Qty | Where to Buy | Est. CAD |
 | :--- | :--- | :--- | :--- |
-| **Baseplate (32×32 or 48×48)** | Rigid flat foundation to keep camera, gate, and reel towers aligned. | **AliExpress:** [48×48 Baseplate](https://www.aliexpress.com/wholesale?SearchText=48x48+baseplate+building+blocks)<br>**Amazon.ca:** [32×32 / 48×48 Baseplate](https://www.amazon.ca/s?k=48x48+baseplate+compatible) | \$8 – \$15 |
-| **Technic Liftarms, Beams, Axles, Pins & Bushings Kit** | Used for A-frame reel towers, camera cradle, and roller frame. Note: Standard LEGO axles are 4.8 mm; wrap a thin layer of tape or use Technic bushings/spacers to snugly center **8mm (5/16") Standard 8mm reel hubs**. | **AliExpress:** [Technic Liftarms/Axles/Pins Bulk Kit](https://www.aliexpress.com/wholesale?SearchText=technic+liftarm+beam+axle+bushing+bulk+kit) | \$15 – \$25 |
-| **Worm Gear + 24-Tooth Gear Pack** | Gives a self-locking 24:1 reduction from the 28BYJ-48 stepper to the film drive roller. | **AliExpress:** [Technic Worm Gear + 24T Gear](https://www.aliexpress.com/wholesale?SearchText=technic+worm+gear+24+tooth+gear+pack)<br>**BrickLink (CA):** Search part `4716` (Worm Gear) & `3648` (24T Gear) | \$4 – \$8 |
-| **Soft Rubber Rollers / Technic Tires (2×) + Silicone Rubber Bands** | Two small smooth-tread Technic tires (e.g., ~14mm–24mm diameter) act as gentle pinch rollers; a thin rubber band acts as the slip-clutch drive to the take-up reel. | **AliExpress:** [Technic Small Smooth Tires + Wheels](https://www.aliexpress.com/wholesale?SearchText=technic+small+rubber+tire+wheel+pack) | \$5 – \$10 |
-| **Black Bricks & Smooth Studless Tiles (1×4, 1×6, 2×4)** | Black bricks build the light-tight lens tunnel and aperture mask; **smooth studless tiles** form the scratch-free film gate channel. | **AliExpress:** [Black Bricks & Smooth Tiles Bulk](https://www.aliexpress.com/wholesale?SearchText=black+smooth+tiles+bricks+compatible+bulk)<br>**BrickLink (CA):** Filter by Color: Black, Category: Tile & Brick | \$10 – \$18 |
-| **Section 6 Subtotal** | | | **\$42 – \$76** |
+| **`48×48` Baseplate (`4186`)** | `1× 4186` (`38.4 × 38.4 cm` — required for full 3"/5"/7" 8mm reel clearance around the gate & drive!) | **BrickLink (CA)** / **Amazon.ca:** [48×48 Baseplate](https://www.amazon.ca/s?k=48x48+baseplate+compatible) | \$10 – \$16 |
+| **Core Technic Frame, Axles, Gears & Pulleys** | **`1× 64179`** (`5×7` Frame — *only 1 needed!*), `1× 4716` (2L Worm Gear), `1× 3648` (24T Gear), `2× 4185` (Pulleys), `4× 3737` (10L Axles), `1× 3705` (4L Axle), `7× 3713` (1L Bush), `4× 2780` (Black Pins), `1× 3673` (Gray Frictionless Pin), `1× 32524` (`1×7` Liftarm) | **BrickLink (CA):** Search exact IDs (`64179`, `4716`, `3648`, `3737`, etc.)<br>**AliExpress:** Technic gear/axle/pin pack | \$15 – \$25 |
+| **Technic Bricks & Bearing Plates** | `2× 3703` (`1×16` Optical Bench Rails), `6× 3894` (`1×6` Gearbox Walls), `6× 3738` (`2×8` Technic Plates w/ Holes) | **BrickLink (CA)** / **AliExpress** | \$10 – \$18 |
+| **Smooth Flat-Profile Pinch Rollers (2×)** | `2× 58090` (Smooth-Edge `30.4×14 VR` Rubber Tires) + `2× 55982` (`14×18` Axle-Hole Wheel Rims) + thin `#16` silicone rubber bands | **BrickLink (CA):** `58090` + `55982` | \$4 – \$8 |
+| **Precision 1.6 mm SNOT Film Gate + Black Light Tunnel** | **SNOT Gate:** `2× 87087`, `2× 4070`, `10× 3024`, `4× 3070b`, `2× 2431` (All Black)<br>**Pedestals & 32 mm Tunnel:** `25× 3001` (`24×` Black, `1×` Dark Gray), `40× 3010` (Black `1×4`), `12× 3003` (`2×2` Gray), `9× 3004` (`1×2` Gray), `6× 3795` (Black `2×6` Plate), `11× 3020` (`8×` Black, `2×` Light Gray, `1×` Blue `2×4` Plate) | **BrickLink (CA):** Filter by Color: Black + Light/Dark Bluish Gray<br>**AliExpress:** Black bricks/plates + SNOT bricks | \$18 – \$30 |
+| **Section 6 Subtotal** | *(Total mechanical structure: 166 real LEGO pieces + 2 acrylic diffuser stand-in slots)* | | **\$57 – \$97** |
 
 ---
 
@@ -94,9 +96,9 @@ You have two great ways to source the Technic structure:
 | 3. Motion Control & Solderless Wiring | \$19 | \$46 |
 | 4. Illumination & Diffuser | \$35 | \$60 |
 | 5. External USB 3.0 SSD (500GB – 1TB) | \$85 | \$130 |
-| 6. Mechanical Frame (Technic Parts) | \$42 | \$76 |
-| **Grand Total** | **\$385** | **\$585** |
-| *Grand Total (if you already own an SSD)* | *\$300* | *\$455* |
+| 6. Mechanical Frame (Exact Verified Technic Parts) | \$57 | \$97 |
+| **Grand Total** | **\$400** | **\$606** |
+| *Grand Total (if you already own an SSD)* | *\$315* | *\$476* |
 
 ---
 

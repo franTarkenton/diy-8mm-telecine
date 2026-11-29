@@ -1,0 +1,266 @@
+0 DIY Flatbed Standard 8mm Telecine Scanner (Stud-Aligned, Max 4 pcs/step)
+0 Name: telecine_flatbed.ldr
+0 Author: DIY 8mm Telecine Project
+0 !LDRAW_ORG Unofficial_Model
+0 !LPUB PAGE SIZE GLOBAL 11.0 8.5
+0 !LPUB PAGE ORIENTATION GLOBAL LANDSCAPE
+0 !LPUB PAGE BACKGROUND GLOBAL COLOR "#E6F1FB"
+0 !LPUB PLI BACKGROUND GLOBAL COLOR "#FFFFFF"
+0 !LPUB PLI BORDER GLOBAL ROUND #2563EB 0.035 10 MARGINS 0.08 0.08
+0 !LPUB ASSEM CAMERA_ANGLES GLOBAL 35 45
+0 !LPUB ASSEM MODEL_SCALE GLOBAL 0.72
+
+0 // STEP 1 (Bag 1 · Foundation): Place Baseplate & West–East Optical Rails [3 pcs]
+1 71 0 0 0 1 0 0 0 1 0 0 0 1 3811.dat
+1 72 20 -24 -70 1 0 0 0 1 0 0 0 1 3703.dat
+1 72 20 -24 70 1 0 0 0 1 0 0 0 1 3703.dat
+0 STEP
+
+0 // STEP 2 (Bag 1 · Foundation): Add North–South Film Path Side Rails (Zero Overlap) [2 pcs]
+1 72 -110 -24 0 0 0 1 0 1 0 -1 0 0 3894.dat
+1 72 10 -24 0 0 0 1 0 1 0 -1 0 0 3894.dat
+0 STEP
+
+0 // STEP 3 (Bag 1 · Foundation): Supply Reel Pedestal — Base & Lower Bearing Plate [3 pcs]
+1 71 -160 -24 -220 1 0 0 0 1 0 0 0 1 3003.dat
+1 71 -40 -24 -220 1 0 0 0 1 0 0 0 1 3003.dat
+1 72 -100 -32 -220 1 0 0 0 1 0 0 0 1 3738.dat
+0 STEP
+
+0 // STEP 4 (Bag 1 · Foundation): Supply Reel Pedestal — Riser Columns [4 pcs]
+1 71 -160 -56 -220 1 0 0 0 1 0 0 0 1 3003.dat
+1 71 -40 -56 -220 1 0 0 0 1 0 0 0 1 3003.dat
+1 71 -160 -80 -220 1 0 0 0 1 0 0 0 1 3003.dat
+1 71 -40 -80 -220 1 0 0 0 1 0 0 0 1 3003.dat
+0 STEP
+
+0 // STEP 5 (Bag 1 · Foundation): Supply Reel Pedestal — Top Bearing & Vertical Axle [3 pcs]
+1 72 -100 -88 -220 1 0 0 0 1 0 0 0 1 3738.dat
+1 0 -100 -100 -220 0 -1 0 1 0 0 0 0 1 3737.dat
+1 71 -100 -94 -220 1 0 0 0 0 -1 0 1 0 3713.dat
+0 STEP
+
+0 // STEP 6 (Bag 1 · Foundation): Seat the Flat Supply Reel (North) [3 pcs]
+1 1 -100 -100 -220 1 0 0 0 0 -1 0 1 0 3649.dat
+1 72 -100 -112 -220 1 0 0 0 0 -1 0 1 0 4185.dat
+1 1 -100 -124 -220 1 0 0 0 0 -1 0 1 0 3649.dat
+0 STEP
+
+0 // STEP 7 (Bag 1 · Foundation): Take-Up Reel Pedestal — Base & Lower Bearing Plate [3 pcs]
+1 71 -160 -24 260 1 0 0 0 1 0 0 0 1 3003.dat
+1 71 -40 -24 260 1 0 0 0 1 0 0 0 1 3003.dat
+1 72 -100 -32 260 1 0 0 0 1 0 0 0 1 3738.dat
+0 STEP
+
+0 // STEP 8 (Bag 1 · Foundation): Take-Up Reel Pedestal — Riser Columns [4 pcs]
+1 71 -160 -56 260 1 0 0 0 1 0 0 0 1 3003.dat
+1 71 -40 -56 260 1 0 0 0 1 0 0 0 1 3003.dat
+1 71 -160 -80 260 1 0 0 0 1 0 0 0 1 3003.dat
+1 71 -40 -80 260 1 0 0 0 1 0 0 0 1 3003.dat
+0 STEP
+
+0 // STEP 9 (Bag 1 · Foundation): Take-Up Pedestal — Top Bearing, Axle & Bottom Pulley [4 pcs]
+1 72 -100 -88 260 1 0 0 0 1 0 0 0 1 3738.dat
+1 0 -100 -100 260 0 -1 0 1 0 0 0 0 1 3737.dat
+1 14 -100 -16 260 1 0 0 0 0 -1 0 1 0 4185.dat
+1 71 -100 -94 260 1 0 0 0 0 -1 0 1 0 3713.dat
+0 STEP
+
+0 // STEP 10 (Bag 1 · Foundation): Seat the Flat Take-Up Reel (South) [3 pcs]
+1 2 -100 -100 260 1 0 0 0 0 -1 0 1 0 3649.dat
+1 72 -100 -112 260 1 0 0 0 0 -1 0 1 0 4185.dat
+1 2 -100 -124 260 1 0 0 0 0 -1 0 1 0 3649.dat
+0 STEP
+
+0 // STEP 11 (Bag 2 · Film Drive): Build Flanking West & East 1×6 Technic Walls (2 Layers High) [4 pcs]
+1 72 -70 -24 160 0 0 1 0 1 0 -1 0 0 3894.dat
+1 72 50 -24 160 0 0 1 0 1 0 -1 0 0 3894.dat
+1 72 -70 -48 160 0 0 1 0 1 0 -1 0 0 3894.dat
+1 72 50 -48 160 0 0 1 0 1 0 -1 0 0 3894.dat
+0 STEP
+
+0 // STEP 12 (Bag 2 · Film Drive): Insert 4× Horizontal Black Friction Pins [4 pcs]
+1 0 -60 -38 120 1 0 0 0 1 0 0 0 1 2780.dat
+1 0 -60 -38 200 1 0 0 0 1 0 0 0 1 2780.dat
+1 0 40 -38 120 1 0 0 0 1 0 0 0 1 2780.dat
+1 0 40 -38 200 1 0 0 0 1 0 0 0 1 2780.dat
+0 STEP
+
+0 // STEP 13 (Bag 2 · Film Drive): Side-Pin Your Single 5×7 Frame & Add Layer-3 Bearing Walls [3 pcs]
+1 72 -10 -38 160 1 0 0 0 1 0 0 0 1 64179.dat
+1 72 -70 -72 160 0 0 1 0 1 0 -1 0 0 3894.dat
+1 72 50 -72 160 0 0 1 0 1 0 -1 0 0 3894.dat
+0 STEP
+
+0 // STEP 14 (Bag 2 · Film Drive): Add East Outer Column for 100% End-Supported Top Bearing [3 pcs]
+1 71 70 -24 140 0 0 1 0 1 0 -1 0 0 3004.dat
+1 71 70 -48 140 0 0 1 0 1 0 -1 0 0 3004.dat
+1 71 70 -72 140 0 0 1 0 1 0 -1 0 0 3004.dat
+0 STEP
+
+0 // STEP 15 (Bag 2 · Film Drive): Install End-Supported 2×8 Bearing Plate, Shaft, 24T Gear & Pulley [4 pcs]
+1 72 0 -80 140 1 0 0 0 1 0 0 0 1 3738.dat
+1 0 0 -100 140 0 -1 0 1 0 0 0 0 1 3737.dat
+1 14 0 -16 140 1 0 0 0 0 -1 0 1 0 4185.dat
+1 72 0 -62 140 1 0 0 0 0 -1 0 1 0 3648.dat
+0 STEP
+
+0 // STEP 16 (Bag 2 · Film Drive): Mount the Flat Driven Rubber Pinch Roller [2 pcs]
+1 71 0 -112 140 1 0 0 0 0 -1 0 1 0 6014.dat
+1 0 0 -112 140 1 0 0 0 0 -1 0 1 0 61254.dat
+0 STEP
+
+0 // STEP 17 (Bag 2 · Film Drive): Mesh the Coaxial Horizontal Worm Gear Tangent to the 24T Gear [3 pcs]
+1 0 50 -62 180 1 0 0 0 1 0 0 0 1 3706.dat
+1 72 0 -62 180 0 0 1 0 1 0 -1 0 0 4716.dat
+1 71 80 -62 180 0 0 1 0 1 0 -1 0 0 3713.dat
+0 STEP
+
+0 // STEP 18 (Bag 2 · Film Drive): Build the 28BYJ-48 Stepper Motor Cradle [4 pcs]
+1 72 160 -24 180 1 0 0 0 1 0 0 0 1 3001.dat
+1 72 160 -48 180 1 0 0 0 1 0 0 0 1 3001.dat
+1 71 160 -72 180 1 0 0 0 1 0 0 0 1 3001.dat
+1 1 160 -80 180 1 0 0 0 1 0 0 0 1 3020.dat
+0 STEP
+
+0 // STEP 19 (Bag 2 · Film Drive): Install the Yellow Pivoting Idler Arm & Vertical Pivot Pin [3 pcs]
+1 14 -60 -92 180 0 -1 0 1 0 0 0 0 1 32524.dat
+1 71 -60 -88 200 0 -1 0 1 0 0 0 0 1 3673.dat
+1 0 -60 -106 140 0 -1 0 1 0 0 0 0 1 3705.dat
+0 STEP
+
+0 // STEP 20 (Bag 2 · Film Drive): Mount Idler Rubber Tire & Underneath Slip-Clutch Band [3 pcs]
+1 71 -60 -112 140 1 0 0 0 0 -1 0 1 0 6014.dat
+1 0 -60 -112 140 1 0 0 0 0 -1 0 1 0 61254.dat
+1 14 -40 -8 230 1 0 0 0 1 0 0 0 1 2431.dat
+0 STEP
+
+0 // STEP 21 (Bag 3 · Optics Gate): Film Gate Pedestal — Lower Two Layers [4 pcs]
+1 0 -60 -24 0 0 0 1 0 1 0 -1 0 0 3001.dat
+1 0 -20 -24 0 0 0 1 0 1 0 -1 0 0 3001.dat
+1 0 -60 -48 0 0 0 1 0 1 0 -1 0 0 3001.dat
+1 0 -20 -48 0 0 0 1 0 1 0 -1 0 0 3001.dat
+0 STEP
+
+0 // STEP 22 (Bag 3 · Optics Gate): Film Gate Pedestal — Upper Two Layers [4 pcs]
+1 0 -60 -72 0 0 0 1 0 1 0 -1 0 0 3001.dat
+1 0 -20 -72 0 0 0 1 0 1 0 -1 0 0 3001.dat
+1 0 -60 -96 0 0 0 1 0 1 0 -1 0 0 3001.dat
+1 0 -20 -96 0 0 0 1 0 1 0 -1 0 0 3001.dat
+0 STEP
+
+0 // STEP 23 (Bag 3 · Optics Gate): Smooth Glide Tiles & Lower Corner Gate Pillars [4 pcs]
+1 0 -50 -104 0 0 0 1 0 1 0 -1 0 0 3069b.dat
+1 0 -30 -104 0 0 0 1 0 1 0 -1 0 0 3069b.dat
+1 0 -70 -120 -30 1 0 0 0 1 0 0 0 1 3005.dat
+1 0 -10 -120 -30 1 0 0 0 1 0 0 0 1 3005.dat
+0 STEP
+
+0 // STEP 24 (Bag 3 · Optics Gate): Complete Open-Cross Film Gate Corner Pillars [4 pcs]
+1 0 -70 -120 30 1 0 0 0 1 0 0 0 1 3005.dat
+1 0 -10 -120 30 1 0 0 0 1 0 0 0 1 3005.dat
+1 0 -70 -144 -30 1 0 0 0 1 0 0 0 1 3005.dat
+1 0 -10 -144 -30 1 0 0 0 1 0 0 0 1 3005.dat
+0 STEP
+
+0 // STEP 25 (Bag 3 · Optics Gate): Cap the Film Gate Roof [4 pcs]
+1 0 -70 -144 30 1 0 0 0 1 0 0 0 1 3005.dat
+1 0 -10 -144 30 1 0 0 0 1 0 0 0 1 3005.dat
+1 0 -60 -152 0 0 0 1 0 1 0 -1 0 0 3020.dat
+1 0 -20 -152 0 0 0 1 0 1 0 -1 0 0 3020.dat
+0 STEP
+
+0 // STEP 26 (Bag 3 · Optics Gate): Build the 3mm Acrylic Diffuser Stand (West of Gate) [4 pcs]
+1 0 -130 -24 0 0 0 1 0 1 0 -1 0 0 3010.dat
+1 0 -130 -48 0 0 0 1 0 1 0 -1 0 0 3010.dat
+1 0 -130 -72 0 0 0 1 0 1 0 -1 0 0 3010.dat
+1 0 -130 -96 0 0 0 1 0 1 0 -1 0 0 3010.dat
+0 STEP
+
+0 // STEP 27 (Bag 3 · Optics Gate): Seat the Milky-White 3mm Cast Acrylic Diffuser [2 pcs]
+1 15 -130 -120 0 0 0 1 0 1 0 -1 0 0 3010.dat
+1 15 -130 -144 0 0 0 1 0 1 0 -1 0 0 3010.dat
+0 STEP
+
+0 // STEP 28 (Bag 3 · Optics Gate): Black Light Tunnel — Section 1 Walls (Layers 1–2, Cols 17–20) [4 pcs]
+1 0 60 -24 -30 1 0 0 0 1 0 0 0 1 3010.dat
+1 0 60 -24 30 1 0 0 0 1 0 0 0 1 3010.dat
+1 0 60 -48 -30 1 0 0 0 1 0 0 0 1 3010.dat
+1 0 60 -48 30 1 0 0 0 1 0 0 0 1 3010.dat
+0 STEP
+
+0 // STEP 29 (Bag 3 · Optics Gate): Black Light Tunnel — Section 1 Walls (Layers 3–4) [4 pcs]
+1 0 60 -72 -30 1 0 0 0 1 0 0 0 1 3010.dat
+1 0 60 -72 30 1 0 0 0 1 0 0 0 1 3010.dat
+1 0 60 -96 -30 1 0 0 0 1 0 0 0 1 3010.dat
+1 0 60 -96 30 1 0 0 0 1 0 0 0 1 3010.dat
+0 STEP
+
+0 // STEP 30 (Bag 3 · Optics Gate): Black Light Tunnel — Section 1 Walls (Layers 5–6) [4 pcs]
+1 0 60 -120 -30 1 0 0 0 1 0 0 0 1 3010.dat
+1 0 60 -120 30 1 0 0 0 1 0 0 0 1 3010.dat
+1 0 60 -144 -30 1 0 0 0 1 0 0 0 1 3010.dat
+1 0 60 -144 30 1 0 0 0 1 0 0 0 1 3010.dat
+0 STEP
+
+0 // STEP 31 (Bag 3 · Optics Gate): Black Light Tunnel — Section 2 Walls (Layers 1–2, Cols 21–24) [4 pcs]
+1 0 140 -24 -30 1 0 0 0 1 0 0 0 1 3010.dat
+1 0 140 -24 30 1 0 0 0 1 0 0 0 1 3010.dat
+1 0 140 -48 -30 1 0 0 0 1 0 0 0 1 3010.dat
+1 0 140 -48 30 1 0 0 0 1 0 0 0 1 3010.dat
+0 STEP
+
+0 // STEP 32 (Bag 3 · Optics Gate): Black Light Tunnel — Section 2 Walls (Layers 3–4) [4 pcs]
+1 0 140 -72 -30 1 0 0 0 1 0 0 0 1 3010.dat
+1 0 140 -72 30 1 0 0 0 1 0 0 0 1 3010.dat
+1 0 140 -96 -30 1 0 0 0 1 0 0 0 1 3010.dat
+1 0 140 -96 30 1 0 0 0 1 0 0 0 1 3010.dat
+0 STEP
+
+0 // STEP 33 (Bag 3 · Optics Gate): Black Light Tunnel — Section 2 Walls (Layers 5–6) [4 pcs]
+1 0 140 -120 -30 1 0 0 0 1 0 0 0 1 3010.dat
+1 0 140 -120 30 1 0 0 0 1 0 0 0 1 3010.dat
+1 0 140 -144 -30 1 0 0 0 1 0 0 0 1 3010.dat
+1 0 140 -144 30 1 0 0 0 1 0 0 0 1 3010.dat
+0 STEP
+
+0 // STEP 34 (Bag 3 · Optics Gate): Cap the Black Light Tunnel Roof (4× Cross-Spanning Plates) [4 pcs]
+1 0 40 -152 0 0 0 1 0 1 0 -1 0 0 3020.dat
+1 0 80 -152 0 0 0 1 0 1 0 -1 0 0 3020.dat
+1 0 120 -152 0 0 0 1 0 1 0 -1 0 0 3020.dat
+1 0 160 -152 0 0 0 1 0 1 0 -1 0 0 3020.dat
+0 STEP
+
+0 // STEP 35 (Bag 4 · Camera & LED): Build the 5600K LED Pedestal (Far West) [4 pcs]
+1 0 -240 -24 0 0 0 1 0 1 0 -1 0 0 3001.dat
+1 0 -240 -48 0 0 0 1 0 1 0 -1 0 0 3001.dat
+1 0 -240 -72 0 0 0 1 0 1 0 -1 0 0 3001.dat
+1 0 -240 -96 0 0 0 1 0 1 0 -1 0 0 3001.dat
+0 STEP
+
+0 // STEP 36 (Bag 4 · Camera & LED): Mount the 5600K CRI 95+ LED Video Light [4 pcs]
+1 0 -250 -120 0 0 0 1 0 1 0 -1 0 0 3010.dat
+1 0 -250 -144 0 0 0 1 0 1 0 -1 0 0 3010.dat
+1 15 -230 -120 0 0 0 1 0 1 0 -1 0 0 3010.dat
+1 15 -230 -144 0 0 0 1 0 1 0 -1 0 0 3010.dat
+0 STEP
+
+0 // STEP 37 (Bag 4 · Camera & LED): Build the HQ Camera Pedestal (Far East) [4 pcs]
+1 0 260 -24 0 1 0 0 0 1 0 0 0 1 3001.dat
+1 0 260 -48 0 1 0 0 0 1 0 0 0 1 3001.dat
+1 0 260 -72 0 1 0 0 0 1 0 0 0 1 3001.dat
+1 0 260 -96 0 1 0 0 0 1 0 0 0 1 3001.dat
+0 STEP
+
+0 // STEP 38 (Bag 4 · Camera & LED): Shim Height & Mount 35mm Lens + RPi HQ Camera [4 pcs]
+1 0 260 -104 0 1 0 0 0 1 0 0 0 1 3020.dat
+1 72 240 -128 0 1 0 0 0 1 0 0 0 1 3003.dat
+1 2 290 -128 0 0 0 1 0 1 0 -1 0 0 3004.dat
+1 2 290 -152 0 0 0 1 0 1 0 -1 0 0 3004.dat
+0 STEP
+
+0 // STEP 39 (Bag 4 · Camera & LED): Thread 8mm Film, Wire ULN2003 & Lock Focus [4 pcs]
+1 57 -40 -114 -160 0 1 0 0 0 1 1 0 0 6636.dat
+1 57 -40 -114 -40 0 1 0 0 0 1 1 0 0 6636.dat
+1 57 -40 -114 80 0 1 0 0 0 1 1 0 0 6636.dat
+1 57 -40 -114 200 0 1 0 0 0 1 1 0 0 6636.dat
