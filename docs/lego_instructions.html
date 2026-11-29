@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LEGO Technic Build Booklet — Flatbed 8mm Telecine (35 Steps, Max 4 pcs/step)</title>
+  <title>LEGO Technic Build Booklet — Flatbed 8mm Telecine (37 Steps, Max 4 pcs/step)</title>
   <style>
     :root {
       --page-bg: #e6f1fb; --card-bg: #ffffff; --border: #cbd5e1;
@@ -72,18 +72,16 @@
     <div class="topbar">
       <div>
         <h1>LEGO Technic Build Booklet — Flatbed 8mm Telecine</h1>
-        <div class="sub">35 micro-steps · Strict max 4 pieces/step · Only 1× 5×7 frame · Use ← / → arrow keys to flip pages</div>
+        <div class="sub">37 micro-steps · Strict max 4 pieces/step · Stud-parity verified · Also see docs/telecine_lego_booklet.pdf</div>
       </div>
       <div class="controls">
-        <span id="step-progress" class="step-progress">1 / 35</span>
+        <span id="step-progress" class="step-progress">1 / 37</span>
         <button id="btn-theme">Dark Mode</button>
         <button id="btn-prev">← Prev</button>
         <button id="btn-next" class="primary">Next Step →</button>
       </div>
     </div>
-
     <div id="scrubber" class="scrubber"></div>
-
     <div class="page">
       <div class="page-header">
         <div class="step-badge-wrap">
@@ -101,7 +99,6 @@
           <div id="parts-grid" class="parts-grid"></div>
         </div>
       </div>
-
       <div class="visuals">
         <div class="canvas-card">
           <div class="canvas-label">
@@ -117,10 +114,9 @@
           <div class="legend">
             <span class="legend-item"><span class="swatch" style="background:#e11d48;border:1px solid #991b1b"></span> New pieces in THIS step</span>
             <span class="legend-item"><span class="swatch" style="background:#94a3b8"></span> Already built (faded)</span>
-            <span class="legend-item">Orbit in 3D: <code>leocad -l /usr/share/ldraw cad/telecine_flatbed.ldr</code></span>
+            <span class="legend-item">Print PDF: <code>docs/telecine_lego_booklet.pdf</code></span>
           </div>
         </div>
-
         <div class="instr-col">
           <ol id="instr-list" class="instr-list"></ol>
           <div id="fit-check" class="fit-check"></div>
@@ -128,7 +124,6 @@
       </div>
     </div>
   </div>
-
   <script>
     const STEPS = [
   {
@@ -152,9 +147,9 @@
     ],
     "instructions": [
       "Lay the 32\u00d732 baseplate (3811) flat on your table.",
-      "Snap two 1\u00d716 Technic bricks (3703) running West\u2013East across the middle (rows 12 and 19) to frame the Light Path."
+      "Snap two 1\u00d716 Technic bricks (3703) onto rows 12 and 19 (spanning cols 9\u201324) to frame the Light Path."
     ],
-    "check": "Both 1\u00d716 rails sit flat and parallel with a 6-stud gap between them."
+    "check": "Every stud on both 1\u00d716 rails snaps squarely onto the baseplate bumps."
   },
   {
     "num": 2,
@@ -170,9 +165,9 @@
       }
     ],
     "instructions": [
-      "Snap two 1\u00d76 Technic bricks (3894) running North\u2013South (cols 10 and 16) snugly BETWEEN the two 1\u00d716 rails (rows 13\u201318) so zero bricks overlap."
+      "Snap two 1\u00d76 Technic bricks (3894) onto cols 10 and 16, sitting snugly BETWEEN the two 1\u00d716 rails (rows 13\u201318)."
     ],
-    "check": "The two 1\u00d76 rails butt cleanly against the inside edges of the 1\u00d716 rails, framing the center Film Gate bay."
+    "check": "Both 1\u00d76 rails butt cleanly against the inside edges of the 1\u00d716 rails with zero overlap."
   },
   {
     "num": 3,
@@ -194,10 +189,10 @@
       }
     ],
     "instructions": [
-      "At the North end (row 4), snap two 2\u00d72 bricks (3003) at col 8 and col 14 (6 studs center-to-center).",
-      "Snap one 2\u00d78 Technic Plate with Holes (3738) flat across the top of both bricks."
+      "At the North end (rows 4\u20135), snap two 2\u00d72 bricks (3003) onto cols 7\u20138 and cols 13\u201314.",
+      "Snap one 2\u00d78 Technic Plate with Holes (3738) flat across the top of both 2\u00d72 bricks."
     ],
-    "check": "The center round hole of the 2\u00d78 plate sits cleanly over (col 11, row 4)."
+    "check": "All 4 studs of each 2\u00d72 brick snap cleanly onto the baseplate; the center round hole sits at (col 10.5, row 4.5)."
   },
   {
     "num": 4,
@@ -213,7 +208,7 @@
       }
     ],
     "instructions": [
-      "Stack two 2\u00d72 bricks (3003) on the West end and two 2\u00d72 bricks on the East end of the lower 2\u00d78 Technic plate."
+      "Stack two 2\u00d72 bricks (3003) on the West end (cols 7\u20138) and two 2\u00d72 bricks on the East end (cols 13\u201314) of the lower 2\u00d78 Technic plate."
     ],
     "check": "Both riser columns are 2 bricks tall above the lower plate."
   },
@@ -268,10 +263,10 @@
       }
     ],
     "instructions": [
-      "Wrap 2\u20133 neat turns of painter's tape around the upper axle tip so your 8mm Supply Reel fits snugly and sits FLAT like a vinyl record.",
+      "Wrap 2\u20133 neat turns of painter's tape around the upper axle tip so your 8mm Supply Reel sits snugly and FLAT like a vinyl record.",
       "(Shown here as a blue reel proxy resting at Film Plane Height, ~4.5 cm above the baseplate.)"
     ],
-    "check": "Spin the Supply Reel by hand\u2014it stays level and its East rim aligns with col 13.5."
+    "check": "Spin the Supply Reel by hand\u2014it stays level and its East rim aligns cleanly with col 13.5."
   },
   {
     "num": 7,
@@ -293,10 +288,10 @@
       }
     ],
     "instructions": [
-      "At the South end (row 27), snap two 2\u00d72 bricks (3003) at col 8 and col 14.",
+      "At the South end (rows 27\u201328), snap two 2\u00d72 bricks (3003) onto cols 7\u20138 and cols 13\u201314.",
       "Snap one 2\u00d78 Technic Plate with Holes (3738) flat across the top."
     ],
-    "check": "Matches the North Supply pedestal directly in line at col 11."
+    "check": "Matches the North Supply pedestal directly in line at col 10.5."
   },
   {
     "num": 8,
@@ -380,39 +375,58 @@
   {
     "num": 11,
     "bag": "Bag 2 \u00b7 Film Drive",
-    "title": "Anchor Your Single 5\u00d77 Technic Gearbox Frame",
-    "piece_count": 2,
+    "title": "Build Studded Flanking Technic Walls for the 5\u00d77 Frame",
+    "piece_count": 3,
     "parts": [
       {
-        "qty": "1\u00d7",
-        "name": "Dark Gray 1\u00d74 Technic Brick",
-        "id": "3701",
-        "icon": "images/parts/3701_72.png"
-      },
+        "qty": "3\u00d7",
+        "name": "Dark Gray 1\u00d76 Technic Brick",
+        "id": "3894",
+        "icon": "images/parts/3894_72.png"
+      }
+    ],
+    "instructions": [
+      "Because the 5\u00d77 Technic Frame (64179) has a studless bottom, it cannot snap onto top studs\u2014instead, we build studded Technic brick walls on its North (row 19) and South (row 25) sides so we can side-pin it with friction pins!",
+      "Stack one 1\u00d76 Technic brick (3894) on top of the existing row 19 rail (cols 13\u201318), and build a matching 2-brick-tall 1\u00d76 Technic wall on row 25 (cols 13\u201318)."
+    ],
+    "check": "Both Layer-2 Technic walls sit cleanly on studs with their side pin holes facing each other across rows 20\u201324."
+  },
+  {
+    "num": 12,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Side-Pin Your Single 5\u00d77 Technic Frame (64179)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Black Friction Pin",
+        "id": "2780",
+        "icon": "images/parts/2780_0.png"
+      }
+    ],
+    "instructions": [
+      "Push 4\u00d7 Black Friction Pins (2780) into the side holes of the Layer-2 North (row 19) and South (row 25) Technic walls.",
+      "Wait\u2014in Step 12 we install the 4 friction pins; in Step 13 we slide the 5\u00d77 frame right onto them!"
+    ],
+    "check": "All 4 black friction pins protrude inward at exact pin-hole height (y = -38)."
+  },
+  {
+    "num": 13,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Snap the 5\u00d77 Frame onto the 4 Side Pins & Add East Bearing Riser",
+    "piece_count": 4,
+    "parts": [
       {
         "qty": "1\u00d7",
         "name": "Dark Gray 5\u00d77 Technic Frame (only 1!)",
         "id": "64179",
         "icon": "images/parts/64179_72.png"
-      }
-    ],
-    "instructions": [
-      "At row 23 (col 16), snap one 1\u00d74 Technic brick (3701) onto the baseplate parallel to the existing row 19 rail.",
-      "Mount your ONLY 5\u00d77 Open-Center Technic Frame (64179) lying flat across the row 19 rail and the new row 23 brick."
-    ],
-    "check": "The 5\u00d77 frame sits flat and rigid across both rails\u2014this locks the worm gear and 24T gear in exact mesh."
-  },
-  {
-    "num": 12,
-    "bag": "Bag 2 \u00b7 Film Drive",
-    "title": "Add Gearbox Riser Columns (With Worm-Axle Bearing Hole)",
-    "piece_count": 4,
-    "parts": [
+      },
       {
-        "qty": "3\u00d7",
-        "name": "Light Gray 2\u00d72 Brick",
-        "id": "3003",
-        "icon": "images/parts/3003_71.png"
+        "qty": "2\u00d7",
+        "name": "Light Gray 1\u00d72 Brick",
+        "id": "3004",
+        "icon": "images/parts/3004_71.png"
       },
       {
         "qty": "1\u00d7",
@@ -422,12 +436,31 @@
       }
     ],
     "instructions": [
-      "Stack two 2\u00d72 bricks (3003) on the West side (col 12) and one 2\u00d72 brick + one 1\u00d72 Technic Brick with Hole (3700) on the East side (col 18) so the horizontal worm-gear axle passes cleanly through a real Technic bearing hole."
+      "Slide your ONLY 5\u00d77 Open-Center Technic Frame (64179) flat onto the 4 black friction pins between rows 20\u201324 (cols 12\u201318)\u2014100% real Technic pin connection!",
+      "Just East of the frame (col 19, rows 22\u201323), stack two 1\u00d72 bricks (3004) topped by a 1\u00d72 Technic Brick with Hole (3700) to support the upper bearing plate and worm-gear axle."
     ],
-    "check": "The round Technic hole on the East riser faces East\u2013West right at 24T-gear height."
+    "check": "The 5\u00d77 frame is locked rock-solid by the 4 horizontal friction pins with zero studless-on-studs cheating."
   },
   {
-    "num": 13,
+    "num": 14,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Add West Gearbox Riser Column (On Baseplate Studs)",
+    "piece_count": 3,
+    "parts": [
+      {
+        "qty": "3\u00d7",
+        "name": "Light Gray 2\u00d72 Brick",
+        "id": "3003",
+        "icon": "images/parts/3003_71.png"
+      }
+    ],
+    "instructions": [
+      "Just West of the 5\u00d77 frame (cols 10\u201311, rows 22\u201323), stack three 2\u00d72 bricks (3003) from the baseplate up to match the East bearing riser height."
+    ],
+    "check": "Both West (cols 10\u201311) and East (col 19) risers sit 100% on baseplate studs, flanking the 5\u00d77 frame."
+  },
+  {
+    "num": 15,
     "bag": "Bag 2 \u00b7 Film Drive",
     "title": "Install Gearbox Top Bearing, Shaft, 24T Gear & Bottom Pulley",
     "piece_count": 4,
@@ -458,13 +491,13 @@
       }
     ],
     "instructions": [
-      "Snap one 2\u00d78 Technic Plate with Holes (3738) across the top of the gearbox risers (centered at col 15).",
-      "Drop the vertical 10L axle (3737) down through col 15, threading the yellow Pulley (4185) at the bottom and the 24-Tooth Gear (3648) inside the gearbox."
+      "Snap one 2\u00d78 Technic Plate with Holes (3738) across the top of the West and East risers (cols 12\u201319, rows 22\u201323).",
+      "Drop the vertical 10L axle (3737) down through the center hole (col 15.5, row 22.5), threading the yellow Pulley (4185) at the bottom and the 24-Tooth Gear (3648) inside the gearbox."
     ],
     "check": "Spin the vertical axle\u2014the 24T gear and bottom pulley turn together smoothly."
   },
   {
-    "num": 14,
+    "num": 16,
     "bag": "Bag 2 \u00b7 Film Drive",
     "title": "Mount the Flat Driven Rubber Pinch Roller",
     "piece_count": 2,
@@ -488,7 +521,7 @@
     "check": "The West outer rubber tread of this flat roller lines up right along col 13.5."
   },
   {
-    "num": 15,
+    "num": 17,
     "bag": "Bag 2 \u00b7 Film Drive",
     "title": "Mesh the Horizontal Self-Locking Worm Gear",
     "piece_count": 3,
@@ -513,28 +546,22 @@
       }
     ],
     "instructions": [
-      "Slide the horizontal 6L axle (3706) through the East side of the gearbox at the exact height of the 24T gear.",
+      "Slide the horizontal 6L axle (3706) straight through the round Technic bearing hole of the East 1\u00d72 Technic Brick (3700) at y = -62.",
       "Thread the 2L Worm Gear (4716) so its spiral meshes snugly into the 24T gear, secured with a 1L bushing (3713)."
     ],
     "check": "Turn the horizontal axle by hand\u2014the rubber roller turns slowly. Try turning the rubber roller by hand\u2014it MUST lock solid!"
   },
   {
-    "num": 16,
+    "num": 18,
     "bag": "Bag 2 \u00b7 Film Drive",
     "title": "Build the 28BYJ-48 Stepper Motor Cradle",
     "piece_count": 4,
     "parts": [
       {
-        "qty": "1\u00d7",
+        "qty": "2\u00d7",
         "name": "Dark Gray 2\u00d74 Brick",
         "id": "3001",
         "icon": "images/parts/3001_72.png"
-      },
-      {
-        "qty": "1\u00d7",
-        "name": "Dark Gray 1\u00d74 Technic Brick",
-        "id": "3701",
-        "icon": "images/parts/3701_72.png"
       },
       {
         "qty": "1\u00d7",
@@ -550,13 +577,13 @@
       }
     ],
     "instructions": [
-      "At col 23, row 21, build the motor pedestal (2\u00d74 brick + 1\u00d74 Technic brick) to support the 28BYJ-48 stepper body.",
+      "At cols 22\u201325, rows 22\u201323, build the stud-aligned motor pedestal to support the 28BYJ-48 stepper body.",
       "Connect the 28BYJ-48 shaft to the horizontal worm axle using the 5mm-to-Technic coupler and secure the motor with 2 zip-ties."
     ],
     "check": "The motor shaft aligns straight with the horizontal worm axle without binding."
   },
   {
-    "num": 17,
+    "num": 19,
     "bag": "Bag 2 \u00b7 Film Drive",
     "title": "Install the Yellow Pivoting Idler Arm & Axle",
     "piece_count": 3,
@@ -581,13 +608,13 @@
       }
     ],
     "instructions": [
-      "Lay the yellow 1\u00d77 Technic liftarm (32524) FLAT on the West side (col 12), hinged at its South end with a gray frictionless pin (3673).",
+      "Lay the yellow 1\u00d77 Technic liftarm (32524) FLAT on the West side (col 12.5), hinged at its South end with a gray frictionless pin (3673) into the West bearing plate.",
       "Push the vertical 4L axle (3705) up through the North end hole of the yellow arm."
     ],
     "check": "The yellow arm swings freely like a flat horizontal hinge."
   },
   {
-    "num": 18,
+    "num": 20,
     "bag": "Bag 2 \u00b7 Film Drive",
     "title": "Mount Idler Rubber Tire & Underneath Slip-Clutch Band",
     "piece_count": 3,
@@ -618,7 +645,7 @@
     "check": "Feed a test strip of 8mm film between the two flat rubber tires\u2014turning the worm gear advances it smoothly South while gently winding the Take-Up Reel."
   },
   {
-    "num": 19,
+    "num": 21,
     "bag": "Bag 3 \u00b7 Optics Gate",
     "title": "Film Gate Pedestal \u2014 Lower Two Layers",
     "piece_count": 4,
@@ -631,12 +658,12 @@
       }
     ],
     "instructions": [
-      "Right at the center + intersection (cols 12.5 and 14.5, row 15.5), stack two pairs of black 2\u00d74 bricks (3001) to form a solid 4\u00d74 pedestal base."
+      "Right at the center + intersection (cols 12\u201315, rows 14\u201317), stack two pairs of black 2\u00d74 bricks (3001) to form a solid 4\u00d74 stud-aligned pedestal."
     ],
-    "check": "Solid black 4\u00d74 foundation centered directly on the optical axis."
+    "check": "Solid black 4\u00d74 foundation snaps cleanly onto the baseplate bumps."
   },
   {
-    "num": 20,
+    "num": 22,
     "bag": "Bag 3 \u00b7 Optics Gate",
     "title": "Film Gate Pedestal \u2014 Upper Two Layers",
     "piece_count": 4,
@@ -654,16 +681,16 @@
     "check": "Top of the pedestal sits 4 bricks high (just under Film Plane Height)."
   },
   {
-    "num": 21,
+    "num": 23,
     "bag": "Bag 3 \u00b7 Optics Gate",
-    "title": "Smooth Glide Tile & West Gate Walls",
-    "piece_count": 3,
+    "title": "Smooth Glide Tiles & Lower Gate Walls",
+    "piece_count": 4,
     "parts": [
       {
-        "qty": "1\u00d7",
-        "name": "Black 1\u00d76 Smooth Tile",
-        "id": "6636",
-        "icon": "images/parts/6636_0.png"
+        "qty": "2\u00d7",
+        "name": "Black 1\u00d72 Smooth Tile",
+        "id": "3069b",
+        "icon": "images/parts/3069b_0.png"
       },
       {
         "qty": "2\u00d7",
@@ -673,15 +700,15 @@
       }
     ],
     "instructions": [
-      "Snap the smooth black 1\u00d76 tile (6636) along the centerline (col 13.5) so the bottom edge of the film glides on glassy plastic.",
-      "Add the lower West aperture wall bricks (1\u00d72 black bricks, 3004) at rows 13.5 and 17.5, leaving a clean 1-frame window in the middle."
+      "Snap two smooth black 1\u00d72 tiles (3069b) inside the open window (rows 15\u201316, cols 13\u201314) so the bottom edge of the film glides on glassy plastic.",
+      "Snap two 1\u00d72 black wall bricks (3004) onto the real studs on row 14 (cols 12\u201313 and 14\u201315) to form the North edge of the aperture window."
     ],
-    "check": "Open light window sits dead-center on row 15.5."
+    "check": "Smooth glide tiles sit cleanly inside rows 15\u201316; wall bricks snap 100% onto pedestal studs with zero overlap."
   },
   {
-    "num": 22,
+    "num": 24,
     "bag": "Bag 3 \u00b7 Optics Gate",
-    "title": "Complete Aperture Window Walls (East & Upper)",
+    "title": "Complete Aperture Window Walls",
     "piece_count": 4,
     "parts": [
       {
@@ -692,12 +719,12 @@
       }
     ],
     "instructions": [
-      "Add the lower East gate wall bricks (3004) at col 15 and the upper West wall bricks to bring the window to full height."
+      "Add the matching South wall bricks (3004) on row 17 and stack the second layer on row 14, leaving a crisp 2-stud backlit window (rows 15\u201316) in the middle."
     ],
-    "check": "Clear vertical film channel runs cleanly North\u2013South through the gate."
+    "check": "Clear vertical film channel and crisp 1-frame optical window."
   },
   {
-    "num": 23,
+    "num": 25,
     "bag": "Bag 3 \u00b7 Optics Gate",
     "title": "Cap the Film Gate Roof",
     "piece_count": 4,
@@ -716,12 +743,12 @@
       }
     ],
     "instructions": [
-      "Add the final two upper East wall bricks (3004) and cap the Film Gate roof with two black 2\u00d74 plates (3020)."
+      "Add the final two upper South wall bricks (3004) on row 17 and cap the Film Gate roof with two black 2\u00d74 plates (3020)."
     ],
     "check": "Pull a test strip of 8mm film (with a splice!) through the gate\u2014it must glide with zero snagging."
   },
   {
-    "num": 24,
+    "num": 26,
     "bag": "Bag 3 \u00b7 Optics Gate",
     "title": "Build the 3mm Acrylic Diffuser Stand (West of Gate)",
     "piece_count": 4,
@@ -734,12 +761,12 @@
       }
     ],
     "instructions": [
-      "Just West of the Film Gate (col 9, row 15.5), stack four black 1\u00d74 bricks (3010) to form the diffuser base."
+      "Just West of the Film Gate (col 9, rows 14\u201317), stack four black 1\u00d74 bricks (3010) cleanly on the baseplate studs."
     ],
     "check": "Sits squarely parallel to the Film Gate, ~2 cm to the West."
   },
   {
-    "num": 25,
+    "num": 27,
     "bag": "Bag 3 \u00b7 Optics Gate",
     "title": "Seat the Milky-White 3mm Cast Acrylic Diffuser",
     "piece_count": 2,
@@ -757,9 +784,9 @@
     "check": "Covers the full aperture window evenly with zero tilt."
   },
   {
-    "num": 26,
+    "num": 28,
     "bag": "Bag 3 \u00b7 Optics Gate",
-    "title": "Black Light Tunnel \u2014 Section 1 Base (Col 18)",
+    "title": "Black Light Tunnel \u2014 Section 1 Base (Cols 17\u201320)",
     "piece_count": 4,
     "parts": [
       {
@@ -770,12 +797,12 @@
       }
     ],
     "instructions": [
-      "Just East of the Film Gate (col 18, row 15.5), stack four black 2\u00d74 bricks (3001) to form the first tunnel floor section."
+      "Just East of the Film Gate (cols 17\u201320, rows 15\u201316), stack four black 2\u00d74 bricks (3001) cleanly on the baseplate studs."
     ],
-    "check": "Flush against the East face of the Film Gate pedestal."
+    "check": "Flush against the East face of the col 16 rail with zero overlap."
   },
   {
-    "num": 27,
+    "num": 29,
     "bag": "Bag 3 \u00b7 Optics Gate",
     "title": "Black Light Tunnel \u2014 Section 1 Walls",
     "piece_count": 4,
@@ -788,14 +815,14 @@
       }
     ],
     "instructions": [
-      "Add two layers of black 1\u00d74 wall bricks (3010) along the North (row 13.5) and South (row 17.5) edges to form a hollow light-tight passage."
+      "Add two layers of black 1\u00d74 wall bricks (3010) along rows 14 and 17 (cols 17\u201320) to form a hollow light-tight passage."
     ],
-    "check": "Center channel at row 15.5 stays completely open for the optical beam."
+    "check": "Center 2-stud channel (rows 15\u201316) stays completely open for the optical beam."
   },
   {
-    "num": 28,
+    "num": 30,
     "bag": "Bag 3 \u00b7 Optics Gate",
-    "title": "Black Light Tunnel \u2014 Section 2 Base (Col 22)",
+    "title": "Black Light Tunnel \u2014 Section 2 Base (Cols 21\u201324)",
     "piece_count": 4,
     "parts": [
       {
@@ -806,12 +833,12 @@
       }
     ],
     "instructions": [
-      "Continue East (col 22, row 15.5) with four more black 2\u00d74 bricks (3001) for the second tunnel floor section."
+      "Continue East (cols 21\u201324, rows 15\u201316) with four more black 2\u00d74 bricks (3001) for the second tunnel floor section."
     ],
     "check": "Forms a continuous straight tunnel floor toward the camera."
   },
   {
-    "num": 29,
+    "num": 31,
     "bag": "Bag 3 \u00b7 Optics Gate",
     "title": "Black Light Tunnel \u2014 Section 2 Walls",
     "piece_count": 4,
@@ -824,12 +851,12 @@
       }
     ],
     "instructions": [
-      "Add two layers of black 1\u00d74 wall bricks (3010) along the North and South edges of Section 2."
+      "Add two layers of black 1\u00d74 wall bricks (3010) along rows 14 and 17 (cols 21\u201324)."
     ],
     "check": "Peek through from the East\u2014straight unobstructed view of the white diffuser."
   },
   {
-    "num": 30,
+    "num": 32,
     "bag": "Bag 3 \u00b7 Optics Gate",
     "title": "Cap the Black Light Tunnel Roof",
     "piece_count": 2,
@@ -847,7 +874,7 @@
     "check": "Shine a flashlight into the diffuser\u2014only the backlit 1-frame window glows inside the dark tunnel."
   },
   {
-    "num": 31,
+    "num": 33,
     "bag": "Bag 4 \u00b7 Camera & LED",
     "title": "Build the 5600K LED Pedestal (Far West)",
     "piece_count": 4,
@@ -860,12 +887,12 @@
       }
     ],
     "instructions": [
-      "At Far West (col 3, row 15.5\u2014leaving a 2\u20133 cm air gap before the diffuser so LED diodes blend smoothly), stack four black 2\u00d74 bricks (3001)."
+      "At Far West (cols 3\u20134, rows 14\u201317\u2014leaving a 2\u20133 cm air gap before the diffuser), stack four black 2\u00d74 bricks (3001)."
     ],
-    "check": "Squarely centered on row 15.5 facing straight East."
+    "check": "Squarely centered on rows 14\u201317 facing straight East."
   },
   {
-    "num": 32,
+    "num": 34,
     "bag": "Bag 4 \u00b7 Camera & LED",
     "title": "Mount the 5600K CRI 95+ LED Video Light",
     "piece_count": 4,
@@ -884,12 +911,12 @@
       }
     ],
     "instructions": [
-      "Place your Ulanzi VL49 LED light (shown as black housing + white emitter face) squarely on the Far West pedestal facing straight East, set to 5600K on USB-C power."
+      "Place your Ulanzi VL49 LED light (shown as black housing on col 3 + white emitter face on col 4) squarely facing straight East, set to 5600K on USB-C power."
     ],
     "check": "Light shines straight through the acrylic diffuser and Film Gate window."
   },
   {
-    "num": 33,
+    "num": 35,
     "bag": "Bag 4 \u00b7 Camera & LED",
     "title": "Build the HQ Camera Pedestal (Far East)",
     "piece_count": 4,
@@ -902,12 +929,12 @@
       }
     ],
     "instructions": [
-      "At Far East (col 28, row 15.5), stack four black 2\u00d74 bricks (3001) to bring the camera mount up to optical axis height."
+      "At Far East (cols 27\u201330, rows 15\u201316), stack four black 2\u00d74 bricks (3001) cleanly on the baseplate studs."
     ],
-    "check": "Aligned straight along row 15.5 facing West into the black light tunnel."
+    "check": "Aligned straight along rows 15\u201316 facing West into the black light tunnel."
   },
   {
-    "num": 34,
+    "num": 36,
     "bag": "Bag 4 \u00b7 Camera & LED",
     "title": "Shim Height & Mount 35mm Lens + RPi HQ Camera",
     "piece_count": 4,
@@ -933,12 +960,12 @@
     ],
     "instructions": [
       "Add black 2\u00d74 shim plates (3020, 3.2 mm each) until the 35mm C-mount lens aligns dead-center with the Film Gate window.",
-      "Seat the 35mm lens + macro tubes (gray proxy) and green Raspberry Pi HQ Camera PCB, and lock the PCB firmly with 2 zip-ties."
+      "Seat the 35mm lens + macro tubes (gray proxy) and green Raspberry Pi HQ Camera PCB (col 30), and lock the PCB firmly with 2 zip-ties."
     ],
     "check": "LED, Diffuser, Film Gate, Tunnel, and 35mm Lens form one dead-straight horizontal line."
   },
   {
-    "num": 35,
+    "num": 37,
     "bag": "Bag 4 \u00b7 Camera & LED",
     "title": "Thread 8mm Film, Wire ULN2003 & Lock Focus",
     "piece_count": 4,
@@ -958,10 +985,8 @@
     "check": "Sprocket hole centers cleanly on the green target line and film advances smoothly with zero jitter. Ready to scan!"
   }
 ];
-
     let currentStep = 0;
     let viewMode = "3d";
-
     const scrubberEl = document.getElementById("scrubber");
     const stepNumEl = document.getElementById("step-num");
     const bagTagEl = document.getElementById("bag-tag");
@@ -978,7 +1003,6 @@
     const btnTheme = document.getElementById("btn-theme");
     const btnMode3d = document.getElementById("btn-mode-3d");
     const btnModeFull = document.getElementById("btn-mode-full");
-
     function render() {
       const s = STEPS[currentStep];
       stepNumEl.textContent = s.num;
@@ -986,7 +1010,6 @@
       pcsTagEl.textContent = s.piece_count + (s.piece_count === 1 ? " piece" : " pieces");
       stepTitleEl.textContent = s.title;
       stepProgress.textContent = s.num + " / " + STEPS.length;
-
       partsGridEl.innerHTML = s.parts.map(p =>
         '<div class="part-chip">' +
           '<img class="part-icon" src="' + p.icon + '" alt="' + p.name + '" />' +
@@ -994,14 +1017,11 @@
           '<div style="line-height:1.2;max-width:96px;">' + p.name + '</div>' +
         '</div>'
       ).join("");
-
       instrListEl.innerHTML = s.instructions.map(t => "<li>" + t + "</li>").join("");
       fitCheckEl.innerHTML = "<strong>Fit Check:</strong> " + s.check;
-
       btnPrev.disabled = currentStep === 0;
       btnNext.disabled = currentStep === STEPS.length - 1;
       btnNext.textContent = currentStep === STEPS.length - 1 ? "Done!" : "Next Step →";
-
       const pad = String(s.num).padStart(2, "0");
       if (viewMode === "3d") {
         stepImg.src = "images/steps/step" + pad + ".png";
@@ -1012,7 +1032,6 @@
       }
       btnMode3d.classList.toggle("primary", viewMode === "3d");
       btnModeFull.classList.toggle("primary", viewMode === "full");
-
       const bagOrder = [];
       const bagMap = {};
       STEPS.forEach((st, idx) => {
@@ -1027,7 +1046,6 @@
           return '<button class="' + cls + '" data-idx="' + idx + '">' + (idx + 1) + '</button>';
         }).join("") + '</div>'
       ).join("");
-
       scrubberEl.querySelectorAll(".step-pill").forEach(btn => {
         btn.addEventListener("click", () => {
           currentStep = Number(btn.getAttribute("data-idx"));
@@ -1035,7 +1053,6 @@
         });
       });
     }
-
     btnPrev.addEventListener("click", () => { if (currentStep > 0) { currentStep--; render(); } });
     btnNext.addEventListener("click", () => { if (currentStep < STEPS.length - 1) { currentStep++; render(); } });
     btnMode3d.addEventListener("click", () => { viewMode = "3d"; render(); });
@@ -1048,7 +1065,6 @@
       if (e.key === "ArrowRight" && currentStep < STEPS.length - 1) { currentStep++; render(); }
       if (e.key === "ArrowLeft" && currentStep > 0) { currentStep--; render(); }
     });
-
     render();
   </script>
 </body>
