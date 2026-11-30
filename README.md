@@ -5,11 +5,12 @@ A solderless, frame-by-frame Standard 8mm (Regular 8) film scanner built with co
 ![3D LEGO CAD Model — Flatbed 8mm Telecine](docs/images/steps/complete_3d.png)
 
 ## Documentation & Build Guides
+- **[Getting Started Walkthrough](docs/getting_started.md)** — End-to-end guide from unboxing the Pi 5 to bench-testing camera & motor, calibrating focus, and scanning your first reel.
+- **[Non-LEGO Hardware Integration Guide](docs/hardware_integration_guide.md)** — Illustrated guide for mounting the HQ Camera + 16mm lens, 28BYJ-48 stepper + 5mm coupler, Ulanzi VL49 + milk-jug diffuser, and rubber bands onto the LEGO frame.
 - **[Project Specification](PROJECT_SPEC.md)** — Optical architecture, hardware BOM, and software goals.
-- **[Shopping List (Canada / AliExpress)](docs/shopping_list.md)** — Full parts list with Canadian distributors, links, subtotals, and CAD estimates.
-- **[Interactive 3D LEGO Build Booklet](docs/lego_instructions.html)** — 12-step page-by-page build instructions with LeoCAD 3D isometric renders and per-step parts boxes.
-- **[Printable LEGO Build Guide](docs/lego_build_guide.md)** — Master BrickLink part IDs and 4-Bag / 12-step instructions.
-- **[Flatbed Geometric Blueprint](docs/flatbed_blueprint.html)** — Exact Top-Down & Side-View SVG layout.
+- **[Shopping List (Canada / AliExpress)](docs/shopping_list.md)** — Full parts list with verified CanaKit / Canadian distributor / Amazon.ca / AliExpress links, subtotals, and CAD estimates.
+- **[54-Page Printable LEGO Instruction Booklet (PDF)](docs/telecine_lego_booklet.pdf)** — Step-by-step LPub3D build manual (`<= 4` pieces/step, `32×32` baseplate + outriggers).
+- **[Printable LEGO Build Guide](docs/lego_build_guide.md)** — Master BrickLink part IDs and 4-Bag build summary.
 - **[ULN2003 GPIO Wiring Guide](docs/wiring.md)** — Solderless Raspberry Pi 4/5 pinout (`BCM 17, 27, 22, 23`), power guidance, and `gpiozero` bench test.
 
 ## 3D CAD & Software
