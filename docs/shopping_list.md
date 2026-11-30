@@ -4,7 +4,7 @@ This shopping list covers every component in [PROJECT_SPEC.md](../PROJECT_SPEC.m
 
 Vendors are ordered by preference: **Canadian Distributors first → AliExpress → Amazon.ca / Other**.
 
-> **Estimated Total Budget (CAD, before shipping & tax):** **~\$386 – \$582 CAD** *(or **~\$301 – \$452 CAD** if you already own an external USB 3.0 SSD)*.
+> **Estimated Total Budget (CAD, before shipping & tax):** **~\$386 – \$590 CAD** *(or **~\$301 – \$460 CAD** if you already own an external USB 3.0 SSD)*.
 
 ---
 
@@ -14,12 +14,13 @@ Buy these together from **PiShop.ca** (official Canadian Raspberry Pi distributo
 
 | Item | Notes for Beginners | Where to Buy | Est. CAD |
 | :--- | :--- | :--- | :--- |
-| **Raspberry Pi 4 (4GB)** *(recommended for simplicity)* **or Pi 5 (4GB)** | Pi 4 uses the standard ribbon cable included with the HQ Camera. Pi 5 is faster, but requires the separate Pi 5 camera cable below. | [PiShop.ca — Pi 4 4GB](https://www.pishop.ca/search.php?search_query=Raspberry+Pi+4+4GB) / [PiShop.ca — Pi 5 4GB](https://www.pishop.ca/search.php?search_query=Raspberry+Pi+5+4GB) | \$75 – \$85 |
-| **Official Raspberry Pi USB-C Power Supply** | Get the **15W (5V 3A)** for Pi 4, or **27W** for Pi 5. Avoid phone chargers—they cause undervoltage warnings with an SSD attached. | [PiShop.ca — Power Supplies](https://www.pishop.ca/search.php?search_query=Official+Power+Supply+USB-C) | \$12 – \$18 |
+| **Raspberry Pi 5 (4GB)** *(recommended for speed & future projects)* **or Pi 4 (4GB)** | Pi 5 is 2–3× faster and adds a power button + PCIe header, requiring the Pi 5 camera cable and Active Cooler below. Pi 4 uses the standard ribbon cable included with the HQ Camera. | [PiShop.ca — Pi 5 4GB](https://www.pishop.ca/search.php?search_query=Raspberry+Pi+5+4GB) / [PiShop.ca — Pi 4 4GB](https://www.pishop.ca/search.php?search_query=Raspberry+Pi+4+4GB) | \$75 – \$85 |
+| **Official Raspberry Pi USB-C Power Supply** | Get the **27W (5V 5A)** for Pi 5, or **15W (5V 3A)** for Pi 4. Avoid phone chargers—they cause undervoltage warnings with an SSD attached. | [PiShop.ca — Power Supplies](https://www.pishop.ca/search.php?search_query=Official+Power+Supply+USB-C) | \$12 – \$18 |
 | **32GB+ microSD Card (Class 10 / A1)** | Holds Raspberry Pi OS and `src/scanner.py`. (Or grab a Pi Starter Kit if you also need a micro-HDMI cable.) | [PiShop.ca — microSD](https://www.pishop.ca/search.php?search_query=microSD+32GB) | \$12 – \$15 |
 | **Raspberry Pi High Quality (HQ) Camera (C/CS-mount, IMX477)** | Make sure you get the **C/CS-mount** version (NOT the M12 version). Includes the C-to-CS adapter ring and a 15-pin ribbon cable. | [PiShop.ca — HQ Camera](https://www.pishop.ca/search.php?search_query=High+Quality+Camera) | \$70 – \$75 |
 | *(Pi 5 Only)* **Camera Cable for Raspberry Pi 5 (22-pin to 15-pin, 300mm)** | Only needed if you chose Raspberry Pi 5. | [PiShop.ca — Pi 5 Camera Cable](https://www.pishop.ca/search.php?search_query=Camera+Cable+for+Raspberry+Pi+5) | \$0 – \$5 |
-| **Section 1 Subtotal** | *(Low = Pi 4; High = Pi 5 + cable)* | | **\$169 – \$198** |
+| *(Pi 5 Only)* **Official Raspberry Pi 5 Active Cooler** | Snap-on heatsink + quiet PWM fan for sustained multi-hour scanning & FFmpeg encoding; leaves the 40-pin GPIO header completely unobstructed. | [PiShop.ca — Pi 5 Active Cooler](https://www.pishop.ca/search.php?search_query=Raspberry+Pi+5+Active+Cooler) | \$0 – \$8 |
+| **Section 1 Subtotal** | *(Low = Pi 4; High = Pi 5 + cable + cooler)* | | **\$169 – \$206** |
 
 ---
 
@@ -91,14 +92,14 @@ You have two ways to source the Technic structure:
 
 | Category | Est. Low (CAD) | Est. High (CAD) |
 | :--- | ---: | ---: |
-| 1. Raspberry Pi Compute & HQ Camera | \$169 | \$198 |
+| 1. Raspberry Pi Compute & HQ Camera | \$169 | \$206 |
 | 2. Macro Optics (35mm C-Mount + Tubes) | \$35 | \$75 |
 | 3. Motion Control & Solderless Wiring | \$19 | \$46 |
 | 4. Illumination & Diffuser | \$25 | \$40 |
 | 5. External USB 3.0 SSD (500GB – 1TB) | \$85 | \$130 |
 | 6. Mechanical Frame (Exact Verified Technic Parts) | \$53 | \$93 |
-| **Grand Total** | **\$386** | **\$582** |
-| *Grand Total (if you already own an SSD)* | *\$301* | *\$452* |
+| **Grand Total** | **\$386** | **\$590** |
+| *Grand Total (if you already own an SSD)* | *\$301* | *\$460* |
 
 ---
 
