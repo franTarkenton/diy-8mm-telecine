@@ -34,11 +34,12 @@ Follow these rules whenever creating or modifying LDraw (`.ldr`) models or LEGO 
   - Along **X** (East–West): `ROT_ID`
   - Along **Y** (Vertical): `ROT_Z90`
   - Along **Z** (North–South): `ROT_Y90`
-- **Worm Gear (`4716`), Bushings (`3713`), Gears (`3648`, `3649`), Pulleys (`4185`) & Wheels/Tires (`6014`, `61254`):** Default axis is **Z**.
+- **3/4 Technic Pin (`32002`):** Default axis is **X** (`X[-20, +10]`: the `10 LDU` short plate-lock side is `+X`; the `20 LDU` full shaft is `-X`). Use `ROT_Z90` to point the short `10 LDU` side **down (`+Y`)** into thin `8 LDU` Technic plates (`3738`) and the `20 LDU` shaft **up (`-Y`)** into a liftarm with zero vertical play.
+- **Worm Gear (`4716`), Bushings (`3713`), Gears (`3648`, `3649`), Pulleys (`4185`) & Wheels/Tires (`6014`, `61254`, `55982`, `58090`):** Default axis is **Z**.
   - Along **Z** (North–South): `ROT_ID`
   - Along **Y** (Vertical / flat on vertical axle): `ROT_X90`
   - Along **X** (Horizontal East–West): `ROT_Y90`
-- **Technic Liftarms (`32524`):** Default lengthwise along **Z**, pin holes along **X**. Use `ROT_Z90` for flat lengthwise along **Z** with vertical (`Y`) pin holes.
+- **Technic Liftarms (`32524`):** Default `ROT_ID` is **ALREADY flat lengthwise along Z (`[-69, +69]`) with vertical (`Y`, `[-10, +10]`) pin holes** (`peghole.dat` at `Y = ±10`). NEVER apply `ROT_Z90` when mounting flat (applying `ROT_Z90` flips the liftarm 90° onto its edge with horizontal holes)! Use `ROT_Y90` for flat along X with vertical holes.
 - **Gear Meshing Geometry:** A horizontal worm gear (`4716`, radius ~12 LDU) meshing with a flat horizontal 24T gear (`3648`, radius ~30 LDU) MUST sit **2 studs (40 LDU) offset** from the 24T gear's vertical shaft centerline (never aimed through the center of the vertical shaft!).
 - **Technic Brick Hole Offset:** Side pin holes on studded Technic bricks (`3894`, `3701`, `3702`, `3703`) sit **half a stud between the studs** (`col = int + 0.5`). Center any side-pinned Technic frame (`64179`) on a half-integer column so all 5 side holes align dead-center with the flanking Technic bricks!
 

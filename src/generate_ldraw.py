@@ -26,6 +26,7 @@ GREEN = 2
 RED = 4
 YELLOW = 14
 WHITE = 15
+TAN = 19
 TRANS_ORANGE = 57
 LIGHT_BLUISH_GRAY = 71
 DARK_BLUISH_GRAY = 72
@@ -115,6 +116,7 @@ PART_NAMES: dict[str, str] = {
     "55982.dat": "Wheel Rim 14×18 w/ Axlehole",
     "58090.dat": "Smooth Flat-Profile Tire 30.4×14 VR",
     "32524.dat": "1×7 Technic Liftarm (Yellow)",
+    "32002.dat": "Technic Pin 3/4 (Short Plate-Lock Pin)",
     "2780.dat": "Black Friction Pin",
     "3673.dat": "Gray Frictionless Pin",
     "2431.dat": "1×4 Smooth Tile",
@@ -130,6 +132,7 @@ COLOR_NAMES: dict[int, str] = {
     RED: "Red",
     YELLOW: "Yellow",
     WHITE: "White",
+    TAN: "Tan",
     TRANS_ORANGE: "8mm Film Strip",
     LIGHT_BLUISH_GRAY: "Light Gray",
     DARK_BLUISH_GRAY: "Dark Gray",
@@ -146,7 +149,7 @@ def stud_z(row: float) -> float:
 
 # Key spindle / pulley centers on the 32x32 + outrigger coordinate grid
 SUPPLY_SPINDLE_XY = (stud_x(10.5), stud_z(0.5))
-TAKEUP_SPINDLE_XY = (stud_x(11.5), stud_z(34.5))
+TAKEUP_SPINDLE_XY = (stud_x(15.5), stud_z(34.5))
 DRIVEN_PULLEY_XY = (stud_x(15.5), stud_z(20.5))
 
 
@@ -384,8 +387,15 @@ class LDrawBookletBuilder:
                     hx, hz = (50.0, 70.0) if rot == ROT_ID else (70.0, 50.0)
                     fy1, fy2 = y - 10.0, y + 10.0
                 elif pf == "32524.dat":
-                    hx, hz = (10.0, 69.0) if rot in (ROT_ID, ROT_Z90) else (69.0, 10.0)
-                    fy1, fy2 = y - 9.0, y + 9.0
+                    if rot == ROT_ID:
+                        hx, hz = (9.0, 69.0)
+                        fy1, fy2 = y - 10.0, y + 10.0
+                    elif rot == ROT_Y90:
+                        hx, hz = (69.0, 9.0)
+                        fy1, fy2 = y - 10.0, y + 10.0
+                    else:
+                        hx, hz = (10.0, 69.0) if rot == ROT_Z90 else (69.0, 10.0)
+                        fy1, fy2 = y - 9.0, y + 9.0
                 else:
                     continue
                 fx1, fx2, fz1, fz2 = x - hx, x + hx, z - hz, z + hz
@@ -482,6 +492,12 @@ class LDrawBookletBuilder:
                                 nearest_label = f"Step {s.num} ({pf})"
                     elif pf == "3705.dat":
                         if py - 40.0 < reel_plane_top_threshold:
+                            d = math.hypot(px - sx, pz - sz) - 6.0
+                            if d < min_dist:
+                                min_dist = d
+                                nearest_label = f"Step {s.num} ({pf})"
+                    elif pf in ("2780.dat", "32002.dat") and _rot == ROT_Z90:
+                        if py - 20.0 < reel_plane_top_threshold:
                             d = math.hypot(px - sx, pz - sz) - 6.0
                             if d < min_dist:
                                 min_dist = d
@@ -651,14 +667,14 @@ def build_telecine() -> LDrawBookletBuilder:
         "Add East Optical Bench Rails & South Take-Up Outriggers",
         [
             "Snap two 1×12 Technic bricks (3895) onto rows 12 and 17 of the East Outrigger Deck (cols 28–39) to form the sliding track for the HQ Camera.",
-            "At the South edge (rows 28–35), snap two 2×8 plates (3034) onto cols 8–9 and cols 14–15 (4 studs anchored on the baseplate, 4 studs extending South—leaving cols 10–13 completely open in the middle so the bottom slip-clutch belt runs unobstructed! Tuck a ~1.3 mm cardboard shim under the South overhang).",
+            "At the South edge (rows 28–35), snap two 2×8 plates (3034) onto cols 12–13 and cols 18–19 (4 studs anchored on the baseplate, 4 studs extending South—centered squarely on col 15.5 so a straight North–South belt drives the Take-Up Reel! Tuck a ~1.3 mm cardboard shim under the South overhang).",
         ],
-        "East rails leave a 4-stud (32 mm) center channel; South outriggers leave a clear 4-stud gap underneath.",
+        "East rails leave a 4-stud (32 mm) center channel; South outriggers leave cols 14–17 wide open on col 15.5.",
     )
     b.part(DARK_BLUISH_GRAY, stud_x(33.5), -32, stud_z(12), "3895.dat", ROT_ID)
     b.part(DARK_BLUISH_GRAY, stud_x(33.5), -32, stud_z(17), "3895.dat", ROT_ID)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(8.5), -8, stud_z(31.5), "3034.dat", ROT_Y90)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(14.5), -8, stud_z(31.5), "3034.dat", ROT_Y90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(12.5), -8, stud_z(31.5), "3034.dat", ROT_Y90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(18.5), -8, stud_z(31.5), "3034.dat", ROT_Y90)
 
     b.step(
         "Bag 1 · Foundation",
@@ -716,52 +732,52 @@ def build_telecine() -> LDrawBookletBuilder:
         "Bag 1 · Foundation",
         "Take-Up Pedestal — Base & Lower Plate (On South Outriggers)",
         [
-            "On the South Outrigger Plates (rows 34–35), snap two 2×2 bricks (3003) onto cols 8–9 and cols 14–15.",
-            "Snap one 2×8 Technic Plate (3738) flat across the top—its center spindle sits at (col 11.5, row 34.5), keeping the belt path centered cleanly inside the gap between the outrigger plates.",
+            "On the South Outrigger Plates (rows 34–35), snap two 2×2 bricks (3003) onto cols 12–13 and cols 18–19.",
+            "Snap one 2×8 Technic Plate (3738) flat across the top—its center spindle sits at (col 15.5, row 34.5), directly in line North–South with the Driven Pinch Roller shaft so an uncrossed rubber band winds film smoothly!",
         ],
-        "Take-Up base straddles the open belt channel on the two South 2×8 outriggers.",
+        "Take-Up spindle aligns straight South of the Driven shaft along col 15.5.",
     )
-    b.part(LIGHT_BLUISH_GRAY, stud_x(8.5), -32, stud_z(34.5), "3003.dat", ROT_ID)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(14.5), -32, stud_z(34.5), "3003.dat", ROT_ID)
-    b.part(DARK_BLUISH_GRAY, stud_x(11.5), -40, stud_z(34.5), "3738.dat", ROT_ID)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(12.5), -32, stud_z(34.5), "3003.dat", ROT_ID)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(18.5), -32, stud_z(34.5), "3003.dat", ROT_ID)
+    b.part(DARK_BLUISH_GRAY, stud_x(15.5), -40, stud_z(34.5), "3738.dat", ROT_ID)
 
     b.step(
         "Bag 1 · Foundation",
         "Take-Up Pedestal — Riser Bricks + First Height-Match Plates",
         [
-            "Stack one 2×2 brick (3003) plus one 2×2 plate (3022) on each end (cols 8–9 and cols 14–15). Using 1 brick + 2 plates here cancels out the +1 plate height of the South Outriggers so both reels end up dead-level!",
+            "Stack one 2×2 brick (3003) plus one 2×2 plate (3022) on each end (cols 12–13 and cols 18–19). Using 1 brick + 2 plates here cancels out the +1 plate height of the South Outriggers so both reels end up dead-level!",
         ],
         "Riser columns sit flush at y = -72.",
     )
-    b.part(LIGHT_BLUISH_GRAY, stud_x(8.5), -64, stud_z(34.5), "3003.dat", ROT_ID)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(14.5), -64, stud_z(34.5), "3003.dat", ROT_ID)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(8.5), -72, stud_z(34.5), "3022.dat", ROT_ID)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(14.5), -72, stud_z(34.5), "3022.dat", ROT_ID)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(12.5), -64, stud_z(34.5), "3003.dat", ROT_ID)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(18.5), -64, stud_z(34.5), "3003.dat", ROT_ID)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(12.5), -72, stud_z(34.5), "3022.dat", ROT_ID)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(18.5), -72, stud_z(34.5), "3022.dat", ROT_ID)
 
     b.step(
         "Bag 1 · Foundation",
         "Take-Up Pedestal — Second Height-Match Plate Pair",
         [
-            "Add the second 2×2 plate (3022) onto each end (cols 8–9 and cols 14–15), bringing the Take-Up risers to the EXACT same y = -80 height as the North Supply pedestal!",
+            "Add the second 2×2 plate (3022) onto each end (cols 12–13 and cols 18–19), bringing the Take-Up risers to the EXACT same y = -80 height as the North Supply pedestal!",
         ],
         "Both Supply and Take-Up riser tops match level to the tenth of a millimeter.",
     )
-    b.part(LIGHT_BLUISH_GRAY, stud_x(8.5), -80, stud_z(34.5), "3022.dat", ROT_ID)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(14.5), -80, stud_z(34.5), "3022.dat", ROT_ID)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(12.5), -80, stud_z(34.5), "3022.dat", ROT_ID)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(18.5), -80, stud_z(34.5), "3022.dat", ROT_ID)
 
     b.step(
         "Bag 1 · Foundation",
-        "Take-Up Pedestal — Top Bearing, Axle & Bottom Pulley",
+        "Take-Up Pedestal — Top Bearing, Axle & 2:1 Slip-Clutch Groove Bush",
         [
             "Snap the upper 2×8 Technic Plate (3738) on top of the South risers (at the exact same y = -88 height as the Supply Reel!).",
-            "Drop the vertical 10L axle (3737) down through the center gap, threading the yellow Wedge Belt Pulley (4185) at y = -16 and a 1L bushing (3713) on top.",
+            "Drop the vertical 10L axle (3737) down through the center gap, threading a yellow 1L Technic Bush (3713, ~10 mm groove) at y = -16—driven by the ~20 mm Driven pulley (4185), this smaller groove gives a ~2:1 slip-clutch overdrive so even small empty 3\" reel cores wind taut and slip gently!",
         ],
-        "The bottom yellow pulley spins cleanly in the open channel between the South outriggers.",
+        "The bottom yellow 1L bush sits cleanly at y = -16 inside the open channel between the South outriggers.",
     )
-    b.part(DARK_BLUISH_GRAY, stud_x(11.5), -88, stud_z(34.5), "3738.dat", ROT_ID)
-    b.part(BLACK, stud_x(11.5), -102, stud_z(34.5), "3737.dat", ROT_Z90)
-    b.part(YELLOW, stud_x(11.5), -16, stud_z(34.5), "4185.dat", ROT_X90)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(11.5), -98, stud_z(34.5), "3713.dat", ROT_X90)
+    b.part(DARK_BLUISH_GRAY, stud_x(15.5), -88, stud_z(34.5), "3738.dat", ROT_ID)
+    b.part(BLACK, stud_x(15.5), -102, stud_z(34.5), "3737.dat", ROT_Z90)
+    b.part(YELLOW, stud_x(15.5), -16, stud_z(34.5), "3713.dat", ROT_X90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(15.5), -98, stud_z(34.5), "3713.dat", ROT_X90)
 
     b.step(
         "Bag 1 · Foundation",
@@ -769,11 +785,11 @@ def build_telecine() -> LDrawBookletBuilder:
         [
             "Seat your flat 8mm Take-Up Reel (green proxy) on the South vertical axle at the EXACT same height as the Supply Reel.",
         ],
-        "Both reels sit dead level in the same horizontal film plane along col 13.5.",
+        "Film travels down col 13.5 straight onto the West rim of the Take-Up Reel, winding counter-clockwise.",
     )
-    b.part(GREEN, stud_x(11.5), -118, stud_z(34.5), "3649.dat", ROT_X90)
-    b.part(DARK_BLUISH_GRAY, stud_x(11.5), -122, stud_z(34.5), "4185.dat", ROT_X90)
-    b.part(GREEN, stud_x(11.5), -138, stud_z(34.5), "3649.dat", ROT_X90)
+    b.part(GREEN, stud_x(15.5), -118, stud_z(34.5), "3649.dat", ROT_X90)
+    b.part(DARK_BLUISH_GRAY, stud_x(15.5), -122, stud_z(34.5), "4185.dat", ROT_X90)
+    b.part(GREEN, stud_x(15.5), -138, stud_z(34.5), "3649.dat", ROT_X90)
 
     # ==================================================================
     # BAG 2 — DUAL-WALL WORM GEARBOX, SMOOTH ROLLERS & BELT-CLEAR ARCHWAY
@@ -898,44 +914,55 @@ def build_telecine() -> LDrawBookletBuilder:
 
     b.step(
         "Bag 2 · Film Drive",
-        "Belt-Clear Idler Archway — East Pillar & Bridge Plate",
+        "Belt-Clear Idler Archway — East Corbel Pillar & Bridge Plate",
         [
-            "At col 17, rows 26–27, stack three 1×2 bricks (3004) to match height.",
-            "Span a 2×8 Technic Plate (3738) across cols 10–17 (rows 26–27)—forming a wide 48 mm archway underneath so the bottom slip-clutch belt runs completely unobstructed!",
+            "At col 18 (rows 26–27), stack two 1×2 bricks (3004) topped with a 2×2 corbel brick (3003) spanning cols 17–18 so the lower belt opening spans cols 10.5–17.5—keeping the straight col 15.5 belt path wide open underneath!",
+            "Span a 2×8 Technic Plate (3738) across cols 10–17 (rows 26–27) resting solidly on both West and East supports.",
         ],
-        "Both ends rest solidly on col 10 and col 17 pillars; 6 studs stay completely open underneath.",
+        "Both ends rest solidly on col 10 and cols 17–18; the entire col 15.5 belt corridor stays >4 mm clear.",
     )
-    b.part(LIGHT_BLUISH_GRAY, stud_x(17), -24, stud_z(26.5), "3004.dat", ROT_Y90)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(17), -48, stud_z(26.5), "3004.dat", ROT_Y90)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(17), -72, stud_z(26.5), "3004.dat", ROT_Y90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(18), -24, stud_z(26.5), "3004.dat", ROT_Y90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(18), -48, stud_z(26.5), "3004.dat", ROT_Y90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(17.5), -72, stud_z(26.5), "3003.dat", ROT_ID)
     b.part(DARK_BLUISH_GRAY, stud_x(13.5), -80, stud_z(26.5), "3738.dat", ROT_ID)
 
     b.step(
         "Bag 2 · Film Drive",
-        "Install Yellow Pivoting Idler Arm, Pivot Pin & 4L Axle",
+        "Install Flat Yellow Idler Arm, 3/4 Pivot Pin, 4L Axle & Moving Tension Pin",
         [
-            "Center the yellow 1×7 Technic liftarm (32524) on col 11.5 spanning rows 20.5–26.5, sitting cleanly above the archway studs.",
-            "Push a vertical gray frictionless pin (3673) into its South end hole (col 11.5, row 26.5) into the archway plate, and push the vertical 4L axle (3705) through its North end hole (col 11.5, row 20.5).",
+            "Lay the yellow 1×7 Technic liftarm (32524) FLAT on col 11.5 spanning rows 20.5–26.5 (holes facing straight UP–DOWN, clearing the archway studs underneath).",
+            "Push a Tan 3/4 Technic Pin (32002, short 10 LDU end down!) through its South hole (col 11.5, row 26.5) so it locks snugly into the thin 2×8 archway plate with zero vertical play, push the vertical 4L axle (3705) through its North hole (col 11.5, row 20.5), and press a vertical Black Friction Pin (2780) into its middle hole (col 11.5, row 23.5) flush atop the arm.",
         ],
-        "The yellow arm pivots effortlessly on the South gray pin, swinging the North 4L axle toward the driven tire.",
+        "Yellow arm lies flat and pivots smoothly on the snug 3/4 pin with zero vertical wobble.",
     )
-    b.part(YELLOW, stud_x(11.5), -94, stud_z(23.5), "32524.dat", ROT_Z90)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(11.5), -88, stud_z(26.5), "3673.dat", ROT_Z90)
+    b.part(YELLOW, stud_x(11.5), -94, stud_z(23.5), "32524.dat", ROT_ID)
+    b.part(TAN, stud_x(11.5), -82, stud_z(26.5), "32002.dat", ROT_Z90)
     b.part(BLACK, stud_x(11.5), -124, stud_z(20.5), "3705.dat", ROT_Z90)
+    b.part(BLACK, stud_x(11.5), -104, stud_z(23.5), "2780.dat", ROT_Z90)
 
     b.step(
         "Bag 2 · Film Drive",
-        "Mount Idler Pinch Tire & Underneath Slip-Clutch Route Marker",
+        "Mount Idler Pinch Tire & Top Lock Bush",
         [
             "Mount the second 30.4×14 VR rubber tire (55982 + 58090) onto the vertical 4L axle at Film Plane Height (y = -122), locked above by a 1L bush (3713).",
-            "Hook a gentle #16 rubber band from the yellow arm to the gearbox frame for light pinch pressure, and loop your thin slip-clutch rubber band diagonally UNDER the archway and through the open channel between the two South outrigger plates to the Take-Up bottom pulley (yellow tile marks row 29.5).",
         ],
-        "Both pinch tires meet right along col 13.5 with ~0.6 mm resting gap; belt travels straight through the open South channel.",
+        "Both pinch tires meet right along col 13.5 with ~0.6 mm resting gap.",
     )
     b.part(LIGHT_BLUISH_GRAY, stud_x(11.5), -122, stud_z(20.5), "55982.dat", ROT_X90)
     b.part(BLACK, stud_x(11.5), -122, stud_z(20.5), "58090.dat", ROT_X90)
     b.part(LIGHT_BLUISH_GRAY, stud_x(11.5), -149, stud_z(20.5), "3713.dat", ROT_X90)
-    b.part(YELLOW, stud_x(12), -8, stud_z(29.5), "2431.dat", ROT_Y90)
+
+    b.step(
+        "Bag 2 · Film Drive",
+        "Install Stationary 3/4 Tension Pin & Uncrossed 2:1 Belt Route Marker",
+        [
+            "Push the second Tan 3/4 Technic Pin (32002, short end down!) snugly into the thin 2×8 archway plate at (col 15.5, row 26.5), and loop a gentle #12/#16 rubber band from the yellow arm's black pin to this anchor pin (completely below the tires and film!).",
+            "Loop a thin, uncrossed slip-clutch rubber band straight North–South (along yellow route marker tile row 29.5) from the Driven bottom pulley (4185) at (col 15.5, row 20.5) to the smaller yellow 1L Take-Up bush groove at (col 15.5, row 34.5) for smooth ~2:1 take-up overdrive.",
+        ],
+        "Both 3/4 pins sit tight in the thin Technic plate; pinch band pulls the idler tire lightly East while straight belt turns Take-Up CCW.",
+    )
+    b.part(TAN, stud_x(15.5), -82, stud_z(26.5), "32002.dat", ROT_Z90)
+    b.part(YELLOW, stud_x(15), -8, stud_z(29.5), "2431.dat", ROT_Y90)
 
     # ==================================================================
     # BAG 3 — PRECISION 1.6MM SNOT FILM GATE, DIFFUSER & 32MM LIGHT TUNNEL
@@ -1248,7 +1275,7 @@ def build_telecine() -> LDrawBookletBuilder:
         "Bag 4 · Camera & LED",
         "Complete Film Path Through Smooth Pinch Rollers & Calibrate",
         [
-            "Continue threading through the smooth 58090 pinch rollers (row 20.5) and tangent onto the South Take-Up Reel (row 31).",
+            "Continue threading through the smooth 58090 pinch rollers (row 20.5) and tangent onto the West rim of the South Take-Up Reel (col 13.5 → col 15.5 spindle).",
             "Wire ULN2003 per docs/wiring.md, run `uv run python src/scanner.py --calibrate --show-debug`, lock focus, and start scanning!",
         ],
         "Film tracks flat inside the 1.6 mm SNOT gate, advances jerk-free across the worm gear, and centers dead-on every frame!",
