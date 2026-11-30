@@ -4,7 +4,7 @@ This shopping list covers every component in [PROJECT_SPEC.md](../PROJECT_SPEC.m
 
 Vendors are ordered by preference: **Canadian Distributors first → AliExpress → Amazon.ca / Other**.
 
-> **Estimated Total Budget (CAD, before shipping & tax):** **~\$400 – \$606 CAD** *(or **~\$315 – \$476 CAD** if you already own an external USB 3.0 SSD)*.
+> **Estimated Total Budget (CAD, before shipping & tax):** **~\$396 – \$602 CAD** *(or **~\$311 – \$472 CAD** if you already own an external USB 3.0 SSD)*.
 
 ---
 
@@ -70,20 +70,20 @@ Each 12.3 MP 12-bit DNG frame is ~18–24 MB (~70–90 GB per 50-foot / 3,600-fr
 
 ## 6. Mechanical Frame (Exact Verified LEGO / Compatible Technic Parts)
 
-Our `48×48` engineering CAD ([cad/telecine_flatbed.ldr](../cad/telecine_flatbed.ldr) & [docs/telecine_lego_booklet.pdf](telecine_lego_booklet.pdf)) is verified for **zero brick collisions, full 7-inch (400 ft) horizontal reel clearance, a precision 1.6 mm smooth SNOT film gate, dual-wall worm-axle support, and only 1× `5×7` Technic Frame (`64179`)**.
+Our `32×32` + Plate-Outrigger engineering CAD ([cad/telecine_flatbed.ldr](../cad/telecine_flatbed.ldr) & [docs/telecine_lego_booklet.pdf](telecine_lego_booklet.pdf)) uses a standard **`32×32` baseplate (`3811`)** extended with sturdy `2×12` & `2×8` outrigger plates (`>= 4` studs anchored onto the baseplate) so you don't need to buy a `48×48` sheet—while still guaranteeing **zero brick collisions, full 7-inch (400 ft) horizontal reel clearance, a precision 1.6 mm smooth SNOT film gate, dual-wall worm-axle support, and only 1× `5×7` Technic Frame (`64179`)**.
 
 You have two ways to source the Technic structure:
 - **Option A — Exact part-by-part match, fast Canadian shipping (BrickLink):** Create a wanted list on [BrickLink.com](https://www.bricklink.com/) using the exact part numbers below and filter stores by **Seller Country: Canada**. *(For a complete piece-by-piece count by color, see [docs/lego_build_guide.md](lego_build_guide.md).)*
-- **Option B — Lowest cost bulk + singles (AliExpress):** Order a bulk Technic liftarm/brick kit plus the specific `48×48` baseplate, smooth `58090`/`55982` rollers, and SNOT gate parts (`87087`/`4070`).
+- **Option B — Lowest cost bulk + singles (AliExpress):** Order a bulk Technic liftarm/brick kit plus the specific smooth `58090`/`55982` rollers and SNOT gate parts (`87087`/`4070`).
 
 | Component | Exact Verified LEGO Parts & Qty | Where to Buy | Est. CAD |
 | :--- | :--- | :--- | :--- |
-| **`48×48` Baseplate (`4186`)** | `1× 4186` (`38.4 × 38.4 cm` — required for full 3"/5"/7" 8mm reel clearance around the gate & drive!) | **BrickLink (CA)** / **Amazon.ca:** [48×48 Baseplate](https://www.amazon.ca/s?k=48x48+baseplate+compatible) | \$10 – \$16 |
+| **`32×32` Baseplate + Plate Outriggers** | `1× 3811` (`32×32` Baseplate, `25.6 × 25.6 cm`) + `3× 2445` (`2×12` Plate, East Camera deck) + `2× 3034` (`2×8` Plate, South Take-Up outriggers) + `4× 3022` (`2×2` Plate height compensation) + thin `~1.3 mm` cardboard shims under overhangs | **Use your existing `32×32` baseplate!** · Plates via **BrickLink (CA)** / bulk stash | \$6 – \$12 |
 | **Core Technic Frame, Axles, Gears & Pulleys** | **`1× 64179`** (`5×7` Frame — *only 1 needed!*), `1× 4716` (2L Worm Gear), `1× 3648` (24T Gear), `2× 4185` (Pulleys), `4× 3737` (10L Axles), `1× 3705` (4L Axle), `7× 3713` (1L Bush), `4× 2780` (Black Pins), `1× 3673` (Gray Frictionless Pin), `1× 32524` (`1×7` Liftarm) | **BrickLink (CA):** Search exact IDs (`64179`, `4716`, `3648`, `3737`, etc.)<br>**AliExpress:** Technic gear/axle/pin pack | \$15 – \$25 |
-| **Technic Bricks & Bearing Plates** | `2× 3703` (`1×16` Optical Bench Rails), `6× 3894` (`1×6` Gearbox Walls), `6× 3738` (`2×8` Technic Plates w/ Holes) | **BrickLink (CA)** / **AliExpress** | \$10 – \$18 |
-| **Smooth Flat-Profile Pinch Rollers (2×)** | `2× 58090` (Smooth-Edge `30.4×14 VR` Rubber Tires) + `2× 55982` (`14×18` Axle-Hole Wheel Rims) + thin `#16` silicone rubber bands | **BrickLink (CA):** `58090` + `55982` | \$4 – \$8 |
-| **Precision 1.6 mm SNOT Film Gate + Black Light Tunnel** | **SNOT Gate:** `2× 87087`, `2× 4070`, `10× 3024`, `4× 3070b`, `2× 2431` (All Black)<br>**Pedestals & 32 mm Tunnel:** `25× 3001` (`24×` Black, `1×` Dark Gray), `40× 3010` (Black `1×4`), `12× 3003` (`2×2` Gray), `9× 3004` (`1×2` Gray), `6× 3795` (Black `2×6` Plate), `11× 3020` (`8×` Black, `2×` Light Gray, `1×` Blue `2×4` Plate) | **BrickLink (CA):** Filter by Color: Black + Light/Dark Bluish Gray<br>**AliExpress:** Black bricks/plates + SNOT bricks | \$18 – \$30 |
-| **Section 6 Subtotal** | *(Total mechanical structure: 166 real LEGO pieces + 2 acrylic diffuser stand-in slots)* | | **\$57 – \$97** |
+| **Technic Bricks & Bearing Plates** | `2× 3895` (`1×12` East Camera Track Rails), `6× 3894` (`1×6` Gearbox Walls), `6× 3738` (`2×8` Technic Plates w/ Holes) | **BrickLink (CA)** / **AliExpress** | \$10 – \$18 |
+| **Smooth Flat-Profile Pinch Rollers (2×)** | `2× 58090` (Flat-Sidewall `30.4×14 VR` Rubber Tires) + `2× 55982` (`14×18` Axle-Hole Wheel Rims) + thin `#16` silicone rubber bands | **BrickLink (CA):** `58090` + `55982` | \$4 – \$8 |
+| **Precision 1.6 mm SNOT Film Gate + Black Light Tunnel** | **SNOT Gate:** `2× 87087`, `2× 4070`, `10× 3024`, `4× 3070b`, `2× 2431` (All Black)<br>**Pedestals & 32 mm Tunnel:** `25× 3001` (`24×` Black, `1×` Dark Gray), `40× 3010` (Black `1×4`), `10× 3003` (`2×2` Gray), `9× 3004` (`1×2` Gray), `6× 3795` (Black `2×6` Plate), `9× 3020` (`6×` Black, `2×` Light Gray, `1×` Blue `2×4` Plate) | **BrickLink (CA):** Filter by Color: Black + Light/Dark Bluish Gray<br>**AliExpress:** Black bricks/plates + SNOT bricks | \$18 – \$30 |
+| **Section 6 Subtotal** | *(Total mechanical structure: 171 real LEGO pieces + 2 acrylic diffuser stand-in slots)* | | **\$53 – \$93** |
 
 ---
 
@@ -96,9 +96,9 @@ You have two ways to source the Technic structure:
 | 3. Motion Control & Solderless Wiring | \$19 | \$46 |
 | 4. Illumination & Diffuser | \$35 | \$60 |
 | 5. External USB 3.0 SSD (500GB – 1TB) | \$85 | \$130 |
-| 6. Mechanical Frame (Exact Verified Technic Parts) | \$57 | \$97 |
-| **Grand Total** | **\$400** | **\$606** |
-| *Grand Total (if you already own an SSD)* | *\$315* | *\$476* |
+| 6. Mechanical Frame (Exact Verified Technic Parts) | \$53 | \$93 |
+| **Grand Total** | **\$396** | **\$602** |
+| *Grand Total (if you already own an SSD)* | *\$311* | *\$472* |
 
 ---
 
