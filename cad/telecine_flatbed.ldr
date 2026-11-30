@@ -228,14 +228,14 @@
 1 0 -20 -144 -20 0 0 1 0 1 0 -1 0 0 3020.dat
 0 STEP
 
-0 // STEP 33 (Bag 3 · Optics Gate): Build 3mm Acrylic Diffuser Stand (West of Gate, Col 8) [4 pcs]
+0 // STEP 33 (Bag 3 · Optics Gate): Build Milk-Jug Diffuser Stand (West of Gate, Col 8) [4 pcs]
 1 0 -150 -24 -20 0 0 1 0 1 0 -1 0 0 3010.dat
 1 0 -150 -48 -20 0 0 1 0 1 0 -1 0 0 3010.dat
 1 0 -150 -72 -20 0 0 1 0 1 0 -1 0 0 3010.dat
 1 0 -150 -96 -20 0 0 1 0 1 0 -1 0 0 3010.dat
 0 STEP
 
-0 // STEP 34 (Bag 3 · Optics Gate): Seat the Milky-White 3mm Cast Acrylic Diffuser [2 pcs]
+0 // STEP 34 (Bag 3 · Optics Gate): Seat the Recycled White Milk-Jug HDPE Diffuser [2 pcs]
 1 15 -150 -120 -20 0 0 1 0 1 0 -1 0 0 3010.dat
 1 15 -150 -144 -20 0 0 1 0 1 0 -1 0 0 3010.dat
 0 STEP

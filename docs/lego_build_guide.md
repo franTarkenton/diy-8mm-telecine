@@ -17,7 +17,7 @@ This manual uses a **Flatbed Layout** (like a Steenbeck film editor): both 8mm r
 
 ---
 
-## Exact Verified Master Parts List (173 Real LEGO Pieces + 2 Acrylic Slot Stand-Ins)
+## Exact Verified Master Parts List (173 Real LEGO Pieces + 2 Diffuser Slot Stand-Ins)
 
 *(Excludes the translucent amber film strip visual guide, LED stand-in bricks, 35mm lens/camera PCB bricks, and the 40T visual reel flange proxies in `cad/telecine_flatbed.ldr`.)*
 
@@ -56,7 +56,7 @@ This manual uses a **Flatbed Layout** (like a Steenbeck film editor): both 8mm r
 | 1 | — | **`5mm × 5mm` Flexible Shaft Coupler** *(or `3/16"` ID vinyl tubing + 2 zip-ties)* | Silver / Clear | Joins 28BYJ-48 `5mm` shaft to Step 18 `10L` worm axle |
 | — | `#16` Bands & Zip-ties | Small Silicone Rubber Bands, Cable Ties & `~1.3 mm` Cardboard Shims | Any | Pinch tension, slip-clutch belt, motor mount & overhang support |
 
-*(Note: The `2× White 3010` bricks in Steps 33–34 mark where your **3 mm milky-white cast acrylic (#2447)** diffuser sits; the `5× Amber 6636` tiles in Steps 53–54 are a **visual film-path guide**, not LEGO parts.)*
+*(Note: The `2× White 3010` bricks in Steps 33–34 mark where your **recycled white milk-jug HDPE diffuser (`~35 × 25 mm`)** sits—tape or clip it across the col-8 stand; the `5× Amber 6636` tiles in Steps 53–54 are a **visual film-path guide**, not LEGO parts.)*
 
 ---
 

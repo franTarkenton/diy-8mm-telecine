@@ -1075,11 +1075,11 @@ def build_telecine() -> LDrawBookletBuilder:
 
     b.step(
         "Bag 3 · Optics Gate",
-        "Build 3mm Acrylic Diffuser Stand (West of Gate, Col 8)",
+        "Build Milk-Jug Diffuser Stand (West of Gate, Col 8)",
         [
             "At col 8 (rows 13–16, 3 studs West of the Film Gate), stack four black 1×4 bricks (3010) on baseplate studs.",
         ],
-        "Sits squarely parallel to the Film Gate with 24 mm separation so diffuser dust stays out of focus.",
+        "Sits squarely parallel to the Film Gate with 24 mm separation so diffuser texture/dust stays completely out of focus.",
     )
     b.part(BLACK, stud_x(8), -24, stud_z(14.5), "3010.dat", ROT_Y90)
     b.part(BLACK, stud_x(8), -48, stud_z(14.5), "3010.dat", ROT_Y90)
@@ -1088,11 +1088,11 @@ def build_telecine() -> LDrawBookletBuilder:
 
     b.step(
         "Bag 3 · Optics Gate",
-        "Seat the Milky-White 3mm Cast Acrylic Diffuser",
+        "Seat the Recycled White Milk-Jug HDPE Diffuser",
         [
-            "Seat your 3mm #2447 milky-white translucent cast acrylic sheet (shown as white bricks) cleanly atop the col-8 diffuser stand.",
+            "Cut a flat ~35 × 25 mm square from a clean, neutral-white translucent HDPE milk jug and tape or clip it cleanly atop the col-8 diffuser stand (shown as white bricks).",
         ],
-        "Covers the full 4-stud aperture height evenly.",
+        "Covers the full 4-stud aperture height evenly—24 mm behind the gate so any surface texture blurs completely away.",
     )
     b.part(WHITE, stud_x(8), -120, stud_z(14.5), "3010.dat", ROT_Y90)
     b.part(WHITE, stud_x(8), -144, stud_z(14.5), "3010.dat", ROT_Y90)

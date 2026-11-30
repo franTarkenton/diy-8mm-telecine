@@ -4,7 +4,7 @@ This shopping list covers every component in [PROJECT_SPEC.md](../PROJECT_SPEC.m
 
 Vendors are ordered by preference: **Canadian Distributors first → AliExpress → Amazon.ca / Other**.
 
-> **Estimated Total Budget (CAD, before shipping & tax):** **~\$396 – \$602 CAD** *(or **~\$311 – \$472 CAD** if you already own an external USB 3.0 SSD)*.
+> **Estimated Total Budget (CAD, before shipping & tax):** **~\$386 – \$582 CAD** *(or **~\$301 – \$452 CAD** if you already own an external USB 3.0 SSD)*.
 
 ---
 
@@ -52,8 +52,8 @@ Standard 8mm frames are tiny (4.5 mm × 3.3 mm). A fixed 35mm C-mount CCTV lens 
 | Item | What to Look For | Where to Buy | Est. CAD |
 | :--- | :--- | :--- | :--- |
 | **CRI 95+ Bi-Color Mini LED Video Light (USB-C)** | Look for **CRI 95+**, USB-C powered (so it can run continuously plugged into a wall charger without draining the battery), adjustable to **5600K**. Popular choice: **Ulanzi VL49 (Bi-Color or RGB)** or **VIJIM VL81**. | **Amazon.ca:** [Ulanzi VL49 LED Video Light](https://www.amazon.ca/s?k=Ulanzi+VL49)<br>**AliExpress:** [Ulanzi VL49 Bi-Color](https://www.aliexpress.com/wholesale?SearchText=Ulanzi+VL49+bi-color+CRI+95) | \$25 – \$40 |
-| **3mm (1/8") Milky-White Translucent Cast Acrylic Sheet** | Ask for **#2447 White Translucent Cell-Cast Acrylic** (signage/light-box diffuser grade). You only need a small piece (~4"×4" or 6"×6"). | **Canadian (cut-to-size):** [Plastic World (Toronto, ships Canada-wide)](https://plasticworld.ca/) · [Canada Plastics](https://www.canada-plastics.com/) · [Plasticuts](https://plasticuts.ca/)<br>**Amazon.ca:** [3mm milky white translucent cast acrylic](https://www.amazon.ca/s?k=milky+white+translucent+cast+acrylic+3mm) | \$10 – \$20 |
-| **Section 4 Subtotal** | | | **\$35 – \$60** |
+| **DIY Milk-Jug HDPE Diffuser (`~35 mm × 25 mm`)** | Cut a flat square with scissors from a clean, neutral-white translucent HDPE milk jug (or white plastic bottle). Hold it up to the VL49 first to verify it doesn't add a yellow/blue tint. Because it sits **24 mm behind the film gate**, the macro lens's `<0.5 mm` depth of field completely blurs out any plastic texture. *(Optional upgrade: a 2"×3" `#2447` acrylic sample chip or `Lee 216` diffusion gel swatch.)* | **Recycled (Free!)** — clean white translucent HDPE milk jug | \$0 |
+| **Section 4 Subtotal** | | | **\$25 – \$40** |
 
 ---
 
@@ -83,7 +83,7 @@ You have two ways to source the Technic structure:
 | **Technic Bricks & Bearing Plates** | `2× 3895` (`1×12` East Camera Track Rails), `6× 3894` (`1×6` Gearbox Walls), `6× 3738` (`2×8` Technic Plates w/ Holes) | **BrickLink (CA)** / **AliExpress** | \$10 – \$18 |
 | **Smooth Flat-Profile Pinch Rollers (2×)** | `2× 58090` (Flat-Sidewall `30.4×14 VR` Rubber Tires) + `2× 55982` (`14×18` Axle-Hole Wheel Rims) + thin `#16` silicone rubber bands | **BrickLink (CA):** `58090` + `55982` | \$4 – \$8 |
 | **Precision 1.6 mm SNOT Film Gate + Black Light Tunnel** | **SNOT Gate:** `2× 87087`, `2× 4070`, `10× 3024`, `4× 3070b`, `2× 2431` (All Black)<br>**Pedestals & 32 mm Tunnel:** `25× 3001` (`24×` Black, `1×` Dark Gray), `40× 3010` (Black `1×4`), `11× 3003` (`2×2` Gray), `8× 3004` (`1×2` Gray), `6× 3795` (Black `2×6` Plate), `9× 3020` (`6×` Black, `2×` Light Gray, `1×` Blue `2×4` Plate) | **BrickLink (CA):** Filter by Color: Black + Light/Dark Bluish Gray<br>**AliExpress:** Black bricks/plates + SNOT bricks | \$18 – \$30 |
-| **Section 6 Subtotal** | *(Total mechanical structure: 173 real LEGO pieces + 2 acrylic diffuser stand-in slots)* | | **\$53 – \$93** |
+| **Section 6 Subtotal** | *(Total mechanical structure: 173 real LEGO pieces + 2 diffuser stand-in slots)* | | **\$53 – \$93** |
 
 ---
 
@@ -94,11 +94,11 @@ You have two ways to source the Technic structure:
 | 1. Raspberry Pi Compute & HQ Camera | \$169 | \$198 |
 | 2. Macro Optics (35mm C-Mount + Tubes) | \$35 | \$75 |
 | 3. Motion Control & Solderless Wiring | \$19 | \$46 |
-| 4. Illumination & Diffuser | \$35 | \$60 |
+| 4. Illumination & Diffuser | \$25 | \$40 |
 | 5. External USB 3.0 SSD (500GB – 1TB) | \$85 | \$130 |
 | 6. Mechanical Frame (Exact Verified Technic Parts) | \$53 | \$93 |
-| **Grand Total** | **\$396** | **\$602** |
-| *Grand Total (if you already own an SSD)* | *\$311* | *\$472* |
+| **Grand Total** | **\$386** | **\$582** |
+| *Grand Total (if you already own an SSD)* | *\$301* | *\$452* |
 
 ---
 
@@ -106,4 +106,4 @@ You have two ways to source the Technic structure:
 
 1. **Order AliExpress items first** (Technic parts, 35mm C-mount lens, macro extension rings, and 5mm-to-Technic coupler) since they take 2–3 weeks to arrive in Canada.
 2. **Order your Canadian electronics bundle** from **PiShop.ca** (Raspberry Pi 4/5, HQ Camera, power supply, microSD) + **BC Robotics / Elmwood Electronics** (28BYJ-48 + ULN2003, DuPont wires).
-3. **Grab the LED light, 3mm translucent acrylic, and USB 3.0 SSD** from **Amazon.ca / Plastic World / Canada Computers** once you're ready to assemble.
+3. **Grab the LED light and USB 3.0 SSD** from **Amazon.ca / Canada Computers** once you're ready to assemble, and cut your `~35 × 25 mm` diffuser square from a clean white milk jug.
