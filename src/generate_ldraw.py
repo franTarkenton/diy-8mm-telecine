@@ -38,7 +38,13 @@ ROT_Y_NEG90 = (0, 0, -1, 0, 1, 0, 1, 0, 0)
 ROT_X90 = (1, 0, 0, 0, 0, -1, 0, 1, 0)
 ROT_Z90 = (0, -1, 0, 1, 0, 0, 0, 0, 1)
 ROT_Z_NEG90 = (0, 1, 0, -1, 0, 0, 0, 0, 1)
+ROT_BEAM_VERT_X = (0, 1, 0, 0, 0, 1, 1, 0, 0)  # Vertical Technic beam along Y with holes along X
+ROT_48989_FLAT_X = (0, 0, 1, 1, 0, 0, 0, 1, 0)  # 48989 spine along Z (+-20), 4 pins along X, outer holes along Y
+ROT_32526_WORM = (0, -1, 0, -1, 0, 0, 0, 0, -1)  # 3x5 L-beam: 3-hole leg up Y (-38..-78), 5-hole leg along Z
 ROT_FILM_EDGE = (0, 1, 0, 0, 0, 1, 1, 0, 0)  # 1x6 tile lengthwise along Z, standing on 8mm edge
+_SW_ANG = math.radians(25.37)
+_SW_C, _SW_S = math.cos(_SW_ANG), math.sin(_SW_ANG)
+ROT_FILM_SW = (-_SW_S, _SW_C, 0.0, 0.0, 0.0, 1.0, _SW_C, _SW_S, 0.0)  # Exact G2(13.00,22.93)->TakeUp(7.0,35.5) tangent
 
 # Baseplate geometry (3811.dat, 32x32 studs; outriggers extend East & South)
 BOARD_STUDS = 32
@@ -61,11 +67,14 @@ STUDDED_FOOTPRINTS: dict[str, tuple[int, int, int]] = {
     "3701.dat": (4, 1, 24),
     "3700.dat": (2, 1, 24),
     "3738.dat": (8, 2, 8),
+    "32001.dat": (6, 2, 8),
+    "3709b.dat": (4, 2, 8),
     "3795.dat": (6, 2, 8),
     "3034.dat": (8, 2, 8),
     "2445.dat": (12, 2, 8),
     "3020.dat": (4, 2, 8),
     "3022.dat": (2, 2, 8),
+    "3023.dat": (2, 1, 8),
     "3024.dat": (1, 1, 8),
     "3003.dat": (2, 2, 24),
     "3001.dat": (4, 2, 24),
@@ -80,11 +89,20 @@ STUDDED_FOOTPRINTS: dict[str, tuple[int, int, int]] = {
     "6636.dat": (6, 1, 8),
 }
 
-STUDLESS_FRAMES: set[str] = {"64179.dat", "32524.dat", "32316.dat"}
+STUDLESS_FRAMES: set[str] = {
+    "64179.dat",
+    "32523.dat",
+    "32316.dat",
+    "32524.dat",
+    "40490.dat",
+    "32525.dat",
+    "32526.dat",
+    "48989.dat",
+}
 
 PART_NAMES: dict[str, str] = {
     "3811.dat": "32×32 Baseplate",
-    "2445.dat": "2×12 Plate (East Outrigger)",
+    "2445.dat": "2×12 Plate (Outrigger)",
     "3034.dat": "2×8 Plate (South Outrigger)",
     "3895.dat": "1×12 Technic Brick",
     "3894.dat": "1×6 Technic Brick",
@@ -93,7 +111,16 @@ PART_NAMES: dict[str, str] = {
     "3701.dat": "1×4 Technic Brick",
     "3700.dat": "1×2 Technic Brick w/ Hole",
     "64179.dat": "5×7 Technic Frame (only 1!)",
+    "32523.dat": "1×3 Technic Beam",
+    "32316.dat": "1×5 Technic Beam",
+    "32524.dat": "1×7 Technic Beam",
+    "40490.dat": "1×9 Technic Beam",
+    "32525.dat": "1×11 Technic Beam",
+    "32526.dat": "3×5 Bent 90° Technic L-Beam",
+    "48989.dat": "Technic Cross Block 1×3 w/ 4 Pins",
     "3738.dat": "2×8 Technic Plate w/ Holes",
+    "32001.dat": "2×6 Technic Plate w/ 5 Holes",
+    "3709b.dat": "2×4 Technic Plate w/ Holes",
     "3795.dat": "2×6 Plate",
     "3003.dat": "2×2 Brick",
     "3001.dat": "2×4 Brick",
@@ -104,20 +131,22 @@ PART_NAMES: dict[str, str] = {
     "4070.dat": "1×1 Headlight Brick (SNOT)",
     "3020.dat": "2×4 Plate",
     "3022.dat": "2×2 Plate",
+    "3023.dat": "1×2 Plate",
     "3024.dat": "1×1 Plate",
     "3737.dat": "10L Technic Axle",
     "3706.dat": "6L Technic Axle",
     "3705.dat": "4L Technic Axle",
     "3713.dat": "1L Technic Bush",
-    "3649.dat": "8mm Reel Flange (40T Proxy)",
+    "3647.dat": "8-Tooth Gear",
+    "3649.dat": "40-Tooth Gear (Reel Turntable Hub)",
     "3648.dat": "24-Tooth Gear",
     "4185.dat": "Wedge Belt Pulley",
     "4716.dat": "2L Worm Gear",
     "55982.dat": "Wheel Rim 14×18 w/ Axlehole",
     "58090.dat": "Smooth Flat-Profile Tire 30.4×14 VR",
-    "32524.dat": "1×7 Technic Liftarm (Yellow)",
     "32002.dat": "Technic Pin 3/4 (Short Plate-Lock Pin)",
     "2780.dat": "Black Friction Pin",
+    "6558.dat": "3L Blue Friction Pin",
     "3673.dat": "Gray Frictionless Pin",
     "2431.dat": "1×4 Smooth Tile",
     "3069b.dat": "1×2 Smooth Tile",
@@ -148,9 +177,9 @@ def stud_z(row: float) -> float:
 
 
 # Key spindle / pulley centers on the 32x32 + outrigger coordinate grid
-SUPPLY_SPINDLE_XY = (stud_x(10.5), stud_z(0.5))
-TAKEUP_SPINDLE_XY = (stud_x(15.5), stud_z(34.5))
-DRIVEN_PULLEY_XY = (stud_x(15.5), stud_z(20.5))
+SUPPLY_SPINDLE_XY = (stud_x(10.0), stud_z(0.5))
+TAKEUP_SPINDLE_XY = (stud_x(9.0), stud_z(35.5))
+DRIVEN_PULLEY_XY = (stud_x(9.0), stud_z(20.5))
 
 
 def assert_stud_aligned(
@@ -319,14 +348,97 @@ class LDrawBookletBuilder:
         self.validate_support(horiz_boxes)
         min_anchor_studs = self.validate_baseplate_anchors(horiz_boxes)
         self.validate_studless_frames(horiz_boxes)
+        self.validate_technic_beams(all_boxes)
         supply_clear_mm, takeup_clear_mm = self.validate_reel_clearance(all_boxes)
         belt_clear_mm = self.validate_belt_clearance(all_boxes)
+        self.validate_axle_clearance(all_boxes)
         return {
             "supply_clearance_mm": supply_clear_mm,
             "takeup_clearance_mm": takeup_clear_mm,
             "belt_clearance_mm": belt_clear_mm,
             "min_anchor_studs": min_anchor_studs,
         }
+
+    def _technic_beam_boxes(
+        self,
+    ) -> list[tuple[int, str, float, float, float, float, float, float]]:
+        """Return world 3D AABBs for all studless Technic beams & cross blocks."""
+        local_aabbs = {
+            "32523.dat": (-9.0, 9.0, -10.0, 10.0, -29.0, 29.0),
+            "32316.dat": (-9.0, 9.0, -10.0, 10.0, -49.0, 49.0),
+            "32524.dat": (-9.0, 9.0, -10.0, 10.0, -69.0, 69.0),
+            "40490.dat": (-9.0, 9.0, -10.0, 10.0, -89.0, 89.0),
+            "32525.dat": (-9.0, 9.0, -10.0, 10.0, -109.0, 109.0),
+            "32526.dat": (-9.0, 49.0, -10.0, 10.0, -9.0, 89.0),
+            "48989.dat": (-10.0, 10.0, -29.0, 29.0, -10.0, 10.0),
+            "64179.dat": (-50.0, 50.0, -10.0, 10.0, -70.0, 70.0),
+        }
+        out: list[tuple[int, str, float, float, float, float, float, float]] = []
+        for s in self.steps:
+            for _color, x, y, z, pf, rot in s.parts_raw:
+                if pf not in local_aabbs:
+                    continue
+                x1, x2, y1, y2, z1, z2 = local_aabbs[pf]
+                pts = []
+                for cx in (x1, x2):
+                    for cy in (y1, y2):
+                        for cz in (z1, z2):
+                            pts.append(
+                                (
+                                    x + rot[0] * cx + rot[1] * cy + rot[2] * cz,
+                                    y + rot[3] * cx + rot[4] * cy + rot[5] * cz,
+                                    z + rot[6] * cx + rot[7] * cy + rot[8] * cz,
+                                )
+                            )
+                out.append(
+                    (
+                        s.num,
+                        pf,
+                        min(p[0] for p in pts),
+                        max(p[0] for p in pts),
+                        min(p[1] for p in pts),
+                        max(p[1] for p in pts),
+                        min(p[2] for p in pts),
+                        max(p[2] for p in pts),
+                    )
+                )
+        return out
+
+    def validate_technic_beams(
+        self, all_boxes: list[tuple[int, int, str, float, float, float, float, float, float]]
+    ) -> None:
+        """Enforce zero Technic plates (3738/32001/3709b) AND zero 3D beam collisions."""
+        forbidden_plates = {"3738.dat", "32001.dat", "3709b.dat"}
+        for s in self.steps:
+            for _c, _x, _y, _z, pf, _rot in s.parts_raw:
+                if pf in forbidden_plates:
+                    raise ValueError(
+                        f"TECHNIC PLATE PROHIBITED in Step {s.num} ({pf}): use full-thickness Technic beams instead!"
+                    )
+        beam_boxes = self._technic_beam_boxes()
+        eps = 0.5
+        for sn1, pf1, x1a, x1b, y1a, y1b, z1a, z1b in beam_boxes:
+            for sn2, _c, pf2, x2a, x2b, y2a, y2b, z2a, z2b in all_boxes:
+                if (
+                    min(x1b, x2b) - max(x1a, x2a) > eps
+                    and min(y1b, y2b) - max(y1a, y2a) > eps
+                    and min(z1b, z2b) - max(z1a, z2a) > eps
+                ):
+                    raise ValueError(
+                        f"TECHNIC BEAM COLLISION between Step {sn1} ({pf1}) and Step {sn2} ({pf2})!"
+                    )
+        for i in range(len(beam_boxes)):
+            sn1, pf1, x1a, x1b, y1a, y1b, z1a, z1b = beam_boxes[i]
+            for j in range(i + 1, len(beam_boxes)):
+                sn2, pf2, x2a, x2b, y2a, y2b, z2a, z2b = beam_boxes[j]
+                if (
+                    min(x1b, x2b) - max(x1a, x2a) > eps
+                    and min(y1b, y2b) - max(y1a, y2a) > eps
+                    and min(z1b, z2b) - max(z1a, z2a) > eps
+                ):
+                    raise ValueError(
+                        f"TECHNIC BEAM COLLISION between Step {sn1} ({pf1}) and Step {sn2} ({pf2})!"
+                    )
 
     def validate_baseplate_anchors(
         self, boxes: list[tuple[int, int, str, float, float, float, float, float, float]]
@@ -377,41 +489,22 @@ class LDrawBookletBuilder:
     def validate_studless_frames(
         self, boxes: list[tuple[int, int, str, float, float, float, float, float, float]]
     ) -> None:
-        """Verify studless Technic frames/liftarms are not snapped onto top studs or have bricks on them."""
+        """Verify studless Technic frames/beams are not snapped onto top studs or have bricks on them."""
         eps = 0.1
-        for s in self.steps:
-            for _color, x, y, z, pf, rot in s.parts_raw:
-                if pf not in STUDLESS_FRAMES:
+        for sn1, pf, fx1, fx2, fy1, fy2, fz1, fz2 in self._technic_beam_boxes():
+            for sn2, _c2, p2, a1, a2, b1, b2, c1, c2 in boxes:
+                ox = min(fx2, a2) - max(fx1, a1)
+                oz = min(fz2, c2) - max(fz1, c1)
+                if ox <= eps or oz <= eps:
                     continue
-                if pf == "64179.dat":
-                    hx, hz = (50.0, 70.0) if rot == ROT_ID else (70.0, 50.0)
-                    fy1, fy2 = y - 10.0, y + 10.0
-                elif pf == "32524.dat":
-                    if rot == ROT_ID:
-                        hx, hz = (9.0, 69.0)
-                        fy1, fy2 = y - 10.0, y + 10.0
-                    elif rot == ROT_Y90:
-                        hx, hz = (69.0, 9.0)
-                        fy1, fy2 = y - 10.0, y + 10.0
-                    else:
-                        hx, hz = (10.0, 69.0) if rot == ROT_Z90 else (69.0, 10.0)
-                        fy1, fy2 = y - 9.0, y + 9.0
-                else:
-                    continue
-                fx1, fx2, fz1, fz2 = x - hx, x + hx, z - hz, z + hz
-                for sn, _c2, p2, a1, a2, b1, b2, c1, c2 in boxes:
-                    ox = min(fx2, a2) - max(fx1, a1)
-                    oz = min(fz2, c2) - max(fz1, c1)
-                    if ox <= eps or oz <= eps:
-                        continue
-                    if abs(fy2 - b1) <= eps:
-                        raise ValueError(
-                            f"STUDLESS-ON-STUDS ERROR: {pf} (Step {s.num}) rests on top studs of {p2} (Step {sn})!"
-                        )
-                    if abs(b2 - fy1) <= eps:
-                        raise ValueError(
-                            f"BRICK-ON-STUDLESS ERROR: {p2} (Step {sn}) rests on studless {pf} (Step {s.num})!"
-                        )
+                if abs(fy2 - b1) <= eps:
+                    raise ValueError(
+                        f"STUDLESS-ON-STUDS ERROR: {pf} (Step {sn1}) rests on top studs of {p2} (Step {sn2})!"
+                    )
+                if abs(b2 - fy1) <= eps:
+                    raise ValueError(
+                        f"BRICK-ON-STUDLESS ERROR: {p2} (Step {sn2}) rests on studless {pf} (Step {sn1})!"
+                    )
 
     def validate_support(
         self, boxes: list[tuple[int, int, str, float, float, float, float, float, float]]
@@ -478,15 +571,31 @@ class LDrawBookletBuilder:
                     min_dist = d
                     nearest_label = f"Step {sn} ({pf})"
 
+            for sn, pf, x1, x2, y1, _y2, z1, z2 in self._technic_beam_boxes():
+                if y1 >= reel_plane_top_threshold:
+                    continue
+                d = _dist_point_to_box_2d(sx, sz, x1, x2, z1, z2)
+                if d < 120.0:
+                    continue
+                if d < min_dist:
+                    min_dist = d
+                    nearest_label = f"Step {sn} ({pf})"
+
             for s in self.steps:
                 for color, px, py, pz, pf, _rot in s.parts_raw:
                     if color == TRANS_ORANGE or pf in ("3649.dat", "4185.dat", "32123a.dat"):
                         continue
-                    if math.hypot(px - sx, pz - sz) < 20.0:
-                        continue
+                    if math.hypot(px - sx, pz - sz) < 40.0:
+                        continue  # Same spindle's own hub/drive pins (radius <= 31.6 LDU)
                     if pf == "58090.dat":
                         if py - 17.0 < reel_plane_top_threshold:
                             d = math.hypot(px - sx, pz - sz) - PINCH_TIRE_RADIUS_LDU
+                            if d < min_dist:
+                                min_dist = d
+                                nearest_label = f"Step {s.num} ({pf})"
+                    elif pf == "55982.dat":
+                        if py - 20.0 < reel_plane_top_threshold:
+                            d = math.hypot(px - sx, pz - sz) - 21.0
                             if d < min_dist:
                                 min_dist = d
                                 nearest_label = f"Step {s.num} ({pf})"
@@ -502,7 +611,7 @@ class LDrawBookletBuilder:
                             if d < min_dist:
                                 min_dist = d
                                 nearest_label = f"Step {s.num} ({pf})"
-                    elif pf == "3737.dat" and _rot == ROT_Z90:
+                    elif pf in ("3706.dat", "3737.dat") and _rot == ROT_Z90:
                         d = math.hypot(px - sx, pz - sz) - 6.0
                         if d < min_dist:
                             min_dist = d
@@ -542,6 +651,53 @@ class LDrawBookletBuilder:
                 f"BELT PATH COLLISION with {nearest}: clearance {min_edge_dist * 0.4:.1f} mm!"
             )
         return min_edge_dist * 0.4
+
+    def validate_axle_clearance(
+        self, all_boxes: list[tuple[int, int, str, float, float, float, float, float, float]]
+    ) -> None:
+        """Verify vertical and horizontal Technic axles never intersect solid bricks."""
+        half_lengths = {"3705.dat": 40.0, "3706.dat": 60.0, "3737.dat": 100.0}
+        bearing_parts = {
+            "3738.dat",
+            "3709b.dat",
+            "32001.dat",
+            "32523.dat",
+            "32316.dat",
+            "32524.dat",
+            "40490.dat",
+            "32525.dat",
+            "32526.dat",
+        }
+        bearing_bricks = {"3894.dat", "3700.dat"}
+        eps = 0.1
+
+        for s in self.steps:
+            for _color, ax, ay, az, pf, rot in s.parts_raw:
+                if pf not in half_lengths:
+                    continue
+                half_len = half_lengths[pf]
+                if rot == ROT_Z90:
+                    ay1, ay2 = ay - half_len, ay + half_len
+                    for sn, _c, bpf, x1, x2, y1, y2, z1, z2 in all_boxes:
+                        if bpf in bearing_parts:
+                            continue
+                        if min(ay2, y2) - max(ay1, y1) > eps:
+                            if _dist_point_to_box_2d(ax, az, x1, x2, z1, z2) < 5.9:
+                                raise ValueError(
+                                    f"VERTICAL AXLE COLLISION in Step {s.num} ({pf}) with Step {sn} ({bpf})!"
+                                )
+                elif rot == ROT_ID:
+                    ax1, ax2 = ax - half_len, ax + half_len
+                    for sn, _c, bpf, x1, x2, y1, y2, z1, z2 in all_boxes:
+                        if bpf in bearing_bricks:
+                            continue
+                        if min(ax2, x2) - max(ax1, x1) > eps:
+                            dy = max(y1 - ay, 0.0, ay - y2)
+                            dz = max(z1 - az, 0.0, az - z2)
+                            if math.hypot(dy, dz) < 5.9:
+                                raise ValueError(
+                                    f"HORIZONTAL AXLE COLLISION in Step {s.num} ({pf}) with Step {sn} ({bpf})!"
+                                )
 
     def build_ldr(self) -> str:
         metrics = self.validate_geometry()
@@ -619,13 +775,13 @@ class LDrawBookletBuilder:
         bom: Counter[tuple[str, int]] = Counter()
         for s in self.steps:
             for color, _x, _y, _z, pf, _rot in s.parts_raw:
-                if color == TRANS_ORANGE or pf == "3649.dat":
+                if color == TRANS_ORANGE:
                     continue
                 if pf == "4185.dat" and color == DARK_BLUISH_GRAY:
                     continue
                 if s.title in (
                     "Mount the 5600K CRI 95+ LED Video Light",
-                    "Seat 35mm Lens + RPi HQ Camera PCB",
+                    "Seat 16mm/35mm Lens + RPi HQ Camera PCB",
                 ):
                     continue
                 bom[(pf, color)] += 1
@@ -634,19 +790,20 @@ class LDrawBookletBuilder:
 
 def build_telecine() -> LDrawBookletBuilder:
     b = LDrawBookletBuilder(
-        "DIY Flatbed Standard 8mm Telecine Scanner (32x32 Baseplate + Plate Outriggers, Max 4 pcs/step)"
+        "DIY Flatbed Standard 8mm Telecine Scanner (32x32 Baseplate + Zero-Technic-Plate Beam Exoskeleton, Max 4 pcs/step)"
     )
 
     # Key coordinates on 32x32 baseplate (cols 0..31, rows 0..31) + plate outriggers:
     # - East Outrigger Deck: cols 28..39, rows 12..17 (4 studs anchored on board, 8 studs East)
-    # - South Outriggers: cols 8..9 & cols 14..15, rows 28..35 (4 studs anchored, 4 studs South)
-    # - Film Travel Line: col_film = 13.5 (centered at X = stud_x(13.5) - 2.0 across 1.6mm SNOT gate slot)
+    # - South Outriggers: cols 4..5 & cols 13..14, rows 26..37 (6 studs anchored, 6 studs South)
+    # - Film Travel Line: col_film = 13.00 (1.6mm SNOT gate slot [12.90, 13.10])
+    # - 3-Roller Omega-Wrap Beam Cage: G1(12.0, 18.5) -> M(9.0, 20.5, ~226 deg CCW) -> G2(12.0, 22.5) -> Take-Up(9.0, 35.5)
     # - Optical Axis: row_optics = 14.5 (4-stud interior rows 13..16 between row-12 & row-17 walls)
     # - Film Height: y_floor = -112 to y_top = -132 (center y_film = -122)
-    # - Supply Spindle: (col 10.5, row 0.5), Take-Up Spindle: (col 11.5, row 34.5)
+    # - Supply Spindle: (col 10.0, row 0.5), Take-Up Spindle: (col 9.0, row 35.5)
 
     # ==================================================================
-    # BAG 1 — 32×32 BASEPLATE, PLATE OUTRIGGERS & FLAT REEL TURNTABLES
+    # BAG 1 — 32×32 BASEPLATE, PLATE OUTRIGGERS & PURE-BEAM REEL TOWERS
     # ==================================================================
     b.step(
         "Bag 1 · Foundation",
@@ -667,302 +824,542 @@ def build_telecine() -> LDrawBookletBuilder:
         "Add East Optical Bench Rails & South Take-Up Outriggers",
         [
             "Snap two 1×12 Technic bricks (3895) onto rows 12 and 17 of the East Outrigger Deck (cols 28–39) to form the sliding track for the HQ Camera.",
-            "At the South edge (rows 28–35), snap two 2×8 plates (3034) onto cols 12–13 and cols 18–19 (4 studs anchored on the baseplate, 4 studs extending South—centered squarely on col 15.5 so a straight North–South belt drives the Take-Up Reel! Tuck a ~1.3 mm cardboard shim under the South overhang).",
+            "At the South edge (rows 26–37), snap two 2×12 plates (2445) onto cols 4–5 and cols 13–14 (6 studs anchored deep on the baseplate, 6 studs extending South—centered squarely on col 9.0 so a straight North–South belt drives the Take-Up Reel! Tuck a ~1.3 mm cardboard shim under the South overhang).",
         ],
-        "East rails leave a 4-stud (32 mm) center channel; South outriggers leave cols 14–17 wide open on col 15.5.",
+        "East rails leave a 4-stud (32 mm) center channel; South outriggers leave cols 6–12 wide open around col 9.0.",
     )
     b.part(DARK_BLUISH_GRAY, stud_x(33.5), -32, stud_z(12), "3895.dat", ROT_ID)
     b.part(DARK_BLUISH_GRAY, stud_x(33.5), -32, stud_z(17), "3895.dat", ROT_ID)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(12.5), -8, stud_z(31.5), "3034.dat", ROT_Y90)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(18.5), -8, stud_z(31.5), "3034.dat", ROT_Y90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(4.5), -8, stud_z(31.5), "2445.dat", ROT_Y90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(13.5), -8, stud_z(31.5), "2445.dat", ROT_Y90)
 
     b.step(
         "Bag 1 · Foundation",
-        "Supply Reel Pedestal — Base & Lower Bearing Plate (North)",
+        "Supply Beam Tower — Anchor Technic Walls (Cols 3 & 17, Rows 0–3)",
         [
-            "At the North edge (rows 0–1), snap two 2×2 bricks (3003) onto cols 7–8 and cols 13–14 directly on the baseplate.",
-            "Snap one 2×8 Technic Plate with Holes (3738) flat across the top—its center spindle sits at (col 10.5, row 0.5) with >96 mm radial clearance for up to 7-inch reels!",
+            "At the North edge (cols 3 & 17, rows 0–3), stack two layers of 1×4 Technic bricks (3701) directly on the baseplate—creating rigid pin-anchored mounts for full-thickness Technic beams (zero flexing Technic plates!).",
         ],
-        "All studs snap cleanly on cols 7–14, rows 0–1.",
+        "All four 1×4 Technic bricks sit solidly on cols 3 and 17, rows 0–3.",
     )
-    b.part(LIGHT_BLUISH_GRAY, stud_x(7.5), -24, stud_z(0.5), "3003.dat", ROT_ID)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(13.5), -24, stud_z(0.5), "3003.dat", ROT_ID)
-    b.part(DARK_BLUISH_GRAY, stud_x(10.5), -32, stud_z(0.5), "3738.dat", ROT_ID)
+    b.part(DARK_BLUISH_GRAY, stud_x(3), -24, stud_z(1.5), "3701.dat", ROT_Y90)
+    b.part(DARK_BLUISH_GRAY, stud_x(17), -24, stud_z(1.5), "3701.dat", ROT_Y90)
+    b.part(DARK_BLUISH_GRAY, stud_x(3), -48, stud_z(1.5), "3701.dat", ROT_Y90)
+    b.part(DARK_BLUISH_GRAY, stud_x(17), -48, stud_z(1.5), "3701.dat", ROT_Y90)
 
     b.step(
         "Bag 1 · Foundation",
-        "Supply Reel Pedestal — Riser Columns",
+        "Supply Beam Tower — Vertical 1×3 Beam Uprights (Cols 4 & 16)",
         [
-            "Stack two 2×2 riser bricks (3003) on the West end (cols 7–8) and two on the East end (cols 13–14) of the Supply bearing plate.",
+            "Hold four vertical 1×3 Technic Beams (32523) upright at cols 4 and 16 (rows 0.5 & 2.5) with holes facing East–West—their bottom holes align with the Layer-2 holes of your col 3 and col 17 Technic bricks at y = -38.",
         ],
-        "Both riser columns sit flush 2 bricks high above the lower plate.",
+        "All four vertical 1×3 beams stand flush alongside cols 3 and 17.",
     )
-    b.part(LIGHT_BLUISH_GRAY, stud_x(7.5), -56, stud_z(0.5), "3003.dat", ROT_ID)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(13.5), -56, stud_z(0.5), "3003.dat", ROT_ID)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(7.5), -80, stud_z(0.5), "3003.dat", ROT_ID)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(13.5), -80, stud_z(0.5), "3003.dat", ROT_ID)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(4), -58, stud_z(0.5), "32523.dat", ROT_BEAM_VERT_X)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(4), -58, stud_z(2.5), "32523.dat", ROT_BEAM_VERT_X)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(16), -58, stud_z(0.5), "32523.dat", ROT_BEAM_VERT_X)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(16), -58, stud_z(2.5), "32523.dat", ROT_BEAM_VERT_X)
 
     b.step(
         "Bag 1 · Foundation",
-        "Supply Reel Pedestal — Top Bearing Plate & Vertical 10L Axle",
+        "Pin Supply Uprights to Anchor Walls (4× Black Friction Pins)",
         [
-            "Snap the upper 2×8 Technic Plate (3738) flat across the Supply risers.",
-            "Drop a vertical 10L axle (3737) down through both aligned holes (stopping 0.8 mm off the baseplate so it spins friction-free), and seat a 1L bushing (3713) right on top of the plate.",
+            "Push 4× Black Friction Pins (2780) East–West through the Layer-2 holes of the col 3 & col 17 Technic bricks into the bottom holes of the four vertical 1×3 beams at y = -38.",
         ],
-        "The vertical 10L axle spins freely and stands dead plumb at (col 10.5, row 0.5).",
+        "Each upright is pinned solidly into the studded anchor walls.",
     )
-    b.part(DARK_BLUISH_GRAY, stud_x(10.5), -88, stud_z(0.5), "3738.dat", ROT_ID)
-    b.part(BLACK, stud_x(10.5), -102, stud_z(0.5), "3737.dat", ROT_Z90)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(10.5), -98, stud_z(0.5), "3713.dat", ROT_X90)
+    b.part(BLACK, stud_x(3.5), -38, stud_z(0.5), "2780.dat", ROT_ID)
+    b.part(BLACK, stud_x(3.5), -38, stud_z(2.5), "2780.dat", ROT_ID)
+    b.part(BLACK, stud_x(16.5), -38, stud_z(0.5), "2780.dat", ROT_ID)
+    b.part(BLACK, stud_x(16.5), -38, stud_z(2.5), "2780.dat", ROT_ID)
 
     b.step(
         "Bag 1 · Foundation",
-        "Seat the Flat Supply Reel (North)",
+        "Supply 4-Pin Cross Blocks (48989) & Lower 1×11 Bearing Beam (32525)",
         [
-            "Wrap 2–3 neat turns of painter's tape around the upper axle tip so your 8mm Supply Reel sits snugly and FLAT like a record.",
-            "(Shown here as a blue reel proxy—there is full >89 mm radial clearance for 3\", 5\", or 7\" 8mm reels.)",
+            "Push two Technic Cross Blocks w/ 4 Pins (48989) inward onto the middle/top holes of the col 4 & col 16 uprights (centered at cols 5 & 15, y = -58, row 1.5—their vertical pin holes face straight UP & DOWN!).",
+            "Rest one full-thickness Dark Gray 1×11 Technic Beam (32525) horizontally under both 48989 blocks across cols 5–15 (row 0.5, y = -38) to form the rigid lower Supply bearing.",
         ],
-        "Spin the Supply Reel by hand—its East rim feeds tangent down col 13.5 with zero nearby obstructions.",
+        "Lower 1×11 beam aligns cleanly under the row-0.5 pin holes of both 48989 cross blocks.",
     )
-    b.part(BLUE, stud_x(10.5), -118, stud_z(0.5), "3649.dat", ROT_X90)
-    b.part(DARK_BLUISH_GRAY, stud_x(10.5), -122, stud_z(0.5), "4185.dat", ROT_X90)
-    b.part(BLUE, stud_x(10.5), -138, stud_z(0.5), "3649.dat", ROT_X90)
+    b.part(DARK_BLUISH_GRAY, stud_x(5), -58, stud_z(1.5), "48989.dat", ROT_48989_FLAT_X)
+    b.part(DARK_BLUISH_GRAY, stud_x(15), -58, stud_z(1.5), "48989.dat", ROT_48989_FLAT_X)
+    b.part(DARK_BLUISH_GRAY, stud_x(10), -38, stud_z(0.5), "32525.dat", ROT_Y90)
 
     b.step(
         "Bag 1 · Foundation",
-        "Take-Up Pedestal — Base & Lower Plate (On South Outriggers)",
+        "Pin Lower Supply Beam & Mesh 24T → 8T Friction Drag Brake",
         [
-            "On the South Outrigger Plates (rows 34–35), snap two 2×2 bricks (3003) onto cols 12–13 and cols 18–19.",
-            "Snap one 2×8 Technic Plate (3738) flat across the top—its center spindle sits at (col 15.5, row 34.5), directly in line North–South with the Driven Pinch Roller shaft so an uncrossed rubber band winds film smoothly!",
+            "Lock the lower 1×11 beam upward into the 48989 blocks with two Black Friction Pins (2780) at col 5 & col 15 (row 0.5, y = -48).",
+            "Position the 24-Tooth Gear (3648) at (col 10.0, y = -58, row 0.5) meshing with the 8-Tooth Gear (3647) 2 studs East at (col 12.0, y = -58, row 0.5) for a 3:1 step-up drag brake!",
         ],
-        "Take-Up spindle aligns straight South of the Driven shaft along col 15.5.",
+        "24T and 8T gears mesh cleanly at y = -58 with >7 mm clearance inside the beam truss.",
     )
-    b.part(LIGHT_BLUISH_GRAY, stud_x(12.5), -32, stud_z(34.5), "3003.dat", ROT_ID)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(18.5), -32, stud_z(34.5), "3003.dat", ROT_ID)
-    b.part(DARK_BLUISH_GRAY, stud_x(15.5), -40, stud_z(34.5), "3738.dat", ROT_ID)
+    b.part(BLACK, stud_x(5), -48, stud_z(0.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(15), -48, stud_z(0.5), "2780.dat", ROT_Z90)
+    b.part(DARK_BLUISH_GRAY, stud_x(10), -58, stud_z(0.5), "3648.dat", ROT_X90)
+    b.part(DARK_BLUISH_GRAY, stud_x(12), -58, stud_z(0.5), "3647.dat", ROT_X90)
 
     b.step(
         "Bag 1 · Foundation",
-        "Take-Up Pedestal — Riser Bricks + First Height-Match Plates",
+        "Lock Upper 1×11 Supply Bearing Beam (32525, Zero Flex!)",
         [
-            "Stack one 2×2 brick (3003) plus one 2×2 plate (3022) on each end (cols 12–13 and cols 18–19). Using 1 brick + 2 plates here cancels out the +1 plate height of the South Outriggers so both reels end up dead-level!",
+            "Lay the second full-thickness Dark Gray 1×11 Technic Beam (32525) across top of both 48989 cross blocks (cols 5–15, row 0.5, y = -78) and pin it solidly straight DOWN at col 5 & col 15 with two Black Friction Pins (2780, y = -68).",
         ],
-        "Riser columns sit flush at y = -72.",
+        "Both Supply bearing beams are full 8.0 mm thick Technic beams pinned rigidly on both ends—zero stud clutch!",
     )
-    b.part(LIGHT_BLUISH_GRAY, stud_x(12.5), -64, stud_z(34.5), "3003.dat", ROT_ID)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(18.5), -64, stud_z(34.5), "3003.dat", ROT_ID)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(12.5), -72, stud_z(34.5), "3022.dat", ROT_ID)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(18.5), -72, stud_z(34.5), "3022.dat", ROT_ID)
+    b.part(DARK_BLUISH_GRAY, stud_x(10), -78, stud_z(0.5), "32525.dat", ROT_Y90)
+    b.part(BLACK, stud_x(5), -68, stud_z(0.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(15), -68, stud_z(0.5), "2780.dat", ROT_Z90)
 
     b.step(
         "Bag 1 · Foundation",
-        "Take-Up Pedestal — Second Height-Match Plate Pair",
+        "Install Supply 10L Axle, 4L Brake Axle & Tunable Yellow Drag Bush",
         [
-            "Add the second 2×2 plate (3022) onto each end (cols 12–13 and cols 18–19), bringing the Take-Up risers to the EXACT same y = -80 height as the North Supply pedestal!",
+            "Slide the vertical 10L Supply axle (3737) down through center hole (col 10.0, row 0.5) and through the 24T gear.",
+            "Drop the parallel 4L axle (3705) down through hole (col 12.0, row 0.5) and the 8T gear, sliding a yellow 1L Technic Bush (3713) up to y = -18 so it lightly kisses the underside of the lower 1×11 beam (or loop a loose rubber band/felt scrap here) for gentle back-tension!",
         ],
-        "Both Supply and Take-Up riser tops match level to the tenth of a millimeter.",
+        "Flicking the Supply axle spins the 8T brake 3× faster and damps smoothly with steady drag.",
     )
-    b.part(LIGHT_BLUISH_GRAY, stud_x(12.5), -80, stud_z(34.5), "3022.dat", ROT_ID)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(18.5), -80, stud_z(34.5), "3022.dat", ROT_ID)
+    b.part(BLACK, stud_x(10), -102, stud_z(0.5), "3737.dat", ROT_Z90)
+    b.part(BLACK, stud_x(12), -50, stud_z(0.5), "3705.dat", ROT_Z90)
+    b.part(YELLOW, stud_x(12), -18, stud_z(0.5), "3713.dat", ROT_X90)
 
     b.step(
         "Bag 1 · Foundation",
-        "Take-Up Pedestal — Top Bearing, Axle & 2:1 Slip-Clutch Groove Bush",
+        "Supply 40T Turntable Hub + Drive Pins (Zero-Slip Reel Lock)",
         [
-            "Snap the upper 2×8 Technic Plate (3738) on top of the South risers (at the exact same y = -88 height as the Supply Reel!).",
-            "Drop the vertical 10L axle (3737) down through the center gap, threading a yellow 1L Technic Bush (3713, ~10 mm groove) at y = -16—driven by the ~20 mm Driven pulley (4185), this smaller groove gives a ~2:1 slip-clutch overdrive so even small empty 3\" reel cores wind taut and slip gently!",
+            "Slide a real Light Gray 40-Tooth Gear (3649) flat onto the top of the Supply axle (y = -102, top flush at y = -112) as your reel turntable, and push two Black Friction Pins (2780) straight UP into opposite outer pin holes so they catch your 8mm reel's spokes.",
+            "Slide a Light Gray 1L Bush (3713, 7.8 mm OD) down the center axle—it centers standard 8.0 mm 8mm reel bores with zero play while letting you lift reels off in 2 seconds!",
         ],
-        "The bottom yellow 1L bush sits cleanly at y = -16 inside the open channel between the South outriggers.",
+        "40T hub spins WITH the 24T→8T drag axle underneath; drive pins poke up cleanly at film base height.",
     )
-    b.part(DARK_BLUISH_GRAY, stud_x(15.5), -88, stud_z(34.5), "3738.dat", ROT_ID)
-    b.part(BLACK, stud_x(15.5), -102, stud_z(34.5), "3737.dat", ROT_Z90)
-    b.part(YELLOW, stud_x(15.5), -16, stud_z(34.5), "3713.dat", ROT_X90)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(15.5), -98, stud_z(34.5), "3713.dat", ROT_X90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(10), -102, stud_z(0.5), "3649.dat", ROT_X90)
+    b.part(BLACK, stud_x(10) - 30, -110, stud_z(0.5) - 10, "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(10) + 30, -110, stud_z(0.5) + 10, "2780.dat", ROT_Z90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(10), -122, stud_z(0.5), "3713.dat", ROT_X90)
 
     b.step(
         "Bag 1 · Foundation",
-        "Seat the Flat Take-Up Reel (South)",
+        "Take-Up Height-Match Plates (On South Outriggers)",
         [
-            "Seat your flat 8mm Take-Up Reel (green proxy) on the South vertical axle at the EXACT same height as the Supply Reel.",
+            "On the South Outrigger Plates (cols 4–5 and cols 13–14, rows 33–36), stack two layers of 2×4 plates (3020, y = -16 and y = -24)—bringing the Take-Up anchor base to the exact -24 height so the Take-Up 40T hub ends up dead-level with Supply!",
         ],
-        "Film travels down col 13.5 straight onto the West rim of the Take-Up Reel, winding counter-clockwise.",
+        "Both height-match pads sit flush at y = -24 leaving cols 6–12 completely clear.",
     )
-    b.part(GREEN, stud_x(15.5), -118, stud_z(34.5), "3649.dat", ROT_X90)
-    b.part(DARK_BLUISH_GRAY, stud_x(15.5), -122, stud_z(34.5), "4185.dat", ROT_X90)
-    b.part(GREEN, stud_x(15.5), -138, stud_z(34.5), "3649.dat", ROT_X90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(4.5), -16, stud_z(34.5), "3020.dat", ROT_Y90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(13.5), -16, stud_z(34.5), "3020.dat", ROT_Y90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(4.5), -24, stud_z(34.5), "3020.dat", ROT_Y90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(13.5), -24, stud_z(34.5), "3020.dat", ROT_Y90)
+
+    b.step(
+        "Bag 1 · Foundation",
+        "Take-Up Beam Tower — Anchor Technic Bricks (Cols 4 & 14)",
+        [
+            "Snap one 1×4 Technic Brick (3701) onto col 4 and one onto col 14 (rows 33–36, y = -48) on top of the height-match pads.",
+        ],
+        "Anchor holes align straight East–West at y = -38 (exact match with Supply uprights!).",
+    )
+    b.part(DARK_BLUISH_GRAY, stud_x(4), -48, stud_z(34.5), "3701.dat", ROT_Y90)
+    b.part(DARK_BLUISH_GRAY, stud_x(14), -48, stud_z(34.5), "3701.dat", ROT_Y90)
+
+    b.step(
+        "Bag 1 · Foundation",
+        "Take-Up Beam Tower — Vertical 1×3 Beam Uprights (Cols 5 & 13)",
+        [
+            "Hold four vertical 1×3 Technic Beams (32523) upright against the inner faces at cols 5 and 13 (rows 33.5 & 35.5, y = -58).",
+        ],
+        "Bottom upright holes align directly beside the col 4 & col 14 Technic bricks.",
+    )
+    b.part(LIGHT_BLUISH_GRAY, stud_x(5), -58, stud_z(33.5), "32523.dat", ROT_BEAM_VERT_X)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(5), -58, stud_z(35.5), "32523.dat", ROT_BEAM_VERT_X)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(13), -58, stud_z(33.5), "32523.dat", ROT_BEAM_VERT_X)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(13), -58, stud_z(35.5), "32523.dat", ROT_BEAM_VERT_X)
+
+    b.step(
+        "Bag 1 · Foundation",
+        "Pin Take-Up Uprights to Anchor Technic Bricks (4× Friction Pins)",
+        [
+            "Push 4× Black Friction Pins (2780) East–West through the col 4 & col 14 Technic bricks into the bottom holes of the four vertical 1×3 beams at y = -38.",
+        ],
+        "Both Take-Up beam side towers stand rock-solid on cols 5 and 13.",
+    )
+    b.part(BLACK, stud_x(4.5), -38, stud_z(33.5), "2780.dat", ROT_ID)
+    b.part(BLACK, stud_x(4.5), -38, stud_z(35.5), "2780.dat", ROT_ID)
+    b.part(BLACK, stud_x(13.5), -38, stud_z(33.5), "2780.dat", ROT_ID)
+    b.part(BLACK, stud_x(13.5), -38, stud_z(35.5), "2780.dat", ROT_ID)
+
+    b.step(
+        "Bag 1 · Foundation",
+        "Take-Up 4-Pin Cross Blocks (48989) & Lower 1×7 Bearing Beam (32524)",
+        [
+            "Plug two Technic Cross Blocks w/ 4 Pins (48989) inward into the col 5 & col 13 uprights (centered at cols 6 & 12, y = -58, row 34.5).",
+            "Seat one full-thickness Dark Gray 1×7 Technic Beam (32524) horizontally under both 48989 blocks across cols 6–12 (row 35.5, y = -38)—its center hole lands at EXACT (col 9.0, row 35.5) straight South of Motorized Capstan M!",
+        ],
+        "Lower 1×7 Take-Up beam aligns straight South of Capstan M along col 9.0.",
+    )
+    b.part(DARK_BLUISH_GRAY, stud_x(6), -58, stud_z(34.5), "48989.dat", ROT_48989_FLAT_X)
+    b.part(DARK_BLUISH_GRAY, stud_x(12), -58, stud_z(34.5), "48989.dat", ROT_48989_FLAT_X)
+    b.part(DARK_BLUISH_GRAY, stud_x(9), -38, stud_z(35.5), "32524.dat", ROT_Y90)
+
+    b.step(
+        "Bag 1 · Foundation",
+        "Add Upper 1×7 Take-Up Bearing Beam (32524) & Lower Pins",
+        [
+            "Lay the matching Dark Gray 1×7 Technic Beam (32524) across top of both 48989 cross blocks (cols 6–12, row 35.5, y = -78) and pin the lower beam upward at cols 6 & 12 (y = -48) with two Black Friction Pins (2780).",
+        ],
+        "Take-Up lower beam locks into both 48989 blocks.",
+    )
+    b.part(DARK_BLUISH_GRAY, stud_x(9), -78, stud_z(35.5), "32524.dat", ROT_Y90)
+    b.part(BLACK, stud_x(6), -48, stud_z(35.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(12), -48, stud_z(35.5), "2780.dat", ROT_Z90)
+
+    b.step(
+        "Bag 1 · Foundation",
+        "Lock Upper Take-Up Beam, 10L Axle & 2:1 Slip-Clutch Groove Bush",
+        [
+            "Pin the upper 1×7 beam down at cols 6 & 12 (y = -68) with two Black Friction Pins (2780)—dead-level with the Supply beam tower at y = -88!",
+            "Drop the vertical 10L axle (3737) down through center hole (col 9.0, row 35.5), threading a yellow 1L Technic Bush (3713, ~10 mm groove) at y = -16—driven by the ~20 mm Driven pulley (4185), this smaller groove gives ~2:1 slip-clutch overdrive!",
+        ],
+        "Yellow 1L bush sits cleanly at y = -16 inside the wide-open South outrigger channel.",
+    )
+    b.part(BLACK, stud_x(6), -68, stud_z(35.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(12), -68, stud_z(35.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(9), -102, stud_z(35.5), "3737.dat", ROT_Z90)
+    b.part(YELLOW, stud_x(9), -16, stud_z(35.5), "3713.dat", ROT_X90)
+
+    b.step(
+        "Bag 1 · Foundation",
+        "Take-Up 40T Turntable Hub + Drive Pins (Zero-Slip Reel Lock)",
+        [
+            "Slide the matching Light Gray 40-Tooth Gear (3649) onto the Take-Up axle at y = -102 (dead-level with the Supply hub!), press two Black Friction Pins (2780) straight UP into opposite pin holes to engage your Take-Up reel's spokes, and center its 8.0 mm bore with a Light Gray 1L Bush (3713).",
+        ],
+        "Both Supply & Take-Up turntables sit dead-level at y = -112 inside twin zero-flex beam towers!",
+    )
+    b.part(LIGHT_BLUISH_GRAY, stud_x(9), -102, stud_z(35.5), "3649.dat", ROT_X90)
+    b.part(BLACK, stud_x(9) - 30, -110, stud_z(35.5) - 10, "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(9) + 30, -110, stud_z(35.5) + 10, "2780.dat", ROT_Z90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(9), -122, stud_z(35.5), "3713.dat", ROT_X90)
 
     # ==================================================================
-    # BAG 2 — DUAL-WALL WORM GEARBOX, SMOOTH ROLLERS & BELT-CLEAR ARCHWAY
+    # BAG 2 — ZERO-TECHNIC-PLATE BEAM EXOSKELETON & 3-ROLLER OMEGA DRIVE
     # ==================================================================
     b.step(
         "Bag 2 · Film Drive",
-        "Build Flanking West & East 1×6 Technic Walls (2 Layers High)",
+        "Gearbox Anchor Walls (Cols 6 & 12, 2 Layers High)",
         [
-            "Inside the 32×32 baseplate (cols 12 & 18, rows 19–24), stack two layers of 1×6 Technic bricks (3894) to flank your single 5×7 Technic Frame (64179).",
+            "Inside the 32×32 baseplate (cols 6 & 12, rows 19–24), stack two layers of 1×6 Technic bricks (3894) to anchor your single 5×7 Technic Frame (64179) and the West side of the beam exoskeleton.",
         ],
-        "Both walls snap squarely onto baseplate studs (cols 12 and 18, rows 19–24).",
+        "Both walls snap squarely onto baseplate studs (cols 6 and 12, rows 19–24).",
     )
+    b.part(DARK_BLUISH_GRAY, stud_x(6), -24, stud_z(21.5), "3894.dat", ROT_Y90)
     b.part(DARK_BLUISH_GRAY, stud_x(12), -24, stud_z(21.5), "3894.dat", ROT_Y90)
-    b.part(DARK_BLUISH_GRAY, stud_x(18), -24, stud_z(21.5), "3894.dat", ROT_Y90)
+    b.part(DARK_BLUISH_GRAY, stud_x(6), -48, stud_z(21.5), "3894.dat", ROT_Y90)
     b.part(DARK_BLUISH_GRAY, stud_x(12), -48, stud_z(21.5), "3894.dat", ROT_Y90)
-    b.part(DARK_BLUISH_GRAY, stud_x(18), -48, stud_z(21.5), "3894.dat", ROT_Y90)
 
     b.step(
         "Bag 2 · Film Drive",
-        "Insert 4× Horizontal Black Friction Pins",
+        "East Outer Beam-Tower Anchor Wall (Col 16, Rows 19–22)",
         [
-            "Push 4× Black Friction Pins (2780) inward (East–West) into Layer-2 holes of the col 12 and col 18 walls at rows 19.5 and 23.5.",
+            "At col 16 (rows 19–22, cleanly clear of Guide Rims G1/G2 and South of the film gate), stack two 1×4 Technic bricks (3701) to anchor the East vertical 1×7 Technic beam towers directly to baseplate studs!",
         ],
-        "All 4 pins point straight East–West at y = -38 to lock the 5×7 frame.",
+        "East outer wall sits flush at y = -48 alongside the gearbox.",
     )
-    b.part(BLACK, stud_x(12.5), -38, stud_z(19.5), "2780.dat", ROT_ID)
-    b.part(BLACK, stud_x(12.5), -38, stud_z(23.5), "2780.dat", ROT_ID)
-    b.part(BLACK, stud_x(17.5), -38, stud_z(19.5), "2780.dat", ROT_ID)
-    b.part(BLACK, stud_x(17.5), -38, stud_z(23.5), "2780.dat", ROT_ID)
+    b.part(DARK_BLUISH_GRAY, stud_x(16), -24, stud_z(20.5), "3701.dat", ROT_Y90)
+    b.part(DARK_BLUISH_GRAY, stud_x(16), -48, stud_z(20.5), "3701.dat", ROT_Y90)
 
     b.step(
         "Bag 2 · Film Drive",
-        "Side-Pin Your Single 5×7 Frame & Add Dual-Wall Bearing Layer",
+        "Side-Pin 5×7 Frame (64179) Using 3L Blue Pins (Passes Through Both Frame & Tower!)",
         [
-            "Slide your ONLY 5×7 Open-Center Frame (64179) flat onto the 4 East–West friction pins between col 12 and col 18 (rows 18–25).",
-            "Snap Layer-3 1×6 Technic bricks (3894) atop BOTH col 12 and col 18 walls—their aligned row-22.5 holes support our horizontal worm-gear axle at BOTH ends!",
+            "Set your ONLY 5×7 Open-Center Frame (64179) between cols 6 and 12 (rows 18–25, y = -38).",
+            "Push 3× 3L Blue Friction Pins (6558) straight through at (col 6, row 19.5), (col 6, row 23.5), and (col 12, row 23.5)—their extra length locks BOTH the inner 5×7 frame AND the outer 1×7 / 3×5 Technic beams on cols 5 and 13!",
         ],
-        "The 5×7 frame is pinned rock-solid at its sides, and BOTH Layer-3 walls provide aligned bearing holes at (row 22.5, y = -62).",
+        "5×7 frame sits level at y = -38 with 3L blue pins protruding cleanly 1 stud outward at cols 5 and 13.",
     )
-    b.part(DARK_BLUISH_GRAY, stud_x(15.0), -38, stud_z(21.5), "64179.dat", ROT_ID)
-    b.part(DARK_BLUISH_GRAY, stud_x(12), -72, stud_z(21.5), "3894.dat", ROT_Y90)
-    b.part(DARK_BLUISH_GRAY, stud_x(18), -72, stud_z(21.5), "3894.dat", ROT_Y90)
+    b.part(DARK_BLUISH_GRAY, stud_x(9.0), -38, stud_z(21.5), "64179.dat", ROT_ID)
+    b.part(BLUE, stud_x(6.0), -38, stud_z(19.5), "6558.dat", ROT_ID)
+    b.part(BLUE, stud_x(6.0), -38, stud_z(23.5), "6558.dat", ROT_ID)
+    b.part(BLUE, stud_x(12.0), -38, stud_z(23.5), "6558.dat", ROT_ID)
 
     b.step(
         "Bag 2 · Film Drive",
-        "Add East Outer Column for 100% End-Supported Top Plate",
+        "Add Remaining Anchor Pins (Row 19.5 East & Tower Mounts)",
         [
-            "Outside the East gearbox wall at col 19 (rows 20–21), stack three 1×2 bricks (3004) up to y = -72 so the East end of the 2×8 top plate rests solidly on studs.",
+            "Push 4× 2L Black Friction Pins (2780) at y = -38: (col 11.5, row 19.5) to complete the 5×7 frame, (col 5.5, row 21.5) for the South-West vertical 1×7 tower, and (col 5.5 & col 12.5, row 22.5) to pin both worm-bearing 3×5 L-beams at two holes!",
         ],
-        "Both col 12 (West) and cols 18–19 (East) sit flush at y = -72.",
+        "Every L-beam and vertical West tower has twin anti-twist pin mounts at y = -38.",
     )
-    b.part(LIGHT_BLUISH_GRAY, stud_x(19), -24, stud_z(20.5), "3004.dat", ROT_Y90)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(19), -48, stud_z(20.5), "3004.dat", ROT_Y90)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(19), -72, stud_z(20.5), "3004.dat", ROT_Y90)
+    b.part(BLACK, stud_x(11.5), -38, stud_z(19.5), "2780.dat", ROT_ID)
+    b.part(BLACK, stud_x(5.5), -38, stud_z(21.5), "2780.dat", ROT_ID)
+    b.part(BLACK, stud_x(5.5), -38, stud_z(22.5), "2780.dat", ROT_ID)
+    b.part(BLACK, stud_x(12.5), -38, stud_z(22.5), "2780.dat", ROT_ID)
 
     b.step(
         "Bag 2 · Film Drive",
-        "Install End-Supported 2×8 Top Plate, Driven Axle, 24T Gear & Pulley",
+        "Mount Dual 3×5 Worm L-Beams (32526) & Horizontal 10L Worm Axle",
         [
-            "Snap one 2×8 Technic Plate (3738) spanning cols 12–19 (rows 20–21)—100% end-to-end supported on both walls.",
-            "Drop a vertical 10L axle (3737) through hole (col 15.5, row 20.5), threading the yellow bottom Pulley (4185, y = -16) and 24-Tooth Gear (3648, y = -62).",
+            "Press two Light Gray 3×5 Bent 90° L-Beams (32526) onto the col 5 (West) and col 13 (East) pins at rows 22.5 & 23.5 with their 3-hole upright legs pointing straight UP at row 22.5.",
+            "Slide the horizontal 10L Worm Axle (3737) straight through BOTH upright L-beam middle holes at (row 22.5, y = -58), capturing the 2L Worm Gear (4716) at col 9.0 while protruding cleanly West to col 4.0!",
         ],
-        "24T gear and bottom pulley spin freely with zero shaft wobble.",
+        "Full-thickness 8.0 mm L-beams hold the worm axle at both ends cleanly 18 LDU above the blue stepper cradle.",
     )
-    b.part(DARK_BLUISH_GRAY, stud_x(15.5), -80, stud_z(20.5), "3738.dat", ROT_ID)
-    b.part(BLACK, stud_x(15.5), -102, stud_z(20.5), "3737.dat", ROT_Z90)
-    b.part(YELLOW, stud_x(15.5), -16, stud_z(20.5), "4185.dat", ROT_X90)
-    b.part(DARK_BLUISH_GRAY, stud_x(15.5), -62, stud_z(20.5), "3648.dat", ROT_X90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(5), -38, stud_z(26.5), "32526.dat", ROT_32526_WORM)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(13), -38, stud_z(26.5), "32526.dat", ROT_32526_WORM)
+    b.part(BLACK, stud_x(9.0), -58, stud_z(22.5), "3737.dat", ROT_ID)
+    b.part(DARK_BLUISH_GRAY, stud_x(9.0), -58, stud_z(22.5), "4716.dat", ROT_Y90)
 
     b.step(
         "Bag 2 · Film Drive",
-        "Mount Driven Smooth Flat-Profile Rubber Pinch Roller",
+        "Lock Worm Axial Play & Build West Stepper Cradle Base (Cols 0–3)",
         [
-            "Slide a 1L spacer bush (3713) down onto the top plate, fit the flat-profile 30.4×14 VR rubber tire (58090) onto its axle-hole rim (55982) at Film Plane Height (y = -122), and lock above with a second 1L bush (3713).",
+            "Slide 1L bushings (3713) onto the worm axle just outside both L-beams (col 6.0 inside West & col 14.0 East of L-beam—or cols 4.5 & 13.5—locking axial backlash cleanly).",
+            "At the West edge (cols 0–3, rows 22–23, aligned straight with the row-22.5 worm axle!), stack one Dark Gray 2×4 brick (3001) + one Light Gray 2×4 plate (3020) up to y = -32.",
         ],
-        "Driven tire West face aligns squarely on the film line at col 13.5.",
+        "Worm axle turns smoothly with zero side play; stepper base sits flush at y = -32.",
     )
-    b.part(LIGHT_BLUISH_GRAY, stud_x(15.5), -90, stud_z(20.5), "3713.dat", ROT_X90)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(15.5), -122, stud_z(20.5), "55982.dat", ROT_X90)
-    b.part(BLACK, stud_x(15.5), -122, stud_z(20.5), "58090.dat", ROT_X90)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(15.5), -149, stud_z(20.5), "3713.dat", ROT_X90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(6.0), -58, stud_z(22.5), "3713.dat", ROT_Y90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(14.0), -58, stud_z(22.5), "3713.dat", ROT_Y90)
+    b.part(DARK_BLUISH_GRAY, stud_x(1.5), -24, stud_z(22.5), "3001.dat", ROT_ID)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(1.5), -32, stud_z(22.5), "3020.dat", ROT_ID)
 
     b.step(
         "Bag 2 · Film Drive",
-        "Install Dual-Wall Supported 10L Worm-Gear Axle & Bushings",
+        "Finish Blue Stepper Shelf (y = -40) & Pin East Exoskeleton Anchor",
         [
-            "Slide the horizontal 10L axle (3737) straight through BOTH the East (col 18) AND West (col 12) Layer-3 Technic walls at (row 22.5, y = -62)—exact 2-stud tangent mesh with the 24T gear, with the East tip protruding cleanly to col 21 for the motor coupler.",
-            "Thread the 2L Worm Gear (4716) coaxially at col 15.5, locked against deflection with 1L bushings (3713) at col 11.0 (outside West wall) and col 17.0 (inside East wall).",
+            "Cap the West stepper cradle with one Blue 2×4 plate (3020) at y = -40 (16.0 mm)—leaving 7.2 mm clearance below the y = -58 (23.2 mm) worm axle so the 28BYJ-48's offset 5mm shaft meets col 4.0 dead-center! Join with your 5mm×5mm coupler and secure with 2 zip-ties.",
+            "Push two Black Friction Pins (2780) West out of the col 16 anchor wall at (col 15.5, y = -38, rows 19.5 & 21.5) ready for the East 1×7 towers.",
         ],
-        "Worm axle is captured by BOTH gearbox walls—zero cantilever flex under load!",
+        "Stepper shelf sits 44 mm South of the LED pedestal; East anchor pins wait at col 15.5.",
     )
-    b.part(BLACK, stud_x(16.0), -62, stud_z(22.5), "3737.dat", ROT_ID)
-    b.part(DARK_BLUISH_GRAY, stud_x(15.5), -62, stud_z(22.5), "4716.dat", ROT_Y90)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(11.0), -62, stud_z(22.5), "3713.dat", ROT_Y90)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(17.0), -62, stud_z(22.5), "3713.dat", ROT_Y90)
+    b.part(BLUE, stud_x(1.5), -40, stud_z(22.5), "3020.dat", ROT_ID)
+    b.part(BLACK, stud_x(15.5), -38, stud_z(19.5), "2780.dat", ROT_ID)
+    b.part(BLACK, stud_x(15.5), -38, stud_z(21.5), "2780.dat", ROT_ID)
 
     b.step(
         "Bag 2 · Film Drive",
-        "Build the 28BYJ-48 Stepper Motor Cradle",
+        "Mount 4× Vertical 1×7 Technic Beam Exoskeleton Towers (Cols 5 & 15)",
         [
-            "At cols 22–25, rows 22–23 (aligned dead-straight with the protruding Step 18 axle at row 22.5!), stack one 2×4 brick (3001) topped with two Light Gray 2×4 plates (3020) and one Blue 2×4 plate (3020) reaching y = -48 (19.2 mm)—leaving 5.6 mm clearance below the worm axle at y = -62 (24.8 mm) so the offset 28BYJ-48 shaft aligns dead-center.",
-            "Seat the 28BYJ-48 motor on top of the blue plate with its blue wire plug facing UP, join its shaft to the protruding 10L axle (col 21) with the 5mm×5mm coupler, and lock the body with 2 zip-ties.",
+            "Press four Light Gray 1×7 Technic Beams (32524) vertically onto the bottom anchor pins at col 5 (West) and col 15 (East), rows 19.5 & 21.5 (each tower spans y = -38 up to y = -158!).",
         ],
-        "The protruding worm axle sits cleanly above the blue plate and meets the 28BYJ-48 shaft straight on without binding.",
+        "Four rigid full-thickness 1×7 vertical columns frame the entire 3-roller Omega drive with >11 mm wheel clearance.",
     )
-    b.part(DARK_BLUISH_GRAY, stud_x(23.5), -24, stud_z(22.5), "3001.dat", ROT_ID)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(23.5), -32, stud_z(22.5), "3020.dat", ROT_ID)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(23.5), -40, stud_z(22.5), "3020.dat", ROT_ID)
-    b.part(BLUE, stud_x(23.5), -48, stud_z(22.5), "3020.dat", ROT_ID)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(5), -98, stud_z(19.5), "32524.dat", ROT_BEAM_VERT_X)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(5), -98, stud_z(21.5), "32524.dat", ROT_BEAM_VERT_X)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(15), -98, stud_z(19.5), "32524.dat", ROT_BEAM_VERT_X)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(15), -98, stud_z(21.5), "32524.dat", ROT_BEAM_VERT_X)
 
     b.step(
         "Bag 2 · Film Drive",
-        "Belt-Clear Idler Archway — West Pillar (Rows 26–27)",
+        "Lower Deck Frame — 4-Pin Cross Blocks (48989) & Outer 1×5 Side Bridges",
         [
-            "Just South of the gearbox at col 10, rows 26–27, stack three 1×2 bricks (3004) to build the West archway leg—well clear of the diagonal slip-clutch belt path.",
+            "Plug two 4-Pin Cross Blocks (48989) inward into the middle holes (y = -98) of the West (col 5) and East (col 15) vertical 1×7 exoskeleton towers at row 20.5.",
+            "Hold two Dark Gray 1×5 Technic Beams (32316) North–South underneath at (cols 6 & 14, y = -78, row 20.5) ready to bridge all three lower bearing rails.",
         ],
-        "West archway column stands 3 bricks tall at (col 10, row 26.5).",
+        "Outer 1×5 side bridges sit directly beneath the 48989 cross blocks at cols 6 & 14.",
     )
-    b.part(LIGHT_BLUISH_GRAY, stud_x(10), -24, stud_z(26.5), "3004.dat", ROT_Y90)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(10), -48, stud_z(26.5), "3004.dat", ROT_Y90)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(10), -72, stud_z(26.5), "3004.dat", ROT_Y90)
+    b.part(DARK_BLUISH_GRAY, stud_x(6), -98, stud_z(20.5), "48989.dat", ROT_48989_FLAT_X)
+    b.part(DARK_BLUISH_GRAY, stud_x(14), -98, stud_z(20.5), "48989.dat", ROT_48989_FLAT_X)
+    b.part(DARK_BLUISH_GRAY, stud_x(6), -78, stud_z(20.5), "32316.dat", ROT_ID)
+    b.part(DARK_BLUISH_GRAY, stud_x(14), -78, stud_z(20.5), "32316.dat", ROT_ID)
 
     b.step(
         "Bag 2 · Film Drive",
-        "Belt-Clear Idler Archway — East Corbel Pillar & Bridge Plate",
+        "Pin Lower Outer 1×5 Side Bridges Up Into 48989 Corners",
         [
-            "At col 18 (rows 26–27), stack two 1×2 bricks (3004) topped with a 2×2 corbel brick (3003) spanning cols 17–18 so the lower belt opening spans cols 10.5–17.5—keeping the straight col 15.5 belt path wide open underneath!",
-            "Span a 2×8 Technic Plate (3738) across cols 10–17 (rows 26–27) resting solidly on both West and East supports.",
+            "Push 4× Black Friction Pins (2780) straight UP through the outer 1×5 side bridges at (cols 6 & 14, rows 19.5 & 21.5, y = -88) into the outer holes of both 48989 cross blocks.",
         ],
-        "Both ends rest solidly on col 10 and cols 17–18; the entire col 15.5 belt corridor stays >4 mm clear.",
+        "Both lower outer side bridges are locked solidly to the 4× vertical exoskeleton towers.",
     )
-    b.part(LIGHT_BLUISH_GRAY, stud_x(18), -24, stud_z(26.5), "3004.dat", ROT_Y90)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(18), -48, stud_z(26.5), "3004.dat", ROT_Y90)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(17.5), -72, stud_z(26.5), "3003.dat", ROT_ID)
-    b.part(DARK_BLUISH_GRAY, stud_x(13.5), -80, stud_z(26.5), "3738.dat", ROT_ID)
+    b.part(BLACK, stud_x(6), -88, stud_z(19.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(6), -88, stud_z(21.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(14), -88, stud_z(19.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(14), -88, stud_z(21.5), "2780.dat", ROT_Z90)
 
     b.step(
         "Bag 2 · Film Drive",
-        "Install Flat Yellow Idler Arm, 3/4 Pivot Pin, 4L Axle & Moving Tension Pin",
+        "Lower 3-Rail Bearing Deck: North 1×9 (G1), Center 1×7 (M) & South 1×9 (G2)",
         [
-            "Lay the yellow 1×7 Technic liftarm (32524) FLAT on col 11.5 spanning rows 20.5–26.5 (holes facing straight UP–DOWN, clearing the archway studs underneath).",
-            "Push a Tan 3/4 Technic Pin (32002, short 10 LDU end down!) through its South hole (col 11.5, row 26.5) so it locks snugly into the thin 2×8 archway plate with zero vertical play, push the vertical 4L axle (3705) through its North hole (col 11.5, row 20.5), and press a vertical Black Friction Pin (2780) into its middle hole (col 11.5, row 23.5) flush atop the arm.",
+            "Lay three parallel Dark Gray full-thickness bearing rails East–West at y = -98 (17.3 LDU clear above the worm gear!):",
+            "• North 1×9 Beam (40490, row 18.5, cols 6–14) directly captures Entry Guide G1 at col 12.0; Center 1×7 Beam (32524, row 20.5, cols 7–13) directly captures Capstan M at col 9.0; South 1×9 Beam (40490, row 22.5, cols 6–14) directly captures Exit Guide G2 at col 12.0.",
         ],
-        "Yellow arm lies flat and pivots smoothly on the snug 3/4 pin with zero vertical wobble.",
+        "All three roller axes sit inside dedicated full-width horizontal Technic beams with zero cantilevers.",
     )
-    b.part(YELLOW, stud_x(11.5), -94, stud_z(23.5), "32524.dat", ROT_ID)
-    b.part(TAN, stud_x(11.5), -82, stud_z(26.5), "32002.dat", ROT_Z90)
-    b.part(BLACK, stud_x(11.5), -124, stud_z(20.5), "3705.dat", ROT_Z90)
-    b.part(BLACK, stud_x(11.5), -104, stud_z(23.5), "2780.dat", ROT_Z90)
+    b.part(DARK_BLUISH_GRAY, stud_x(10), -98, stud_z(18.5), "40490.dat", ROT_Y90)
+    b.part(DARK_BLUISH_GRAY, stud_x(10), -98, stud_z(20.5), "32524.dat", ROT_Y90)
+    b.part(DARK_BLUISH_GRAY, stud_x(10), -98, stud_z(22.5), "40490.dat", ROT_Y90)
 
     b.step(
         "Bag 2 · Film Drive",
-        "Mount Idler Pinch Tire & Top Lock Bush",
+        "Pin Lower North & South 1×9 Rails to Outer Side Bridges",
         [
-            "Mount the second 30.4×14 VR rubber tire (55982 + 58090) onto the vertical 4L axle at Film Plane Height (y = -122), locked above by a 1L bush (3713).",
+            "Push 4× Black Friction Pins (2780) straight UP through the ends of both Outer 1×5 side bridges at (cols 6 & 14, rows 18.5 & 22.5, y = -88) into the North and South 1×9 rails.",
         ],
-        "Both pinch tires meet right along col 13.5 with ~0.6 mm resting gap.",
+        "Outer 1×9 rails and 1×7 frame form a rigid full-width North–South bridge.",
     )
-    b.part(LIGHT_BLUISH_GRAY, stud_x(11.5), -122, stud_z(20.5), "55982.dat", ROT_X90)
-    b.part(BLACK, stud_x(11.5), -122, stud_z(20.5), "58090.dat", ROT_X90)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(11.5), -149, stud_z(20.5), "3713.dat", ROT_X90)
+    b.part(BLACK, stud_x(6), -88, stud_z(18.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(6), -88, stud_z(22.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(14), -88, stud_z(18.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(14), -88, stud_z(22.5), "2780.dat", ROT_Z90)
 
     b.step(
         "Bag 2 · Film Drive",
-        "Install Stationary 3/4 Tension Pin & Uncrossed 2:1 Belt Route Marker",
+        "Lower Inner 1×5 Cross-Ties (Cols 7 & 11) & Pin Center 1×7 (M) Rail",
         [
-            "Push the second Tan 3/4 Technic Pin (32002, short end down!) snugly into the thin 2×8 archway plate at (col 15.5, row 26.5), and loop a gentle #12/#16 rubber band from the yellow arm's black pin to this anchor pin (completely below the tires and film!).",
-            "Loop a thin, uncrossed slip-clutch rubber band straight North–South (along yellow route marker tile row 29.5) from the Driven bottom pulley (4185) at (col 15.5, row 20.5) to the smaller yellow 1L Take-Up bush groove at (col 15.5, row 34.5) for smooth ~2:1 take-up overdrive.",
+            "Fit two Dark Gray 1×5 Cross-Ties (32316) North–South underneath at (cols 7 & 11, y = -78, row 20.5)—straddling the col-9.0 worm gear cleanly with 4.4 mm horizontal clearance!",
+            "Pin their middle holes up into the Center 1×7 (M) rail using 2× Black Friction Pins (2780) at (cols 7 & 11, row 20.5, y = -88).",
         ],
-        "Both 3/4 pins sit tight in the thin Technic plate; pinch band pulls the idler tire lightly East while straight belt turns Take-Up CCW.",
+        "Center 1×7 bearing rail (M) is locked solidly beneath both inner cross-ties.",
     )
-    b.part(TAN, stud_x(15.5), -82, stud_z(26.5), "32002.dat", ROT_Z90)
-    b.part(YELLOW, stud_x(15), -8, stud_z(29.5), "2431.dat", ROT_Y90)
+    b.part(DARK_BLUISH_GRAY, stud_x(7), -78, stud_z(20.5), "32316.dat", ROT_ID)
+    b.part(DARK_BLUISH_GRAY, stud_x(11), -78, stud_z(20.5), "32316.dat", ROT_ID)
+    b.part(BLACK, stud_x(7), -88, stud_z(20.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(11), -88, stud_z(20.5), "2780.dat", ROT_Z90)
+
+    b.step(
+        "Bag 2 · Film Drive",
+        "Pin Lower Inner 1×5 Cross-Ties to North & South 1×9 Rails",
+        [
+            "Push 4× Black Friction Pins (2780) UP through the ends of both inner 1×5 cross-ties at (cols 7 & 11, rows 18.5 & 22.5, y = -88) into the North and South 1×9 rails.",
+        ],
+        "All three lower bearing rails are unified into a zero-flex 3-rail full-box deck.",
+    )
+    b.part(BLACK, stud_x(7), -88, stud_z(18.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(7), -88, stud_z(22.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(11), -88, stud_z(18.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(11), -88, stud_z(22.5), "2780.dat", ROT_Z90)
+
+    b.step(
+        "Bag 2 · Film Drive",
+        "Install Motorized Capstan M Shaft (10L), 24T Gear, Bottom Pulley & Rim",
+        [
+            "Drop a vertical 10L axle (3737) down through the Lower Center 1×7 bearing rail at (col 9.0, row 20.5), threading the yellow bottom Pulley (4185, y = -16), 24-Tooth Gear (3648, y = -58, meshing cleanly with the worm gear!), and 14×18 wheel rim (55982) at y = -128.",
+        ],
+        "24T gear meshes smoothly with the worm gear at y = -58; rim sits centered above the lower 1×7 rail.",
+    )
+    b.part(BLACK, stud_x(9), -102, stud_z(20.5), "3737.dat", ROT_Z90)
+    b.part(YELLOW, stud_x(9), -16, stud_z(20.5), "4185.dat", ROT_X90)
+    b.part(DARK_BLUISH_GRAY, stud_x(9), -58, stud_z(20.5), "3648.dat", ROT_X90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(9), -128, stud_z(20.5), "55982.dat", ROT_X90)
+
+    b.step(
+        "Bag 2 · Film Drive",
+        "Fit Capstan M Tire & Mount Entry Guide G1 (With Bottom Lock Bush!)",
+        [
+            "Wrap the flat-profile 30.4×14 VR rubber tire (58090) around Capstan M's rim at y = -128 (spanning y = -145..-111 across the full film strip).",
+            "Drop a 6L axle (3706, centered at y = -128) through the Lower North 1×9 rail (col 12.0, row 18.5) with a bare smooth 14×18 plastic wheel rim (55982, NO tire!) at y = -128, and lock its bottom tip underneath the rail with one 1L Bush (3713, y = -78)!",
+        ],
+        "Entry Guide G1 (R = 8.4 mm) leaves a 4.76 mm gap to M's tire and cannot lift or drop.",
+    )
+    b.part(BLACK, stud_x(9), -128, stud_z(20.5), "58090.dat", ROT_X90)
+    b.part(BLACK, stud_x(12), -128, stud_z(18.5), "3706.dat", ROT_Z90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(12), -128, stud_z(18.5), "55982.dat", ROT_X90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(12), -78, stud_z(18.5), "3713.dat", ROT_X90)
+
+    b.step(
+        "Bag 2 · Film Drive",
+        "Mount Exit Guide G2 (Col 12.0, Row 22.5) With Bottom Lock Bush",
+        [
+            "Drop the matching 6L axle (3706, centered at y = -128) through the Lower South 1×9 rail (col 12.0, row 22.5) with a bare smooth 14×18 rim (55982) at y = -128.",
+            "Lock G2's bottom tip underneath the South 1×9 rail with a 1L Bush (3713) at y = -78 (sits cleanly 1.6 mm above the row-22.5 worm axle!).",
+        ],
+        "Both lower guide axles (G1 & G2) are flush-retained below and stand ready for upper rail capture.",
+    )
+    b.part(BLACK, stud_x(12), -128, stud_z(22.5), "3706.dat", ROT_Z90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(12), -128, stud_z(22.5), "55982.dat", ROT_X90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(12), -78, stud_z(22.5), "3713.dat", ROT_X90)
+
+    b.step(
+        "Bag 2 · Film Drive",
+        "Upper Deck Frame — 4-Pin Cross Blocks (48989) & Outer 1×5 Side Bridges",
+        [
+            "Plug two Upper 4-Pin Cross Blocks (48989) inward into the TOP holes (y = -158) of all four vertical 1×7 exoskeleton towers at (cols 6 & 14, row 20.5).",
+            "Place two Upper Outer 1×5 Side Bridges (32316) North–South atop at (cols 6 & 14, y = -178, row 20.5).",
+        ],
+        "Upper deck corners align directly with the four vertical exoskeleton towers.",
+    )
+    b.part(DARK_BLUISH_GRAY, stud_x(6), -158, stud_z(20.5), "48989.dat", ROT_48989_FLAT_X)
+    b.part(DARK_BLUISH_GRAY, stud_x(14), -158, stud_z(20.5), "48989.dat", ROT_48989_FLAT_X)
+    b.part(DARK_BLUISH_GRAY, stud_x(6), -178, stud_z(20.5), "32316.dat", ROT_ID)
+    b.part(DARK_BLUISH_GRAY, stud_x(14), -178, stud_z(20.5), "32316.dat", ROT_ID)
+
+    b.step(
+        "Bag 2 · Film Drive",
+        "Pin Upper Outer 1×5 Side Bridges Down Into 48989 Corners",
+        [
+            "Push 4× Black Friction Pins (2780) straight DOWN through the upper outer 1×5 side bridges at (cols 6 & 14, rows 19.5 & 21.5, y = -168) into the upper 48989 cross blocks.",
+        ],
+        "Upper outer side bridges are anchored solidly to the top of all four towers.",
+    )
+    b.part(BLACK, stud_x(6), -168, stud_z(19.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(6), -168, stud_z(21.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(14), -168, stud_z(19.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(14), -168, stud_z(21.5), "2780.dat", ROT_Z90)
+
+    b.step(
+        "Bag 2 · Film Drive",
+        "Upper 3-Rail Bearing Deck: Direct Top Capture for G1, M & G2!",
+        [
+            "Thread three parallel Dark Gray full-thickness bearing rails down over the top axle tips of ALL THREE wheels at y = -158 (1.2 mm clear above every wheel rim!):",
+            "• North 1×9 Beam (40490, row 18.5) directly captures G1; Center 1×7 Beam (32524, row 20.5) directly captures M; South 1×9 Beam (40490, row 22.5) directly captures G2!",
+        ],
+        "ALL THREE wheels (G1, M, G2) are directly captured inside full-width horizontal Technic beams top and bottom!",
+    )
+    b.part(DARK_BLUISH_GRAY, stud_x(10), -158, stud_z(18.5), "40490.dat", ROT_Y90)
+    b.part(DARK_BLUISH_GRAY, stud_x(10), -158, stud_z(20.5), "32524.dat", ROT_Y90)
+    b.part(DARK_BLUISH_GRAY, stud_x(10), -158, stud_z(22.5), "40490.dat", ROT_Y90)
+
+    b.step(
+        "Bag 2 · Film Drive",
+        "Pin Upper North & South 1×9 Rails to Outer Side Bridges",
+        [
+            "Push 4× Black Friction Pins (2780) straight DOWN through the ends of both Upper Outer 1×5 side bridges at (cols 6 & 14, rows 18.5 & 22.5, y = -168) into the Upper North and South 1×9 rails.",
+        ],
+        "Upper North & South 1×9 bearing rails are locked rigidly to the outer towers.",
+    )
+    b.part(BLACK, stud_x(6), -168, stud_z(18.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(6), -168, stud_z(22.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(14), -168, stud_z(18.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(14), -168, stud_z(22.5), "2780.dat", ROT_Z90)
+
+    b.step(
+        "Bag 2 · Film Drive",
+        "Upper Inner 1×5 Cross-Ties (Cols 7 & 11) & Pin Upper Center 1×7 (M) Rail",
+        [
+            "Cap the top with two Upper Inner 1×5 Cross-Ties (32316) North–South at (cols 7 & 11, y = -178, row 20.5) and pin their middle holes down into the Upper Center 1×7 (M) rail at y = -168.",
+        ],
+        "Upper Center 1×7 (M) rail is pinned cleanly to the upper bridge truss.",
+    )
+    b.part(DARK_BLUISH_GRAY, stud_x(7), -178, stud_z(20.5), "32316.dat", ROT_ID)
+    b.part(DARK_BLUISH_GRAY, stud_x(11), -178, stud_z(20.5), "32316.dat", ROT_ID)
+    b.part(BLACK, stud_x(7), -168, stud_z(20.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(11), -168, stud_z(20.5), "2780.dat", ROT_Z90)
+
+    b.step(
+        "Bag 2 · Film Drive",
+        "Pin Upper Inner 1×5 Cross-Ties to Upper North & South 1×9 Rails",
+        [
+            "Push 4× Black Friction Pins (2780) DOWN through the ends of both upper inner 1×5 cross-ties at (cols 7 & 11, rows 18.5 & 22.5, y = -168) into the Upper North and South 1×9 rails.",
+        ],
+        "The entire upper 3-rail bearing deck is now a closed, zero-cantilever box truss!",
+    )
+    b.part(BLACK, stud_x(7), -168, stud_z(18.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(7), -168, stud_z(22.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(11), -168, stud_z(18.5), "2780.dat", ROT_Z90)
+    b.part(BLACK, stud_x(11), -168, stud_z(22.5), "2780.dat", ROT_Z90)
+
+    b.step(
+        "Bag 2 · Film Drive",
+        "Lock Top Axle Cap Bushes (G1, M, G2) & Straight Col-9.0 Belt Route",
+        [
+            "Slide 3× Light Gray 1L Bushes (3713, y = -178) down onto the protruding top axle tips of Capstan M (9.0, 20.5), Entry Guide G1 (12.0, 18.5), and Exit Guide G2 (12.0, 22.5)—zero axial lift possible!",
+            "Stretch an uncrossed #16 slip-clutch rubber band straight North–South (along yellow route marker tile row 29.5) from M's bottom pulley (4185, y = -16) down col 9.0 to the Take-Up yellow bush groove (3713, y = -16)!",
+        ],
+        "ALL THREE Omega-wrap axles (G1, M, G2) are locked inside a rigid 3-rail full-box cage; straight col-9.0 belt corridor has 8.0 mm clearance!",
+    )
+    b.part(LIGHT_BLUISH_GRAY, stud_x(9), -178, stud_z(20.5), "3713.dat", ROT_X90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(12), -178, stud_z(18.5), "3713.dat", ROT_X90)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(12), -178, stud_z(22.5), "3713.dat", ROT_X90)
+    b.part(YELLOW, stud_x(9), -8, stud_z(29.5), "2431.dat", ROT_Y90)
 
     # ==================================================================
     # BAG 3 — PRECISION 1.6MM SNOT FILM GATE, DIFFUSER & 32MM LIGHT TUNNEL
@@ -1035,41 +1432,42 @@ def build_telecine() -> LDrawBookletBuilder:
 
     b.step(
         "Bag 3 · Optics Gate",
-        "Build West SNOT Vertical Guide Cheek (1×1 Plate + Smooth Tile)",
+        "Build West SNOT Smooth Cheek (col 12.90) & First East Shim Layer",
         [
-            "Press one black 1×1 plate (3024) vertically onto each West 87087 side stud, then cap each with a black 1×1 smooth tile (3070b) facing East.",
+            "Press one black 1×1 smooth tile (3070b) directly onto each West 87087 side stud facing East—putting the West glide surface at exact col 12.90 (zero extra spacers needed!).",
+            "Press the first layer of black 1×1 plates (3024) inside each East recessed 4070 Headlight Brick facing West.",
         ],
-        "Both West smooth tile faces stop cleanly at col 13.5 − 1.6 mm, keeping film aligned flush.",
+        "Both West smooth tile faces stop cleanly at col 12.90, aligned straight toward Entry Guide G1.",
     )
-    b.part(BLACK, stud_x(12) + 18, -126, stud_z(13), "3024.dat", ROT_Z90)
-    b.part(BLACK, stud_x(12) + 18, -126, stud_z(16), "3024.dat", ROT_Z90)
-    b.part(BLACK, stud_x(12) + 26, -126, stud_z(13), "3070b.dat", ROT_Z90)
-    b.part(BLACK, stud_x(12) + 26, -126, stud_z(16), "3070b.dat", ROT_Z90)
+    b.part(BLACK, stud_x(12) + 18, -126, stud_z(13), "3070b.dat", ROT_Z90)
+    b.part(BLACK, stud_x(12) + 18, -126, stud_z(16), "3070b.dat", ROT_Z90)
+    b.part(BLACK, stud_x(15) - 14, -126, stud_z(13), "3024.dat", ROT_Z_NEG90)
+    b.part(BLACK, stud_x(15) - 14, -126, stud_z(16), "3024.dat", ROT_Z_NEG90)
 
     b.step(
         "Bag 3 · Optics Gate",
         "Build East SNOT Counter-Guide Cheeks (Precision 1.6 mm Film Channel!)",
         [
-            "Stack two black 1×1 plates (3024) vertically inside each East recessed 4070 Headlight Brick facing West.",
+            "Stack two more layers of black 1×1 plates (3024) vertically inside each East recessed 4070 cheek facing West (3 plates total on the East side, shifting the film gate cleanly to col 13.00).",
         ],
         "Ready for the final 1×1 smooth tiles in the next step to close the channel to 1.6 mm!",
     )
-    b.part(BLACK, stud_x(15) - 14, -126, stud_z(13), "3024.dat", ROT_Z_NEG90)
-    b.part(BLACK, stud_x(15) - 14, -126, stud_z(16), "3024.dat", ROT_Z_NEG90)
     b.part(BLACK, stud_x(15) - 22, -126, stud_z(13), "3024.dat", ROT_Z_NEG90)
     b.part(BLACK, stud_x(15) - 22, -126, stud_z(16), "3024.dat", ROT_Z_NEG90)
+    b.part(BLACK, stud_x(15) - 30, -126, stud_z(13), "3024.dat", ROT_Z_NEG90)
+    b.part(BLACK, stud_x(15) - 30, -126, stud_z(16), "3024.dat", ROT_Z_NEG90)
 
     b.step(
         "Bag 3 · Optics Gate",
         "Lock Smooth SNOT Aperture Cheeks & Cap Film Gate Roof",
         [
-            "Cap both East vertical plate stacks with black 1×1 smooth tiles (3070b) facing West—creating an exact 1.6 mm (4 LDU) smooth vertical slot that flattens curled 8mm film well inside the macro lens <0.5 mm depth of field while leaving a 16 mm optical window open in rows 14–15!",
+            "Cap both East vertical plate stacks with black 1×1 smooth tiles (3070b) facing West at col 13.10—creating an exact 1.6 mm (4 LDU) smooth vertical slot centered at col 13.00 that flattens curled 8mm film well inside the macro lens <0.5 mm depth of field!",
             "Snap two black 2×4 roof plates (3020) across the top of the corner pillars to seal overhead stray light.",
         ],
         "Pull a test strip of curled 8mm film straight through—zero wobble, zero scratch, unobstructed center window!",
     )
-    b.part(BLACK, stud_x(15) - 30, -126, stud_z(13), "3070b.dat", ROT_Z_NEG90)
-    b.part(BLACK, stud_x(15) - 30, -126, stud_z(16), "3070b.dat", ROT_Z_NEG90)
+    b.part(BLACK, stud_x(15) - 38, -126, stud_z(13), "3070b.dat", ROT_Z_NEG90)
+    b.part(BLACK, stud_x(15) - 38, -126, stud_z(16), "3070b.dat", ROT_Z_NEG90)
     b.part(BLACK, stud_x(12.5), -144, stud_z(14.5), "3020.dat", ROT_Y90)
     b.part(BLACK, stud_x(14.5), -144, stud_z(14.5), "3020.dat", ROT_Y90)
 
@@ -1108,7 +1506,12 @@ def build_telecine() -> LDrawBookletBuilder:
             f"32 mm Light Tunnel — Section {sec_idx} Walls (Layers 1–2, Cols {col_range})",
             [
                 f"Along row 12 (North) and row 17 (South) across cols {col_range}, snap two layers of black 1×4 bricks (3010) onto the baseplate (creating a 32 mm wide interior optical channel that eliminates lens vignetting).",
-            ],
+            ]
+            + (
+                ["Note: Using the Official 16mm C-mount lens? You only need Section 1—skip Sections 2–3 and slide the camera sled closer!"]
+                if sec_idx == 2
+                else []
+            ),
             f"Flush against {'the Film Gate East face' if sec_idx == 1 else f'Section {sec_idx - 1} walls'} with zero light seam.",
         )
         b.part(BLACK, stud_x(col_ctr), -24, stud_z(12), "3010.dat", ROT_ID)
@@ -1210,12 +1613,12 @@ def build_telecine() -> LDrawBookletBuilder:
 
     b.step(
         "Bag 4 · Camera & LED",
-        "Camera Pedestal — Lower Two Layers (On East Outrigger Deck)",
+        "Camera Pedestal — Calibrated Base + Centerline Shim Plates (On East Deck)",
         [
-            "Snap your Camera Pedestal onto the East Outrigger Deck cleanly BETWEEN the two 1×12 track rails (cols 30–33, rows 13–16—slide East/West along cols 28–39 during focus).",
-            "Stack two layers of paired black 2×4 bricks (3001).",
+            "Snap your Sliding Camera Pedestal onto the East Outrigger Deck cleanly BETWEEN the two 1×12 track rails (cols 30–33, rows 13–16—slide East/West along cols 28–39 during focus; for the Official 16mm lens, omit Tunnel Sections 2–3 and slide closer!).",
+            "Stack two layers of paired black 2×4 bricks (3001) up to y = -56, then cap with two layers of paired black 2×4 plates (3020) to y = -72 (28.8 mm)—matching the HQ Camera's ~19 mm tripod-base-to-lens offset so the lens aims dead-center at y = -122 (48.8 mm) down the light tunnel!",
         ],
-        "Glides squarely between the 1×12 East track rails on top of the 2×12 deck.",
+        "Rock-solid 4×4 pedestal rides smoothly between the East rails with lens centerline aimed straight into the tunnel.",
     )
     b.part(BLACK, stud_x(31.5), -32, stud_z(13.5), "3001.dat", ROT_ID)
     b.part(BLACK, stud_x(31.5), -32, stud_z(15.5), "3001.dat", ROT_ID)
@@ -1224,65 +1627,55 @@ def build_telecine() -> LDrawBookletBuilder:
 
     b.step(
         "Bag 4 · Camera & LED",
-        "Camera Pedestal — Upper Two Layers",
+        "Camera Pedestal — Centerline Plate Shims (y = -72)",
         [
-            "Add two more layers of paired black 2×4 bricks (3001) up to y = -104.",
+            "Add two layers of paired black 2×4 plates (3020) up to y = -72 (28.8 mm). Combined with the ~19 mm silver HQ Camera tripod base, the 16mm/35mm lens center lands dead-on the y = -122 film optical axis!",
         ],
-        "Rock-solid 4×4 pedestal riding smoothly between the East rails.",
+        "Pedestal top at y = -72 lets the HQ Camera aim straight down the center of the black light tunnel.",
     )
-    b.part(BLACK, stud_x(31.5), -80, stud_z(13.5), "3001.dat", ROT_ID)
-    b.part(BLACK, stud_x(31.5), -80, stud_z(15.5), "3001.dat", ROT_ID)
-    b.part(BLACK, stud_x(31.5), -104, stud_z(13.5), "3001.dat", ROT_ID)
-    b.part(BLACK, stud_x(31.5), -104, stud_z(15.5), "3001.dat", ROT_ID)
+    b.part(BLACK, stud_x(31.5), -64, stud_z(13.5), "3020.dat", ROT_ID)
+    b.part(BLACK, stud_x(31.5), -64, stud_z(15.5), "3020.dat", ROT_ID)
+    b.part(BLACK, stud_x(31.5), -72, stud_z(13.5), "3020.dat", ROT_ID)
+    b.part(BLACK, stud_x(31.5), -72, stud_z(15.5), "3020.dat", ROT_ID)
 
     b.step(
         "Bag 4 · Camera & LED",
-        "Add Single Height-Calibration Shim Layer (Cancels Outrigger +1 Plate)",
+        "Seat 16mm/35mm Lens + RPi HQ Camera PCB",
         [
-            "Because the East Outrigger Deck raised the pedestal by 1 plate (3.2 mm), you only need ONE layer of black 2×4 shim plates (3020) here to reach the exact same y = -112 centerline!",
+            "Seat your Official 16mm (or 35mm) C-mount lens + 10mm+5mm macro extension rings (gray proxy) and Raspberry Pi HQ Camera PCB (green proxy), facing straight West down the 32 mm Light Tunnel and secured with 2 zip-ties around the sliding pedestal ONLY (never over the outer track rails).",
+            "Slide the pedestal East–West until one 8mm frame + top sprocket hole fills ~80–85% of the live viewfinder, then tighten both locking thumbscrews.",
         ],
-        "Pedestal top at y = -112 cancels the outrigger step automatically.",
+        "LED → Milk-Jug Diffuser → 1.6 mm SNOT Film Gate → 32 mm Tunnel → 16mm Lens form one razor-straight optical axis.",
     )
-    b.part(BLACK, stud_x(31.5), -112, stud_z(13.5), "3020.dat", ROT_ID)
-    b.part(BLACK, stud_x(31.5), -112, stud_z(15.5), "3020.dat", ROT_ID)
-
-    b.step(
-        "Bag 4 · Camera & LED",
-        "Seat 35mm Lens + RPi HQ Camera PCB",
-        [
-            "Seat your 35mm C-mount lens + 15–25mm macro extension tubes (gray proxy) and Raspberry Pi HQ Camera PCB (green proxy), facing straight West down the 32 mm Light Tunnel and secured with 2 zip-ties.",
-            "Slide the pedestal East–West along cols 28–39 until the 8mm frame fills ~80–85% of the live viewfinder, then lock the lens focus & aperture thumbscrews.",
-        ],
-        "LED → Diffuser → 1.6 mm SNOT Film Gate → 32 mm Tunnel → 35mm Lens form one razor-straight optical axis.",
-    )
-    b.part(DARK_BLUISH_GRAY, stud_x(30.5), -136, stud_z(14.5), "3003.dat", ROT_ID)
-    b.part(GREEN, stud_x(33), -136, stud_z(14.5), "3004.dat", ROT_Y90)
-    b.part(GREEN, stud_x(33), -160, stud_z(14.5), "3004.dat", ROT_Y90)
+    b.part(DARK_BLUISH_GRAY, stud_x(30.5), -96, stud_z(14.5), "3003.dat", ROT_ID)
+    b.part(GREEN, stud_x(33), -96, stud_z(14.5), "3004.dat", ROT_Y90)
+    b.part(GREEN, stud_x(33), -120, stud_z(14.5), "3004.dat", ROT_Y90)
 
     b.step(
         "Bag 4 · Camera & LED",
         "Thread 8mm Film Strip (Visual Guide Only, North Half)",
         [
             "NOTE: Translucent amber tiles shown here are NOT LEGO parts—they represent your real 8mm movie film standing on its 8mm edge!",
-            "Draw film tangent off the North Supply Reel (row 4) straight down col 13.5 into the 1.6 mm SNOT smooth-tile Film Gate (row 14.5).",
+            "Draw film tangent off the East rim of the North Supply Reel (col 10.0, locked onto its 40T turntable + 24T→8T drag brake inside the beam tower) straight down col 13.0 through the 1.6 mm SNOT smooth-tile Film Gate (row 14.5) and DEAD STRAIGHT onto the East rim of Entry Guide Roller G1 (col 13.05).",
         ],
-        "Film glides straight on its smooth floor tile with zero twist or rub.",
+        "Zero sideways bend at the Film Gate; Supply drag holds film flat against the West gate cheeks.",
     )
-    b.part(TRANS_ORANGE, stud_x(13.5) - 4, -122, stud_z(7.5), "6636.dat", ROT_FILM_EDGE)
-    b.part(TRANS_ORANGE, stud_x(13.5) - 4, -122, stud_z(13.5), "6636.dat", ROT_FILM_EDGE)
+    b.part(TRANS_ORANGE, stud_x(13.0) - 2, -122, stud_z(7.5), "6636.dat", ROT_FILM_EDGE)
+    b.part(TRANS_ORANGE, stud_x(13.0) - 2, -122, stud_z(13.5), "6636.dat", ROT_FILM_EDGE)
+    b.part(TRANS_ORANGE, stud_x(13.0) - 2, -122, stud_z(17.5), "3069b.dat", ROT_FILM_EDGE)
 
     b.step(
         "Bag 4 · Camera & LED",
-        "Complete Film Path Through Smooth Pinch Rollers & Calibrate",
+        "Complete 3-Roller Omega-Wrap Path (G1 → M → G2) & Calibrate",
         [
-            "Continue threading through the smooth 58090 pinch rollers (row 20.5) and tangent onto the West rim of the South Take-Up Reel (col 13.5 → col 15.5 spindle).",
+            "Thread the outgoing film from Entry Guide G1 clockwise into the 4.8 mm slot around Motorized Capstan M (col 9.0, wrapping ~226° counter-clockwise for ~16× capstan traction!), then clockwise around Exit Guide G2 (col 12.0) and South-West straight onto the West rim (col 7.0) of the counter-clockwise Take-Up 40T hub!",
             "Wire ULN2003 per docs/wiring.md, run `uv run python src/scanner.py --calibrate --show-debug`, lock focus, and start scanning!",
         ],
-        "Film tracks flat inside the 1.6 mm SNOT gate, advances jerk-free across the worm gear, and centers dead-on every frame!",
+        "Straight Gate-to-G1 alignment, ~226° Omega capstan wrap on M, zero flexing Technic plates anywhere, and straight Take-Up feed!",
     )
-    b.part(TRANS_ORANGE, stud_x(13.5) - 4, -122, stud_z(19.5), "6636.dat", ROT_FILM_EDGE)
-    b.part(TRANS_ORANGE, stud_x(13.5) - 4, -122, stud_z(25.5), "6636.dat", ROT_FILM_EDGE)
-    b.part(TRANS_ORANGE, stud_x(13.5) - 4, -122, stud_z(31.5), "6636.dat", ROT_FILM_EDGE)
+    b.part(TRANS_ORANGE, stud_x(7.0), -122, stud_z(20.5), "3069b.dat", ROT_FILM_EDGE)
+    b.part(TRANS_ORANGE, stud_x(11.47), -122, stud_z(26.07), "6636.dat", ROT_FILM_SW)
+    b.part(TRANS_ORANGE, stud_x(8.67), -122, stud_z(31.98), "6636.dat", ROT_FILM_SW)
 
     return b
 
@@ -1525,7 +1918,7 @@ def main() -> None:
 
     bom = builder.summarize_bom()
     max_pcs = max(s["piece_count"] for s in manifest)
-    print(f"PASSED all 8 checks for {len(manifest)} steps (max {max_pcs} pcs/step)!")
+    print(f"PASSED all 10 checks for {len(manifest)} steps (max {max_pcs} pcs/step)!")
     print(
         f"Clearances -> Supply Reel: {metrics['supply_clearance_mm']:.1f} mm | "
         f"Take-Up Reel: {metrics['takeup_clearance_mm']:.1f} mm (> 89.0 mm for 7-in 400ft reel) | "

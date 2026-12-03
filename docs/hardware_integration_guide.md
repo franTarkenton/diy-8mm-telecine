@@ -1,11 +1,11 @@
 # Non-LEGO Hardware Assembly & Integration Guide
 
-Once you finish building the 54-step LEGO Technic frame from [docs/telecine_lego_booklet.pdf](telecine_lego_booklet.pdf), use this guide to install all the **non-LEGO hardware** onto the flatbed:
+Once you finish building the 71-step Zero-Technic-Plate LEGO frame from [docs/telecine_lego_booklet.pdf](telecine_lego_booklet.pdf), use this guide to install all the **non-LEGO hardware** onto the flatbed:
 
 1. **HQ Camera (`IMX477`) + C-Mount Rings + Official 16mm Lens**
 2. **28BYJ-48 Stepper Motor + `5mm × 5mm` Shaft Coupler**
 3. **Ulanzi VL49 LED Light + Recycled Milk-Jug Diffuser**
-4. **Pinch-Roller Tension Band & Take-Up Slip-Clutch Belt**
+4. **Reel Turntable Hubs, `24T → 8T` Supply Brake & 3-Roller Omega-Wrap (`G1 → M → G2`) Threading**
 5. **Raspberry Pi 5 & Solderless GPIO Wiring**
 
 > **Safety reminder:** Always **power off and unplug the Raspberry Pi 5** before connecting or disconnecting the camera ribbon cable or GPIO jumper wires.
@@ -25,8 +25,8 @@ The black `4×4` sliding LEGO pedestal on the East Outrigger Deck (`cols 28–39
    * **Camera end (15-pin):** Lift the black latch, slide the ribbon in with **metal contacts facing the green PCB**, and press the latch down.
    * **Pi 5 end (22-pin):** Lift the latch on **`CAM/DISP 0`**, slide the narrow end in with **metal contacts facing the Ethernet/USB ports**, and press the latch down.
 3. **Height & tunnel adjustment for the 16mm lens:**
-   * **Pop off 1 black brick layer** from the sliding camera pedestal so the 16mm lens barrel aims **dead-center inside the dark square opening** of the black LEGO light tunnel *(the illustration above shows the full 4-brick height; removing 1 brick drops the lens right onto the film centerline)*.
-   * Because the 16mm lens focuses closer (`~25–30 mm` working distance) than a 35mm lens, **leave off 2 of the 3 black light-tunnel sections** (keep just the 1 section closest to the film gate) and slide the camera pedestal closer along the East rails.
+   * **The 71-step CAD pedestal (`y = -72`, 2 bricks + 2 plates) is already pre-calibrated** so the HQ Camera's `~19 mm` aluminum tripod base places the lens barrel dead-center inside the square opening of the black LEGO light tunnel *(if you built the older taller pedestal shown above, simply remove 1–2 black brick layers down to 2 bricks + 2 plates)*.
+   * Because the 16mm lens focuses closer (`~25–30 mm` working distance) than a 35mm lens, **leave off 2 of the 3 black light-tunnel sections** (keep just Section 1 closest to the film gate) and slide the camera pedestal closer along the East rails.
 4. **Secure the camera to the sliding pedestal:**
    * Set the camera's flat silver aluminum tripod block squarely on top of the black `4×4` LEGO pedestal.
    * Secure it with **2 small black zip-ties wrapped ONLY around the black sliding pedestal** (do *not* wrap over the outer dark-gray `1×12` track rails!)—or use a thin strip of double-sided mounting tape under the aluminum block—so the pedestal slides freely East–West during focus calibration.
@@ -35,13 +35,13 @@ The black `4×4` sliding LEGO pedestal on the East Outrigger Deck (`cols 28–39
 
 ## 2. Installing the 28BYJ-48 Stepper Motor & `5mm × 5mm` Shaft Coupler
 
-1. **Prepare the motor shelf (Step 19):** The blue `2×4` plate shelf at `cols 22–25, rows 22–23` (`y = -48`, `19.2 mm` tall) sits just South-East of the gearbox and places the 28BYJ-48's offset `5.0 mm` shaft inline with the Step 16 `10L` worm axle (`y = -62`, `24.8 mm`). *(See Pages 16–19 of [docs/telecine_lego_booklet.pdf](telecine_lego_booklet.pdf) for the unobstructed view of the worm axle and blue motor shelf before the light tunnel is built.)*
+1. **Prepare the motor shelf (Step 25):** The blue `2×4` plate shelf at `cols 0–3, rows 22–23` (`y = -40`, `16.0 mm` tall) sits on the West edge—`44 mm` clear South of the LED pedestal—and places the 28BYJ-48's offset `5.0 mm` shaft inline with the Step 23 West-protruding `10L` worm axle (`y = -58`, `23.2 mm`). *(See Pages 23–25 of [docs/telecine_lego_booklet.pdf](telecine_lego_booklet.pdf) for the unobstructed view of the dual `3×5` L-beam worm mount and blue motor shelf before the exoskeleton cage and light tunnel are built.)*
 2. **Couple the two shafts:**
-   * Slide one end of your **`5mm × 5mm` flexible aluminum shaft coupler** onto the flat `5.0 mm` metal shaft of the 28BYJ-48 and tighten its set screws (with the included Allen key) against the flat sides of the shaft.
-   * Slide the other end onto the protruding East tip of the black LEGO `10L` worm axle (`3737`) and tighten the set screws gently (snug, not crushed).
+   * Slide one end of your **`5mm × 5mm` flexible aluminum shaft coupler** onto the flat `5.0 mm` metal shaft of the 28BYJ-48 (facing East) and tighten its set screws (with the included Allen key) against the flat sides of the shaft.
+   * Slide the other end onto the protruding West tip (`col 4.0`) of the black LEGO `10L` worm axle (`3737`) and tighten the set screws gently (snug, not crushed).
    * *(Hardware-store fallback: push `~25 mm` of `3/16"` ID clear vinyl tubing over both shafts and cinch 2 small zip-ties.)*
 3. **Anchor the motor body:**
-   * Seat the cylindrical 28BYJ-48 body onto the blue shelf so the shaft spins freely without binding.
+   * Seat the cylindrical 28BYJ-48 body onto the blue shelf (blue wire plug facing UP) so the shaft spins freely without binding.
    * Loop **2 small zip-ties** (or a rubber band) around the motor body/mounting ears and the LEGO shelf bricks so the motor housing cannot twist when turning the worm gear.
    * Fine-tune height by adding or removing a single LEGO plate (`3.2 mm`) if needed.
 
@@ -62,18 +62,36 @@ The black `4×4` sliding LEGO pedestal on the East Outrigger Deck (`cols 28–39
 
 ---
 
-## 4. Installing the Rubber Bands (Pinch Tension & Take-Up Slip-Clutch)
+## 4. Reel Hubs, Supply Friction Brake & 3-Roller Omega-Wrap (`G1 → M → G2`) Film Threading
 
-Use thin `#16` silicone rubber bands (or standard small office rubber bands):
+### 4A. Zero-Slip Reel Turntable Hubs (`40T` Gear + `2× 2780` Drive Pins)
+Standard 8mm reels have an **`8.0 mm` (`5/16"`)** center hole—nearly 2× wider than a `4.8 mm` LEGO axle. Instead of taping the axle every reel swap, both the North Supply and South Take-Up beam towers use a **`40T` (`3649`) turntable + `2× 2780` vertical drive pins + `7.8 mm` `3713` centering bush**:
 
-1. **Pinch-roller tension band (Steps 22–24):**
-   * Loop **one `#16` rubber band** between the **moving black pin (`2780`)** on the yellow `1×7` idler arm (`col 11.5, row 23.5`) and the **stationary Tan `3/4` anchor pin (`32002`)** on the gearbox plate (`col 15.5, row 26.5`).
-   * This pulls the idler rubber wheel gently East against the driven rubber wheel, pinching the 8mm film edge-to-edge without crushing or slipping.
-2. **Take-Up Reel slip-clutch belt (Steps 10–11 & 24):**
-   * Stretch **one straight, uncrossed `#16` rubber band** directly North–South down the `col 15.5` corridor under the archway:
-     * North end: wrapped in the groove of the yellow `4185` Driven pulley (`~20 mm` diameter) at the bottom of the Driven Pinch Roller shaft.
-     * South end: wrapped in the groove of the yellow `3713` `1L` Technic Bush (`~10 mm` diameter) at the bottom of the South Take-Up Reel shaft.
-   * Because the Take-Up pulley is smaller (`~2:1` overdrive) and the belt is uncrossed, the Take-Up Reel spins **counter-clockwise** slightly faster than the film feed and **slips gently** as the reel fills—keeping the film taut from an empty 3" core all the way to a full 7" reel!
+![Standard 8mm Reel Turntable and Drive Pins Hub](images/reel_turntable_hub.jpg)
+
+* Drop any spoked 8mm reel straight down over the vertical `10L` axle: the gray `3713` bush centers the `8.0 mm` hole while the two black `2780` pins poke straight up into the reel's spoke cutouts—locking the reel to the axle with **zero slip** and **2-second reel swaps**. *(If you ever load a solid-flange reel with no spokes, lay a tiny scrap of grippy rubber shelf liner on top of the `40T` gear and push a second `3713` bush down on top of the hub.)*
+
+### 4B. Tunable Supply Reel `24T → 8T` Friction Drag Brake
+Gentle back-tension on the North Supply Reel pulls the film **flat against the West smooth `3070b` gate tiles** on every frame so film never flutters out of f/8's ~0.3 mm depth of field:
+
+![Supply Reel Turntable Hub and 24T-to-8T Friction Drag Brake](images/supply_reel_friction_brake.jpg)
+
+* Inside the Supply beam tower's open window (`1×11` `32525` beams), the `24T` gear drives an `8T` gear at a **`3:1` speed step-up**.
+* Nudge the **yellow `3713` drag bush** gently up until it lightly kisses the underside of the lower `1×11` beam at `y = -18` (or loop a loose rubber band / tiny felt scrap around that `8T` axle)—flicking the Supply Reel with a finger should stop smoothly instead of free-spinning, while still feeling light when you tug film off by hand.
+* *(Extra curl safeguard: if curled film still bows slightly toward the camera inside the `1.6 mm` gate, stick 2–3 tiny layers of painter's tape onto the East `3070b` cheek tiles only—above/below the picture window.)*
+
+### 4C. Take-Up Slip-Clutch Belt & 3-Roller Omega-Wrap (`G1 → M → G2`) Film Threading
+*(With the Zero-Cantilever 3-Rail Full-Box Cage locking **all three axles** `G1`, `M`, and `G2` top-and-bottom inside full-thickness `8.0 mm` pinned horizontal Technic beams—with both top and bottom `3713` lock bushes on `G1` & `G2`—there is **zero flexing plate clutch**, **zero cantilevered wheel end**, **no moving hinge arm**, and **no pinch elastic** to tilt or jam! Meanwhile, the Supply and Take-Up turntables remain intentionally open on top for quick reel swaps while double-supported underneath in twin `1×11` / `1×7` beam bearings.)*
+
+1. **Take-Up Reel slip-clutch belt:**
+   * Stretch **one straight, uncrossed `#16` rubber band** directly North–South down the `col 9.0` corridor (`120.0 mm` center-to-center, `8.0 mm` clear of gearbox walls):
+     * North end: wrapped in the groove of the yellow `4185` Driven pulley (`~20 mm`) under Motorized Capstan `M` `(col 9.0, row 20.5)`.
+     * South end: wrapped in the groove of the yellow `3713` `1L` Technic Bush (`~10 mm`) under the Take-Up Reel `(col 9.0, row 35.5)`.
+   * Because the belt is uncrossed and the Take-Up bush is half the diameter (`~2:1` overdrive), the Take-Up Reel spins **counter-clockwise** slightly faster than the film feed and **slips gently** as the reel fills—keeping the Omega tail taut from an empty 3" core to a full 7" reel!
+2. **Thread the film dead-straight into the 3-Roller Omega-Wrap (`G1 → M → G2`, sprocket holes on the TOP edge):**
+   * **Supply → Gate → Entry Guide `G1` (100% Straight):** Pull film tangent off the East rim of the North Supply Reel `(10.0, 0.5)` **dead straight down `col 13.00`** through the `1.6 mm` SNOT Film Gate (solid bottom edge gliding on the smooth `2431` floor tile, sprocket holes on TOP) and directly onto the **East rim (`col 13.05`) of bare plastic Entry Guide `G1` `(col 12.0, row 18.5)`**—zero sideways bend at the camera window!
+   * **Omega-Wrap Around Motorized Capstan `M` (`G1` → `M`):** Curve clockwise around `G1` (`~113°`) through the `4.76 mm` threading gap onto Motorized Capstan `M` `(col 9.0, row 20.5)` and wrap **`~226°` counter-clockwise** around `M`'s rubber tire (`58090`: North → West → South rim) for **`~15.8×` capstan traction**!
+   * **Exit Guide `G2` → Take-Up:** Pass back through the `4.76 mm` gap clockwise around bare plastic Exit Guide `G2` `(col 12.0, row 22.5)` and glide smoothly South-West onto the **West rim** of the counter-clockwise Take-Up `40T` hub `(9.0, 35.5)`. That gentle Take-Up pull locks the `~226°` Omega-wrap tight onto `M`'s rubber tire with zero slip and zero gate pull!
 3. **Cantilevered overhang shims:**
    * Tuck a small scrap of **`~1.3 mm` cardboard/cardstock** underneath the outer ends of the cantilevered East and South outrigger plates so they rest solidly on your table.
 

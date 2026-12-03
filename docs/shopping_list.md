@@ -70,7 +70,7 @@ Each 12.3 MP 12-bit DNG frame is ~18–24 MB (~70–90 GB per 50-foot / 3,600-fr
 
 ## 6. Mechanical Frame (Exact Verified LEGO / Compatible Technic Parts)
 
-Our `32×32` + Plate-Outrigger engineering CAD ([cad/telecine_flatbed.ldr](../cad/telecine_flatbed.ldr) & [docs/telecine_lego_booklet.pdf](telecine_lego_booklet.pdf)) uses a standard **`32×32` baseplate (`3811`)** extended with sturdy `2×12` & `2×8` outrigger plates (`>= 4` studs anchored onto the baseplate) so you don't need to buy a `48×48` sheet—while still guaranteeing **zero brick collisions, full 7-inch (400 ft) horizontal reel clearance, a precision 1.6 mm smooth SNOT film gate, dual-wall worm-axle support, and only 1× `5×7` Technic Frame (`64179`)**.
+Our `32×32` + Plate-Outrigger engineering CAD ([cad/telecine_flatbed.ldr](../cad/telecine_flatbed.ldr) & [docs/telecine_lego_booklet.pdf](telecine_lego_booklet.pdf)) uses a standard **`32×32` baseplate (`3811`)** extended with sturdy `2×12` outrigger plates (`>= 4` studs anchored onto the baseplate) so you don't need to buy a `48×48` sheet—while featuring a **Zero-Technic-Plate Full-Thickness Beam Exoskeleton** (`0×` flexing Technic plates!), a **3-Roller "Omega-Wrap" (`G1 → M → G2`, `~226°` wrap) Capstan Drive**, **`40T` (`3649`) Turntable Drive-Pin Reel Hubs**, a **`24T → 8T` Supply Friction Drag Brake**, **full 7-inch (400 ft) horizontal reel clearance**, and **only 1× `5×7` Technic Frame (`64179`)**.
 
 You have two ways to source the Technic structure:
 - **Option A — Exact part-by-part match, fast Canadian shipping (BrickLink):** Create a wanted list on [BrickLink.com](https://www.bricklink.com/) using the exact part numbers below and filter stores by **Seller Country: Canada**. *(For a complete piece-by-piece count by color, see [docs/lego_build_guide.md](lego_build_guide.md).)*
@@ -78,12 +78,12 @@ You have two ways to source the Technic structure:
 
 | Component | Exact Verified LEGO Parts & Qty | Where to Buy | Est. CAD |
 | :--- | :--- | :--- | :--- |
-| **`32×32` Baseplate + Plate Outriggers** | `1× 3811` (`32×32` Baseplate, `25.6 × 25.6 cm`) + `3× 2445` (`2×12` Plate, East Camera deck) + `2× 3034` (`2×8` Plate, South Take-Up outriggers) + `4× 3022` (`2×2` Plate height compensation) + thin `~1.3 mm` cardboard shims under overhangs | **Use your existing `32×32` baseplate!** · Plates via **BrickLink (CA)** / bulk stash | \$6 – \$12 |
-| **Core Technic Frame, Axles, Gears & Pulleys** | **`1× 64179`** (`5×7` Frame — *only 1 needed!*), `1× 4716` (2L Worm Gear), `1× 3648` (24T Gear), `1× 4185` (Driven Pulley), `4× 3737` (10L Axles), `1× 3705` (4L Axle), `8× 3713` (1L Bush — `7×` gray + `1×` yellow for `~2:1` Take-Up overdrive), `5× 2780` (Black Pins — `4×` frame + `1×` moving arm tension pin), **`2× 32002`** (Tan `3/4` Technic Pin — snug fit for thin `3738` plates!), `1× 32524` (`1×7` Liftarm) | **BrickLink (CA):** Search exact IDs (`64179`, `32002`, `4716`, `3648`, `3737`, etc.)<br>**AliExpress:** Technic gear/axle/pin pack | \$15 – \$25 |
-| **Technic Bricks & Bearing Plates** | `2× 3895` (`1×12` East Camera Track Rails), `6× 3894` (`1×6` Gearbox Walls), `6× 3738` (`2×8` Technic Plates w/ Holes) | **BrickLink (CA)** / **AliExpress** | \$10 – \$18 |
-| **Smooth Flat-Profile Pinch Rollers (2×)** | `2× 58090` (Flat-Sidewall `30.4×14 VR` Rubber Tires) + `2× 55982` (`14×18` Axle-Hole Wheel Rims) + thin `#16` silicone rubber bands | **BrickLink (CA):** `58090` + `55982` | \$4 – \$8 |
-| **Precision 1.6 mm SNOT Film Gate + Black Light Tunnel** | **SNOT Gate:** `2× 87087`, `2× 4070`, `10× 3024`, `4× 3070b`, `2× 2431` (All Black)<br>**Pedestals & 32 mm Tunnel:** `25× 3001` (`24×` Black, `1×` Dark Gray), `40× 3010` (Black `1×4`), `11× 3003` (`2×2` Gray), `8× 3004` (`1×2` Gray), `6× 3795` (Black `2×6` Plate), `9× 3020` (`6×` Black, `2×` Light Gray, `1×` Blue `2×4` Plate) | **BrickLink (CA):** Filter by Color: Black + Light/Dark Bluish Gray<br>**AliExpress:** Black bricks/plates + SNOT bricks | \$18 – \$30 |
-| **Section 6 Subtotal** | *(Total mechanical structure: 173 real LEGO pieces + 2 diffuser stand-in slots)* | | **\$53 – \$93** |
+| **`32×32` Baseplate + Plate Outriggers** | `1× 3811` (`32×32` Baseplate, `25.6 × 25.6 cm`) + **`5× 2445`** (`2×12` Plate: `3×` East Camera deck, `2×` South Take-Up outriggers leaving `cols 6–12` open) + thin `~1.3 mm` cardboard shims under overhangs | **Use your existing `32×32` baseplate!** · Plates via **BrickLink (CA)** / bulk stash | \$6 – \$12 |
+| **Core Technic Frame, Axles, Gears & Turntable Hubs** | **`1× 64179`** (`5×7` Frame — *only 1 needed!*), `1× 4716` (2L Worm Gear), **`2× 3648`** (24T Gear — gearbox + Supply brake), **`1× 3647`** (8T Gear — Supply 3:1 brake), **`2× 3649`** (40T Gear — Supply & Take-Up reel turntable hubs!), `1× 4185` (Driven Pulley), `4× 3737` (10L Axles), **`2× 3706`** (6L Axles — Smooth Guides `G1` & `G2`), `1× 3705` (4L Axle — Supply 8T brake), **`11× 3713`** (1L Bush — `9×` gray [top & bottom locks] + `2×` yellow), **`54× 2780`** (2L Black Friction Pins), **`3× 6558`** (3L Blue Friction Pins) | **BrickLink (CA):** Search exact IDs (`64179`, `3649`, `3647`, `4716`, `3648`, `3737`, etc.)<br>**AliExpress:** Technic gear/axle/pin pack | \$18 – \$28 |
+| **Full-Thickness Technic Beams & Cross Blocks *(Zero Technic Plates!)*** | `2× 3895` (`1×12` East Track Rails), `4× 3894` (`1×6` Gearbox Walls), `8× 3701` (`1×4` Technic Brick Tower Anchors), **`8× 32523`** (`1×3` LBG Beam — Supply & Take-Up tower uprights), **`8× 32316`** (`1×5` DBG Beam — `4×` Lower + `4×` Upper 3-rail cross-ties), **`8× 32524`** (`1×7` Beam — `4×` LBG vertical exoskeleton towers + `2×` DBG Take-Up beams + `2×` DBG Center `M` bearing rails), **`4× 40490`** (`1×9` DBG Beam — Lower & Upper North `G1` & South `G2` bearing rails), **`2× 32525`** (`1×11` DBG Beam — Supply beams), **`2× 32526`** (`3×5` Bent 90° LBG L-Beams — worm bearings), **`8× 48989`** (Cross Block `1×3` w/ 4 Pins) | **BrickLink (CA)** / **AliExpress** Technic Beam Pack | \$16 – \$26 |
+| **3-Roller Omega Capstan Tire & Smooth Guide Rims** | `1× 58090` (Flat-Sidewall `30.4×14 VR` Rubber Tire on `M` at `col 9.0`) + **`3× 55982`** (`14×18` Axle-Hole Wheel Rims — `1×` inside `58090` on `M` + `2×` bare smooth `16.8 mm` Omega Guides `G1` & `G2` at `col 12.0`) + thin `#16` silicone rubber band (Take-Up slip-clutch belt) | **BrickLink (CA):** `58090` + `55982` | \$5 – \$9 |
+| **Precision 1.6 mm SNOT Film Gate + Black Light Tunnel** | **SNOT Gate:** `2× 87087`, `2× 4070`, `10× 3024`, `4× 3070b`, `2× 2431` (All Black) + `1× 2431` Yellow belt marker<br>**Pedestals & 32 mm Tunnel:** `21× 3001` (`20×` Black, `1×` Dark Gray), `40× 3010` (Black `1×4`), `6× 3795` (Black `2×6` Plate), `14× 3020` (`8×` Black, `5×` Light Gray, `1×` Blue `2×4` Plate) | **BrickLink (CA):** Filter by Color: Black + Light/Dark Bluish Gray<br>**AliExpress:** Black bricks/plates + SNOT bricks | \$16 – \$28 |
+| **Section 6 Subtotal** | *(Total mechanical structure: 249 real LEGO pieces + 2 diffuser stand-in slots)* | | **\$61 – \$103** |
 
 ---
 
@@ -96,9 +96,9 @@ You have two ways to source the Technic structure:
 | 3. Motion Control & Solderless Wiring | \$12 | \$31 |
 | 4. Illumination & Diffuser | \$25 | \$40 |
 | 5. External USB 3.0 SSD (500GB – 1TB) | \$85 | \$130 |
-| 6. Mechanical Frame (Exact Verified Technic Parts) | \$53 | \$93 |
-| **Grand Total** | **\$400** | **\$652** |
-| *Grand Total (Wi-Fi offload / already own SSD)* | *\$315* | *\$522* |
+| 6. Mechanical Frame (Exact Verified Technic Parts) | \$61 | \$103 |
+| **Grand Total** | **\$408** | **\$662** |
+| *Grand Total (Wi-Fi offload / already own SSD)* | *\$323* | *\$532* |
 
 ---
 

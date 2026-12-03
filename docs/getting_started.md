@@ -91,8 +91,8 @@ python3 src/scanner.py --dry-run --max-frames 5
 
 ## Phase 4 — Build the LEGO Flatbed & Drop In Hardware (~1–2 hrs)
 
-1. Follow the 54-page visual PDF booklet: **[docs/telecine_lego_booklet.pdf](telecine_lego_booklet.pdf)** *(and cross-reference part IDs in [docs/lego_build_guide.md](lego_build_guide.md))*.
-2. Follow the illustrated **[Non-LEGO Hardware Integration Guide](hardware_integration_guide.md)** to mount the HQ Camera + 16mm lens, 28BYJ-48 motor + `5mm × 5mm` coupler, Ulanzi VL49 + milk-jug diffuser, and tension/take-up rubber bands.
+1. Follow the 71-page visual PDF booklet: **[docs/telecine_lego_booklet.pdf](telecine_lego_booklet.pdf)** *(and cross-reference part IDs in [docs/lego_build_guide.md](lego_build_guide.md))*.
+2. Follow the illustrated **[Non-LEGO Hardware Integration Guide](hardware_integration_guide.md)** to mount the HQ Camera + 16mm lens, 28BYJ-48 motor + `5mm × 5mm` coupler, Ulanzi VL49 + milk-jug diffuser, `40T` turntable reel hubs + `24T → 8T` Supply brake, and the Zero-Cantilever 3-Rail Full-Box 3-Roller Omega-Wrap (`G1 → M → G2`) capstan threading + uncrossed Take-Up belt.
 
 ---
 

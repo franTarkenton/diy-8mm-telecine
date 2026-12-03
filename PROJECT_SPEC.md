@@ -5,12 +5,12 @@ Build a high-quality, solderless, frame-by-frame Standard 8mm (Regular 8) film s
 
 ## Architecture & Optical Design
 - **Direct-to-Sensor Capture:** No projection screen. A backlit film frame is photographed directly by a macro lens through a light-tight black brick tunnel.
-- **Film Transport (Sprocketless):** Smooth flat LEGO tiles guide the film edges; two soft rubber rollers driven by a worm-gear stepper motor advance the film gently without metal claws. A slip-clutch rubber band drives the take-up reel.
+- **Film Transport (Sprocketless 3-Roller Omega-Wrap `G1 → M → G2` Capstan inside Zero-Cantilever 3-Rail Full-Box Beam Cage):** Smooth flat LEGO SNOT tiles guide the film edges; a gentle `24T → 8T` gear friction brake on the `40T` Supply turntable `(10.0, 0.5)` keeps the film flat against the West gate cheeks, while the film exits the gate dead-straight down `col 13.00` onto bare smooth plastic Entry Guide `G1` `(12.0, 18.5)`, wraps `~226°` counter-clockwise around Motorized Capstan `M` `(9.0, 20.5)` (`58090` rubber tire) for `~15.8×` capstan traction, routes smoothly around Exit Guide `G2` `(12.0, 22.5)`—with **ALL THREE axles (`G1`, `M`, `G2`)** enclosed top and bottom directly inside three parallel full-thickness `8.0 mm` Technic rails (`North 1×9 [G1]`, `Center 1×7 [M]`, `South 1×9 [G2]`, pinned across `4× 1×5` cross-ties with `0×` flexing Technic plates and top/bottom `3713` lock bushes!)—and winds onto the `40T` Take-Up hub `(9.0, 35.5)` via an uncrossed `~2:1` slip-clutch rubber band (`8.0 mm` belt clearance).
 - **Light Path:** High-CRI LED backlight -> translucent white HDPE milk-jug diffuser -> black brick aperture mask (illuminating only 1 frame + adjacent sprocket hole) -> film gate -> light-tight black brick lens tunnel -> macro lens -> camera sensor.
 
 ## Approved Hardware Bill of Materials (BOM)
 - **Camera:** Raspberry Pi High Quality (HQ) Camera (C/CS-mount, 12.3 MP Sony IMX477, electronic shutter).
-- **Optics:** Fixed 35mm C-mount industrial/CCTV lens (with locking focus & iris thumbscrews) + C-mount macro extension tube ring set (5mm/10mm/20mm).
+- **Optics:** Official Raspberry Pi 16mm 10MP C-mount telephoto lens *(recommended, with locking focus/iris screws)* or 35mm C-mount CCTV lens + C-mount macro extension tube ring set (`1mm / 2mm / 5mm / 10mm`).
 - **Compute & Storage:** Raspberry Pi 4 (4GB) or Raspberry Pi 5 (4GB) + external USB 3.0 SSD for storing 12-bit RAW/DNG frames.
 - **Motion Control (Solderless):** 28BYJ-48 5V stepper motor + ULN2003 driver board + Female-to-Female DuPont jumper wires to Raspberry Pi GPIO.
 - **Illumination:** CRI 95+ bi-color mini LED video light (USB-C powered, set to 5600K) + recycled translucent white HDPE milk-jug diffuser (`~35 × 25 mm` cut with scissors).

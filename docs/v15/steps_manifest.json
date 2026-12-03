@@ -1,0 +1,1362 @@
+[
+  {
+    "num": 1,
+    "bag": "Bag 1 \u00b7 Foundation",
+    "title": "Place 32\u00d732 Baseplate & Build East Camera Outrigger Deck",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "1\u00d7",
+        "name": "Light Gray 32\u00d732 Baseplate",
+        "id": "3811",
+        "icon": "images/parts/3811_71.png"
+      },
+      {
+        "qty": "3\u00d7",
+        "name": "Light Gray 2\u00d712 Plate (Outrigger)",
+        "id": "2445",
+        "icon": "images/parts/2445_71.png"
+      }
+    ],
+    "instructions": [
+      "Lay your standard 32\u00d732 baseplate (3811, 25.6 \u00d7 25.6 cm) flat on your table.",
+      "Snap three Light Gray 2\u00d712 plates (2445) across rows 12\u201317 starting at col 28\u2014anchoring 4 full studs onto the East edge of the baseplate while extending 8 studs East (tuck a ~1.3 mm cardboard shim under the overhanging plates so they sit level with the table)."
+    ],
+    "check": "All three 2\u00d712 plates anchor 4 studs deep onto cols 28\u201331 with zero wobble."
+  },
+  {
+    "num": 2,
+    "bag": "Bag 1 \u00b7 Foundation",
+    "title": "Add East Optical Bench Rails & South Take-Up Outriggers",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "2\u00d7",
+        "name": "Dark Gray 1\u00d712 Technic Brick",
+        "id": "3895",
+        "icon": "images/parts/3895_72.png"
+      },
+      {
+        "qty": "2\u00d7",
+        "name": "Light Gray 2\u00d712 Plate (Outrigger)",
+        "id": "2445",
+        "icon": "images/parts/2445_71.png"
+      }
+    ],
+    "instructions": [
+      "Snap two 1\u00d712 Technic bricks (3895) onto rows 12 and 17 of the East Outrigger Deck (cols 28\u201339) to form the sliding track for the HQ Camera.",
+      "At the South edge (rows 26\u201337), snap two 2\u00d712 plates (2445) onto cols 6\u20137 and cols 12\u201313 (6 studs anchored deep on the baseplate, 6 studs extending South\u2014centered squarely on col 9.5 so a straight North\u2013South belt drives the Take-Up Reel! Tuck a ~1.3 mm cardboard shim under the South overhang)."
+    ],
+    "check": "East rails leave a 4-stud (32 mm) center channel; South outriggers leave cols 8\u201311 wide open on col 9.5."
+  },
+  {
+    "num": 3,
+    "bag": "Bag 1 \u00b7 Foundation",
+    "title": "Supply Reel Pedestal \u2014 Base & Lower Bearing Plate (North)",
+    "piece_count": 3,
+    "parts": [
+      {
+        "qty": "2\u00d7",
+        "name": "Light Gray 1\u00d72 Brick",
+        "id": "3004",
+        "icon": "images/parts/3004_71.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Dark Gray 2\u00d78 Technic Plate w/ Holes",
+        "id": "3738",
+        "icon": "images/parts/3738_72.png"
+      }
+    ],
+    "instructions": [
+      "At the North edge (rows 0\u20131), snap two Light Gray 1\u00d72 bricks (3004) at col 7 and col 14 directly on the baseplate.",
+      "Snap one 2\u00d78 Technic Plate with Holes (3738) flat across the top\u2014its center spindle sits at (col 10.5, row 0.5) with >96 mm radial clearance for up to 7-inch reels while leaving a 6-stud open window underneath for the 24T\u21928T friction drag brake!"
+    ],
+    "check": "All studs snap cleanly on cols 7\u201314, rows 0\u20131 with 6 clear studs open underneath."
+  },
+  {
+    "num": 4,
+    "bag": "Bag 1 \u00b7 Foundation",
+    "title": "Supply Reel Pedestal \u2014 Open-Window Riser Columns",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Light Gray 1\u00d72 Brick",
+        "id": "3004",
+        "icon": "images/parts/3004_71.png"
+      }
+    ],
+    "instructions": [
+      "Stack two Light Gray 1\u00d72 riser bricks (3004) on col 7 (West) and two on col 14 (East) of the Supply bearing plate."
+    ],
+    "check": "Both riser columns sit flush 2 bricks high above the lower plate."
+  },
+  {
+    "num": 5,
+    "bag": "Bag 1 \u00b7 Foundation",
+    "title": "Supply 24T \u2192 8T Friction Drag Brake (Taut Film Tension)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "1\u00d7",
+        "name": "Black 10L Technic Axle",
+        "id": "3737",
+        "icon": "images/parts/3737_0.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Dark Gray 24-Tooth Gear",
+        "id": "3648",
+        "icon": "images/parts/3648_72.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Black 4L Technic Axle",
+        "id": "3705",
+        "icon": "images/parts/3705_0.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Dark Gray 8-Tooth Gear",
+        "id": "3647",
+        "icon": "images/parts/3647_72.png"
+      }
+    ],
+    "instructions": [
+      "Slide the vertical 10L Supply axle (3737) down through center hole (col 10.5, row 0.5) with a 24-Tooth Gear (3648) halfway up (y = -56).",
+      "Drop a parallel 4L axle (3705) through the lower hole 2 studs East (col 12.5, row 0.5) with an 8-Tooth Gear (3647) at y = -56 meshing cleanly with the 24T gear for a 3:1 step-up drag brake!"
+    ],
+    "check": "Spinning the main Supply axle spins the 8T drag shaft 3\u00d7 faster cleanly inside the open window."
+  },
+  {
+    "num": 6,
+    "bag": "Bag 1 \u00b7 Foundation",
+    "title": "Supply Top Bearing Plate & Tunable Drag Bush",
+    "piece_count": 2,
+    "parts": [
+      {
+        "qty": "1\u00d7",
+        "name": "Yellow 1L Technic Bush",
+        "id": "3713",
+        "icon": "images/parts/3713_14.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Dark Gray 2\u00d78 Technic Plate w/ Holes",
+        "id": "3738",
+        "icon": "images/parts/3738_72.png"
+      }
+    ],
+    "instructions": [
+      "Thread a yellow 1L Technic Bush (3713) onto the 8T drag axle (col 12.5) near y = -70, then snap the upper 2\u00d78 Technic Plate (3738) flat across the risers.",
+      "Nudge the yellow bush gently up until it lightly kisses the underside of the top plate (or loop a loose rubber band/felt scrap here) so flicking the Supply axle stops smoothly with steady drag."
+    ],
+    "check": "Both axles spin cleanly in aligned holes; light 3:1 drag prevents free-spinning slack."
+  },
+  {
+    "num": 7,
+    "bag": "Bag 1 \u00b7 Foundation",
+    "title": "Supply 40T Turntable Hub + Drive Pins (Zero-Slip Reel Lock)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "1\u00d7",
+        "name": "Light Gray 40-Tooth Gear (Reel Turntable Hub)",
+        "id": "3649",
+        "icon": "images/parts/3649_71.png"
+      },
+      {
+        "qty": "2\u00d7",
+        "name": "Black Friction Pin",
+        "id": "2780",
+        "icon": "images/parts/2780_0.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Light Gray 1L Technic Bush",
+        "id": "3713",
+        "icon": "images/parts/3713_71.png"
+      }
+    ],
+    "instructions": [
+      "Slide a real Light Gray 40-Tooth Gear (3649) flat onto the top of the Supply axle (y = -102, top flush at y = -112) as your reel turntable, and push two Black Friction Pins (2780) straight UP into opposite outer pin holes so they catch your 8mm reel's spokes.",
+      "Slide a Light Gray 1L Bush (3713, 7.8 mm OD) down the center axle\u2014it centers standard 8.0 mm 8mm reel bores with zero play while letting you lift reels off in 2 seconds!"
+    ],
+    "check": "40T hub spins WITH the 24T\u21928T drag axle underneath; drive pins poke up cleanly at film base height."
+  },
+  {
+    "num": 8,
+    "bag": "Bag 1 \u00b7 Foundation",
+    "title": "Take-Up Pedestal \u2014 Base & Lower Plate (On South Outriggers)",
+    "piece_count": 3,
+    "parts": [
+      {
+        "qty": "2\u00d7",
+        "name": "Light Gray 2\u00d72 Brick",
+        "id": "3003",
+        "icon": "images/parts/3003_71.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Dark Gray 2\u00d78 Technic Plate w/ Holes",
+        "id": "3738",
+        "icon": "images/parts/3738_72.png"
+      }
+    ],
+    "instructions": [
+      "On the South Outrigger Plates (rows 35\u201336), snap two 2\u00d72 bricks (3003) onto cols 6\u20137 and cols 12\u201313.",
+      "Snap one 2\u00d78 Technic Plate (3738) flat across the top\u2014its center spindle sits at (col 9.5, row 35.5), directly in line North\u2013South with the Motorized Capstan shaft M so an uncrossed rubber band winds film smoothly!"
+    ],
+    "check": "Take-Up spindle aligns straight South of Motorized Capstan M along col 9.5."
+  },
+  {
+    "num": 9,
+    "bag": "Bag 1 \u00b7 Foundation",
+    "title": "Take-Up Pedestal \u2014 Riser Bricks + First Height-Match Plates",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "2\u00d7",
+        "name": "Light Gray 2\u00d72 Brick",
+        "id": "3003",
+        "icon": "images/parts/3003_71.png"
+      },
+      {
+        "qty": "2\u00d7",
+        "name": "Light Gray 2\u00d72 Plate",
+        "id": "3022",
+        "icon": "images/parts/3022_71.png"
+      }
+    ],
+    "instructions": [
+      "Stack one 2\u00d72 brick (3003) plus one 2\u00d72 plate (3022) on each end (cols 6\u20137 and cols 12\u201313). Using 1 brick + 2 plates here cancels out the +1 plate height of the South Outriggers so both reels end up dead-level!"
+    ],
+    "check": "Riser columns sit flush at y = -72."
+  },
+  {
+    "num": 10,
+    "bag": "Bag 1 \u00b7 Foundation",
+    "title": "Take-Up Pedestal \u2014 Second Height-Match Plate Pair",
+    "piece_count": 2,
+    "parts": [
+      {
+        "qty": "2\u00d7",
+        "name": "Light Gray 2\u00d72 Plate",
+        "id": "3022",
+        "icon": "images/parts/3022_71.png"
+      }
+    ],
+    "instructions": [
+      "Add the second 2\u00d72 plate (3022) onto each end (cols 6\u20137 and cols 12\u201313), bringing the Take-Up risers to the EXACT same y = -80 height as the North Supply pedestal!"
+    ],
+    "check": "Both Supply and Take-Up riser tops match level to the tenth of a millimeter."
+  },
+  {
+    "num": 11,
+    "bag": "Bag 1 \u00b7 Foundation",
+    "title": "Take-Up Pedestal \u2014 Top Bearing, Axle & 2:1 Slip-Clutch Groove Bush",
+    "piece_count": 3,
+    "parts": [
+      {
+        "qty": "1\u00d7",
+        "name": "Dark Gray 2\u00d78 Technic Plate w/ Holes",
+        "id": "3738",
+        "icon": "images/parts/3738_72.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Black 10L Technic Axle",
+        "id": "3737",
+        "icon": "images/parts/3737_0.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Yellow 1L Technic Bush",
+        "id": "3713",
+        "icon": "images/parts/3713_14.png"
+      }
+    ],
+    "instructions": [
+      "Snap the upper 2\u00d78 Technic Plate (3738) on top of the South risers (at the exact same y = -88 height as the Supply Reel!).",
+      "Drop the vertical 10L axle (3737) down through the center gap, threading a yellow 1L Technic Bush (3713, ~10 mm groove) at y = -16\u2014driven by the ~20 mm Driven pulley (4185), this smaller groove gives a ~2:1 slip-clutch overdrive so even small empty 3\" reel cores wind taut and slip gently!"
+    ],
+    "check": "The bottom yellow 1L bush sits cleanly at y = -16 inside the open channel between the South outriggers."
+  },
+  {
+    "num": 12,
+    "bag": "Bag 1 \u00b7 Foundation",
+    "title": "Take-Up 40T Turntable Hub + Drive Pins (Zero-Slip Reel Lock)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "1\u00d7",
+        "name": "Light Gray 40-Tooth Gear (Reel Turntable Hub)",
+        "id": "3649",
+        "icon": "images/parts/3649_71.png"
+      },
+      {
+        "qty": "2\u00d7",
+        "name": "Black Friction Pin",
+        "id": "2780",
+        "icon": "images/parts/2780_0.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Light Gray 1L Technic Bush",
+        "id": "3713",
+        "icon": "images/parts/3713_71.png"
+      }
+    ],
+    "instructions": [
+      "Slide the matching Light Gray 40-Tooth Gear (3649) onto the Take-Up axle at y = -102 (dead-level with the Supply hub!), press two Black Friction Pins (2780) straight UP into opposite pin holes to engage your Take-Up reel's spokes, and center its 8.0 mm bore with a Light Gray 1L Bush (3713)."
+    ],
+    "check": "Both Supply & Take-Up turntables sit dead-level at y = -112; reels drop on with zero axle slip."
+  },
+  {
+    "num": 13,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Build Flanking West & East 1\u00d76 Technic Walls (2 Layers High)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Dark Gray 1\u00d76 Technic Brick",
+        "id": "3894",
+        "icon": "images/parts/3894_72.png"
+      }
+    ],
+    "instructions": [
+      "Inside the 32\u00d732 baseplate (cols 6 & 12, rows 19\u201324), stack two layers of 1\u00d76 Technic bricks (3894) to flank your single 5\u00d77 Technic Frame (64179)\u2014shifting the motorized gearbox 6 studs West so Entry Guide G1 lands tangent to the Film Gate!"
+    ],
+    "check": "Both walls snap squarely onto baseplate studs (cols 6 and 12, rows 19\u201324)."
+  },
+  {
+    "num": 14,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Insert 4\u00d7 Horizontal Black Friction Pins",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Black Friction Pin",
+        "id": "2780",
+        "icon": "images/parts/2780_0.png"
+      }
+    ],
+    "instructions": [
+      "Push 4\u00d7 Black Friction Pins (2780) inward (East\u2013West) into Layer-2 holes of the col 6 and col 12 walls at rows 19.5 and 23.5."
+    ],
+    "check": "All 4 pins point straight East\u2013West at y = -38 to lock the 5\u00d77 frame."
+  },
+  {
+    "num": 15,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Side-Pin Your Single 5\u00d77 Frame & Add Dual-Wall Bearing Layer",
+    "piece_count": 3,
+    "parts": [
+      {
+        "qty": "1\u00d7",
+        "name": "Dark Gray 5\u00d77 Technic Frame (only 1!)",
+        "id": "64179",
+        "icon": "images/parts/64179_72.png"
+      },
+      {
+        "qty": "2\u00d7",
+        "name": "Dark Gray 1\u00d76 Technic Brick",
+        "id": "3894",
+        "icon": "images/parts/3894_72.png"
+      }
+    ],
+    "instructions": [
+      "Slide your ONLY 5\u00d77 Open-Center Frame (64179) flat onto the 4 East\u2013West friction pins between col 6 and col 12 (rows 18\u201325).",
+      "Snap Layer-3 1\u00d76 Technic bricks (3894) atop BOTH col 6 and col 12 walls\u2014their aligned row-22.5 holes support our horizontal worm-gear axle at BOTH ends!"
+    ],
+    "check": "The 5\u00d77 frame is pinned rock-solid at its sides, and BOTH Layer-3 walls provide aligned bearing holes at (row 22.5, y = -62)."
+  },
+  {
+    "num": 16,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Add East Outer Column for 100% End-Supported Lower Gearbox Plate",
+    "piece_count": 3,
+    "parts": [
+      {
+        "qty": "3\u00d7",
+        "name": "Light Gray 1\u00d72 Brick",
+        "id": "3004",
+        "icon": "images/parts/3004_71.png"
+      }
+    ],
+    "instructions": [
+      "Outside the East gearbox wall at col 13 (rows 20\u201321), stack three 1\u00d72 bricks (3004) up to y = -72 so the East end of the 2\u00d78 lower plate rests solidly on studs."
+    ],
+    "check": "Both col 6 (West) and cols 12\u201313 (East) sit flush at y = -72."
+  },
+  {
+    "num": 17,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Install End-Supported 2\u00d78 Lower Plate, Motorized Axle, 24T Gear & Pulley",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "1\u00d7",
+        "name": "Dark Gray 2\u00d78 Technic Plate w/ Holes",
+        "id": "3738",
+        "icon": "images/parts/3738_72.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Black 10L Technic Axle",
+        "id": "3737",
+        "icon": "images/parts/3737_0.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Yellow Wedge Belt Pulley",
+        "id": "4185",
+        "icon": "images/parts/4185_14.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Dark Gray 24-Tooth Gear",
+        "id": "3648",
+        "icon": "images/parts/3648_72.png"
+      }
+    ],
+    "instructions": [
+      "Snap one 2\u00d78 Technic Plate (3738) spanning cols 6\u201313 (rows 20\u201321)\u2014100% end-to-end supported on both gearbox walls.",
+      "Drop a vertical 10L axle (3737) through center hole (col 9.5, row 20.5), threading the yellow bottom Pulley (4185, y = -16) and 24-Tooth Gear (3648, y = -62)."
+    ],
+    "check": "24T gear and bottom pulley spin freely with zero shaft wobble on col 9.5."
+  },
+  {
+    "num": 18,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Mount Motorized Capstan Smooth Rubber Wheel M (Col 9.5, Row 20.5)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "2\u00d7",
+        "name": "Light Gray 1L Technic Bush",
+        "id": "3713",
+        "icon": "images/parts/3713_71.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Light Gray Wheel Rim 14\u00d718 w/ Axlehole",
+        "id": "55982",
+        "icon": "images/parts/55982_71.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Black Smooth Flat-Profile Tire 30.4\u00d714 VR",
+        "id": "58090",
+        "icon": "images/parts/58090_0.png"
+      }
+    ],
+    "instructions": [
+      "Slide a 1L spacer bush (3713) down onto the lower plate, fit the flat-profile 30.4\u00d714 VR rubber tire (58090) onto its axle-hole rim (55982) at Film Plane Height (y = -122), and add the upper 1L spacer bush (3713)."
+    ],
+    "check": "Motorized capstan M sits centered at (col 9.5, row 20.5) ready for ~226\u00b0 CCW Omega film wrap!"
+  },
+  {
+    "num": 19,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Install Dual-Wall Supported 10L Worm-Gear Axle (Protruding West) & Bushings",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "1\u00d7",
+        "name": "Black 10L Technic Axle",
+        "id": "3737",
+        "icon": "images/parts/3737_0.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Dark Gray 2L Worm Gear",
+        "id": "4716",
+        "icon": "images/parts/4716_72.png"
+      },
+      {
+        "qty": "2\u00d7",
+        "name": "Light Gray 1L Technic Bush",
+        "id": "3713",
+        "icon": "images/parts/3713_71.png"
+      }
+    ],
+    "instructions": [
+      "Slide the horizontal 10L axle (3737) straight through BOTH the East (col 12) AND West (col 6) Layer-3 Technic walls at (row 22.5, y = -62)\u2014exact 2-stud tangent mesh with the 24T gear, with the West tip protruding cleanly to col 4.0 for the West stepper coupler.",
+      "Thread the 2L Worm Gear (4716) coaxially at col 9.5, locked against deflection with 1L bushings (3713) at col 7.0 (inside West wall) and col 13.0 (outside East wall)."
+    ],
+    "check": "Worm axle is captured by BOTH gearbox walls and protrudes cleanly West to col 4.0!"
+  },
+  {
+    "num": 20,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Build the 28BYJ-48 Stepper Motor Cradle (West Side, Cols 0\u20133, Rows 22\u201323)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "1\u00d7",
+        "name": "Dark Gray 2\u00d74 Brick",
+        "id": "3001",
+        "icon": "images/parts/3001_72.png"
+      },
+      {
+        "qty": "2\u00d7",
+        "name": "Light Gray 2\u00d74 Plate",
+        "id": "3020",
+        "icon": "images/parts/3020_71.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Blue 2\u00d74 Plate",
+        "id": "3020",
+        "icon": "images/parts/3020_1.png"
+      }
+    ],
+    "instructions": [
+      "On the West edge (cols 0\u20133, rows 22\u201323\u201444 mm clear South of the LED pedestal and aligned dead-straight with the West worm axle!), stack one 2\u00d74 brick (3001) topped with two Light Gray 2\u00d74 plates (3020) and one Blue 2\u00d74 plate (3020) reaching y = -48 (19.2 mm)\u2014leaving 5.6 mm clearance below the worm axle at y = -62 (24.8 mm) so the offset 28BYJ-48 shaft aligns dead-center.",
+      "Seat the 28BYJ-48 motor on top of the blue plate facing East with its blue wire plug facing UP, join its shaft to the protruding West 10L axle (col 4.0) with the 5mm\u00d75mm coupler, and lock the body with 2 zip-ties."
+    ],
+    "check": "West stepper cradle stays 100% inside the 32\u00d732 baseplate, completely clear of the LED, light tunnel, and film."
+  },
+  {
+    "num": 21,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Lower Omega Carrier \u2014 North Support Column (Cols 12\u201313, Row 18)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "3\u00d7",
+        "name": "Light Gray 1\u00d72 Brick",
+        "id": "3004",
+        "icon": "images/parts/3004_71.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Light Gray 1\u00d72 Plate",
+        "id": "3023",
+        "icon": "images/parts/3023_71.png"
+      }
+    ],
+    "instructions": [
+      "At cols 12\u201313, row 18 (between the Film Gate and Gearbox, well clear of incoming col-13.5 film), stack three Light Gray 1\u00d72 bricks (3004) + one Light Gray 1\u00d72 plate (3023) up to y = -80."
+    ],
+    "check": "North column sits flush at y = -80 with Lower 3738."
+  },
+  {
+    "num": 22,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Lower Omega Carrier \u2014 South Shim & 2\u00d76 Technic Plate (32001)",
+    "piece_count": 2,
+    "parts": [
+      {
+        "qty": "1\u00d7",
+        "name": "Light Gray 1\u00d72 Plate",
+        "id": "3023",
+        "icon": "images/parts/3023_71.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Dark Gray 2\u00d76 Technic Plate w/ 5 Holes",
+        "id": "32001",
+        "icon": "images/parts/32001_72.png"
+      }
+    ],
+    "instructions": [
+      "Snap one Light Gray 1\u00d72 shim plate (3023) onto the South end of the East gearbox wall at (col 12, rows 22\u201323, y = -80)\u201418 LDU clear above the horizontal worm axle!",
+      "Snap one Dark Gray 2\u00d76 Technic Plate with 5 Holes (32001) North\u2013South across cols 12\u201313, rows 18\u201323 at y = -88: supported at North (row 18), Middle (Lower 3738), and South (col 12 wall), its pin holes land at EXACT (col 12.5, row 18.5) for G1 and (col 12.5, row 22.5) for G2!"
+    ],
+    "check": "Lower 2\u00d76 plate (32001) is 100% end-to-end supported and sets G1 & G2 symmetric around Capstan M."
+  },
+  {
+    "num": 23,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Mount Entry Smooth Guide Roller G1 (Col 12.5, Row 18.5 \u2014 Dead-Straight Gate Entry)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "1\u00d7",
+        "name": "Black 6L Technic Axle",
+        "id": "3706",
+        "icon": "images/parts/3706_0.png"
+      },
+      {
+        "qty": "2\u00d7",
+        "name": "Light Gray 1L Technic Bush",
+        "id": "3713",
+        "icon": "images/parts/3713_71.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Light Gray Wheel Rim 14\u00d718 w/ Axlehole",
+        "id": "55982",
+        "icon": "images/parts/55982_71.png"
+      }
+    ],
+    "instructions": [
+      "Drop a vertical 6L axle (3706) down into the row-18.5 hole of the lower 2\u00d76 plate (32001, bottom stops flush at y = -80), add one 1L lower spacer bush (3713, y = -98), mount a bare smooth 14\u00d718 plastic wheel rim (55982, NO tire!) at y = -128, and slide an upper 1L bush (3713, y = -166) above."
+    ],
+    "check": "Bare smooth rim G1 (R = 8.4 mm) puts its East tangent at col 13.55\u2014dead straight under the col-13.5 Film Gate exit!"
+  },
+  {
+    "num": 24,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Mount Exit Smooth Guide Roller G2 (Col 12.5, Row 22.5 \u2014 Clean Take-Up Feed)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "1\u00d7",
+        "name": "Black 6L Technic Axle",
+        "id": "3706",
+        "icon": "images/parts/3706_0.png"
+      },
+      {
+        "qty": "2\u00d7",
+        "name": "Light Gray 1L Technic Bush",
+        "id": "3713",
+        "icon": "images/parts/3713_71.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Light Gray Wheel Rim 14\u00d718 w/ Axlehole",
+        "id": "55982",
+        "icon": "images/parts/55982_71.png"
+      }
+    ],
+    "instructions": [
+      "Drop the matching 6L axle (3706) down into the row-22.5 hole of 32001, add one 1L lower bush (3713, y = -98), mount the bare smooth 14\u00d718 plastic rim (55982, NO tire!) at y = -128, and slide an upper 1L bush (3713, y = -166) above."
+    ],
+    "check": "Both smooth guide rims (G1 & G2) sit 4.8 mm clear of Motorized Capstan M, creating a clean ~226\u00b0 Omega-wrap channel!"
+  },
+  {
+    "num": 25,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Overhead Support Bridge \u2014 West Tower & Corbel (Col 6)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "3\u00d7",
+        "name": "Light Gray 1\u00d72 Brick",
+        "id": "3004",
+        "icon": "images/parts/3004_71.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Light Gray 2\u00d72 Plate",
+        "id": "3022",
+        "icon": "images/parts/3022_71.png"
+      }
+    ],
+    "instructions": [
+      "On top of Lower 3738 at col 6 (rows 20\u201321, clear West of M's tire and incoming film), stack three Light Gray 1\u00d72 bricks (3004) up to y = -152.",
+      "Snap one Light Gray 2\u00d72 corbel plate (3022) onto cols 6\u20137 at y = -160 (overhanging 5.2 mm cleanly above M's rubber tire)."
+    ],
+    "check": "West bridge ledge sits flush at y = -160 completely clear of film & tire."
+  },
+  {
+    "num": 26,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Overhead Support Bridge \u2014 East Tower Lower (Col 15, Layers 1\u20133)",
+    "piece_count": 3,
+    "parts": [
+      {
+        "qty": "3\u00d7",
+        "name": "Light Gray 1\u00d72 Brick",
+        "id": "3004",
+        "icon": "images/parts/3004_71.png"
+      }
+    ],
+    "instructions": [
+      "At col 15 (rows 20\u201321, well clear East of G1/G2 rims and South-West of the Light Tunnel), stack three Light Gray 1\u00d72 bricks (3004) onto the baseplate up to y = -72."
+    ],
+    "check": "East tower lower half stands solidly on baseplate col 15."
+  },
+  {
+    "num": 27,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Overhead Support Bridge \u2014 East Tower Upper (Col 15, Layers 4\u20136)",
+    "piece_count": 3,
+    "parts": [
+      {
+        "qty": "3\u00d7",
+        "name": "Light Gray 1\u00d72 Brick",
+        "id": "3004",
+        "icon": "images/parts/3004_71.png"
+      }
+    ],
+    "instructions": [
+      "Stack three more Light Gray 1\u00d72 bricks (3004) onto col 15 up to y = -144."
+    ],
+    "check": "East tower top sits cleanly level above Guide rims G1 & G2."
+  },
+  {
+    "num": 28,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Overhead Support Bridge \u2014 East Corbel Shims (Cols 14\u201315)",
+    "piece_count": 2,
+    "parts": [
+      {
+        "qty": "2\u00d7",
+        "name": "Light Gray 2\u00d72 Plate",
+        "id": "3022",
+        "icon": "images/parts/3022_71.png"
+      }
+    ],
+    "instructions": [
+      "Snap two 2\u00d72 plates (3022) at cols 14\u201315 (y = -152 and y = -160) so both West (col 6.5) and East (col 14.5) bridge ledges sit dead-level at y = -160!"
+    ],
+    "check": "Both West and East bridge ledges sit dead-level at y = -160."
+  },
+  {
+    "num": 29,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Lock Overhead 2\u00d78 Bridge (M), Top Bush & Straight Col-9.5 Belt Route",
+    "piece_count": 3,
+    "parts": [
+      {
+        "qty": "1\u00d7",
+        "name": "Dark Gray 2\u00d78 Technic Plate w/ Holes",
+        "id": "3738",
+        "icon": "images/parts/3738_72.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Light Gray 1L Technic Bush",
+        "id": "3713",
+        "icon": "images/parts/3713_71.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "Yellow 1\u00d74 Smooth Tile",
+        "id": "2431",
+        "icon": "images/parts/2431_14.png"
+      }
+    ],
+    "instructions": [
+      "Thread ONE 2\u00d78 Technic Plate (3738) straight down over Capstan M's protruding top axle tip (col 9.5, row 20.5) spanning cols 7\u201314 at y = -168, and lock M on top with a 1L bush (3713, y = -178).",
+      "Stretch an uncrossed #16 slip-clutch rubber band straight North\u2013South (along yellow route marker tile row 29.5) from M's bottom pulley (4185, y = -16) down col 9.5 to the Take-Up yellow bush groove (3713, y = -16)!"
+    ],
+    "check": "Motorized Capstan M is locked top-and-bottom; straight col-9.5 belt corridor stays wide open!"
+  },
+  {
+    "num": 30,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Overhead G1/G2 Capture \u2014 Step-Out Corbel Outriggers (Cols 11 & 14)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Light Gray 1\u00d72 Plate",
+        "id": "3023",
+        "icon": "images/parts/3023_71.png"
+      }
+    ],
+    "instructions": [
+      "Atop the Overhead 2\u00d78 Bridge at y = -176 (strictly clear East & West of both col-12.5 guide axles!), snap four Light Gray 1\u00d72 step-out plates (3023, North\u2013South): two at (col 11 & col 14, rows 19\u201320) reaching North for G1, and two at (col 11 & col 14, rows 21\u201322) reaching South for G2."
+    ],
+    "check": "All four step-out outriggers sit flush at y = -176 cleanly bracketing both G1 & G2 axles."
+  },
+  {
+    "num": 31,
+    "bag": "Bag 2 \u00b7 Film Drive",
+    "title": "Lock Entry/Exit Guide Top Plates (2\u00d7 3709b) & Top Bushes (Dual-Captured Omega Bridge)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "2\u00d7",
+        "name": "Dark Gray 2\u00d74 Technic Plate w/ Holes",
+        "id": "3709b",
+        "icon": "images/parts/3709b_72.png"
+      },
+      {
+        "qty": "2\u00d7",
+        "name": "Light Gray 1L Technic Bush",
+        "id": "3713",
+        "icon": "images/parts/3713_71.png"
+      }
+    ],
+    "instructions": [
+      "Thread two 2\u00d74 Technic Plates with Holes (3709b) over G1 (col 12.5, row 18.5) and G2 (col 12.5, row 22.5) at y = -184\u2014each resting solidly at both ends on the col-11 & col-14 outriggers\u2014and cap both guide axles on top with 1L bushes (3713, y = -194)!"
+    ],
+    "check": "ALL THREE Omega-wrap axles (G1, M, G2) are locked top-and-bottom with zero flex or tilting!"
+  },
+  {
+    "num": 32,
+    "bag": "Bag 3 \u00b7 Optics Gate",
+    "title": "Film Gate Pedestal \u2014 Lower Two Layers (Cols 12\u201315, Rows 13\u201316)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Black 2\u00d74 Brick",
+        "id": "3001",
+        "icon": "images/parts/3001_0.png"
+      }
+    ],
+    "instructions": [
+      "At the center + intersection (cols 12\u201315, rows 13\u201316), stack two layers of paired black 2\u00d74 bricks (3001) to form a rigid 4\u00d74 foundation."
+    ],
+    "check": "Solid black 4\u00d74 pedestal snaps squarely onto the baseplate bumps."
+  },
+  {
+    "num": 33,
+    "bag": "Bag 3 \u00b7 Optics Gate",
+    "title": "Film Gate Pedestal \u2014 Upper Two Layers",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Black 2\u00d74 Brick",
+        "id": "3001",
+        "icon": "images/parts/3001_0.png"
+      }
+    ],
+    "instructions": [
+      "Add two more layers of paired black 2\u00d74 bricks (3001) up to y = -96."
+    ],
+    "check": "Top sits level 4 bricks above the baseplate."
+  },
+  {
+    "num": 34,
+    "bag": "Bag 3 \u00b7 Optics Gate",
+    "title": "Film Gate Floor Riser & Smooth Glide Channel",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "2\u00d7",
+        "name": "Black 2\u00d74 Plate",
+        "id": "3020",
+        "icon": "images/parts/3020_0.png"
+      },
+      {
+        "qty": "2\u00d7",
+        "name": "Black 1\u00d74 Smooth Tile",
+        "id": "2431",
+        "icon": "images/parts/2431_0.png"
+      }
+    ],
+    "instructions": [
+      "Snap two black 2\u00d74 plates (3020) across the pedestal top (y = -104), then snap two black 1\u00d74 smooth tiles (2431) down cols 13\u201314 so the bottom edge of the film glides across glassy-smooth plastic."
+    ],
+    "check": "Film bottom edge glides along y = -112 with zero stud friction."
+  },
+  {
+    "num": 35,
+    "bag": "Bag 3 \u00b7 Optics Gate",
+    "title": "Film Gate \u2014 Four Corner Height Shims (Rows 13 & 16)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Black 1\u00d71 Plate",
+        "id": "3024",
+        "icon": "images/parts/3024_0.png"
+      }
+    ],
+    "instructions": [
+      "Snap four black 1\u00d71 plates (3024) onto the four outer corners (cols 12 & 15, rows 13 & 16) so the upcoming SNOT guide walls sit flush with the smooth glide floor."
+    ],
+    "check": "All four corner pads sit flush with the smooth film-floor tiles at y = -112."
+  },
+  {
+    "num": 36,
+    "bag": "Bag 3 \u00b7 Optics Gate",
+    "title": "Install 4\u00d7 SNOT Side-Stud Corner Gate Pillars",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "2\u00d7",
+        "name": "Black 1\u00d71 Brick w/ Stud on 1 Side",
+        "id": "87087",
+        "icon": "images/parts/87087_0.png"
+      },
+      {
+        "qty": "2\u00d7",
+        "name": "Black 1\u00d71 Headlight Brick (SNOT)",
+        "id": "4070",
+        "icon": "images/parts/4070_0.png"
+      }
+    ],
+    "instructions": [
+      "On the WEST corners (col 12, rows 13 & 16), snap two 1\u00d71 Bricks w/ Stud on 1 Side (87087) with their side studs pointing straight EAST into the film slot.",
+      "On the EAST corners (col 15, rows 13 & 16), snap two 1\u00d71 Headlight Bricks (4070, recessed side-stud bricks) with their recessed side studs pointing straight WEST into the film slot."
+    ],
+    "check": "Center rows 14\u201315 remain 100% open West\u2013East for the 16 mm optical aperture window!"
+  },
+  {
+    "num": 37,
+    "bag": "Bag 3 \u00b7 Optics Gate",
+    "title": "Build West SNOT Vertical Guide Cheek (1\u00d71 Plate + Smooth Tile)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "2\u00d7",
+        "name": "Black 1\u00d71 Plate",
+        "id": "3024",
+        "icon": "images/parts/3024_0.png"
+      },
+      {
+        "qty": "2\u00d7",
+        "name": "Black 1\u00d71 Smooth Tile",
+        "id": "3070b",
+        "icon": "images/parts/3070b_0.png"
+      }
+    ],
+    "instructions": [
+      "Press one black 1\u00d71 plate (3024) vertically onto each West 87087 side stud, then cap each with a black 1\u00d71 smooth tile (3070b) facing East."
+    ],
+    "check": "Both West smooth tile faces stop cleanly at col 13.5 \u2212 1.6 mm, keeping film aligned flush."
+  },
+  {
+    "num": 38,
+    "bag": "Bag 3 \u00b7 Optics Gate",
+    "title": "Build East SNOT Counter-Guide Cheeks (Precision 1.6 mm Film Channel!)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Black 1\u00d71 Plate",
+        "id": "3024",
+        "icon": "images/parts/3024_0.png"
+      }
+    ],
+    "instructions": [
+      "Stack two black 1\u00d71 plates (3024) vertically inside each East recessed 4070 Headlight Brick facing West."
+    ],
+    "check": "Ready for the final 1\u00d71 smooth tiles in the next step to close the channel to 1.6 mm!"
+  },
+  {
+    "num": 39,
+    "bag": "Bag 3 \u00b7 Optics Gate",
+    "title": "Lock Smooth SNOT Aperture Cheeks & Cap Film Gate Roof",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "2\u00d7",
+        "name": "Black 1\u00d71 Smooth Tile",
+        "id": "3070b",
+        "icon": "images/parts/3070b_0.png"
+      },
+      {
+        "qty": "2\u00d7",
+        "name": "Black 2\u00d74 Plate",
+        "id": "3020",
+        "icon": "images/parts/3020_0.png"
+      }
+    ],
+    "instructions": [
+      "Cap both East vertical plate stacks with black 1\u00d71 smooth tiles (3070b) facing West\u2014creating an exact 1.6 mm (4 LDU) smooth vertical slot that flattens curled 8mm film well inside the macro lens <0.5 mm depth of field while leaving a 16 mm optical window open in rows 14\u201315!",
+      "Snap two black 2\u00d74 roof plates (3020) across the top of the corner pillars to seal overhead stray light."
+    ],
+    "check": "Pull a test strip of curled 8mm film straight through\u2014zero wobble, zero scratch, unobstructed center window!"
+  },
+  {
+    "num": 40,
+    "bag": "Bag 3 \u00b7 Optics Gate",
+    "title": "Build Milk-Jug Diffuser Stand (West of Gate, Col 8)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Black 1\u00d74 Brick",
+        "id": "3010",
+        "icon": "images/parts/3010_0.png"
+      }
+    ],
+    "instructions": [
+      "At col 8 (rows 13\u201316, 3 studs West of the Film Gate), stack four black 1\u00d74 bricks (3010) on baseplate studs."
+    ],
+    "check": "Sits squarely parallel to the Film Gate with 24 mm separation so diffuser texture/dust stays completely out of focus."
+  },
+  {
+    "num": 41,
+    "bag": "Bag 3 \u00b7 Optics Gate",
+    "title": "Seat the Recycled White Milk-Jug HDPE Diffuser",
+    "piece_count": 2,
+    "parts": [
+      {
+        "qty": "2\u00d7",
+        "name": "White 1\u00d74 Brick",
+        "id": "3010",
+        "icon": "images/parts/3010_15.png"
+      }
+    ],
+    "instructions": [
+      "Cut a flat ~35 \u00d7 25 mm square from a clean, neutral-white translucent HDPE milk jug and tape or clip it cleanly atop the col-8 diffuser stand (shown as white bricks)."
+    ],
+    "check": "Covers the full 4-stud aperture height evenly\u201424 mm behind the gate so any surface texture blurs completely away."
+  },
+  {
+    "num": 42,
+    "bag": "Bag 3 \u00b7 Optics Gate",
+    "title": "32 mm Light Tunnel \u2014 Section 1 Walls (Layers 1\u20132, Cols 16\u201319)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Black 1\u00d74 Brick",
+        "id": "3010",
+        "icon": "images/parts/3010_0.png"
+      }
+    ],
+    "instructions": [
+      "Along row 12 (North) and row 17 (South) across cols 16\u201319, snap two layers of black 1\u00d74 bricks (3010) onto the baseplate (creating a 32 mm wide interior optical channel that eliminates lens vignetting)."
+    ],
+    "check": "Flush against the Film Gate East face with zero light seam."
+  },
+  {
+    "num": 43,
+    "bag": "Bag 3 \u00b7 Optics Gate",
+    "title": "32 mm Light Tunnel \u2014 Section 1 Walls (Layers 3\u20134)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Black 1\u00d74 Brick",
+        "id": "3010",
+        "icon": "images/parts/3010_0.png"
+      }
+    ],
+    "instructions": [
+      "Stack Layers 3 and 4 of black 1\u00d74 bricks (3010) onto Section 1 North and South walls."
+    ],
+    "check": "All walls align flush at y = -96."
+  },
+  {
+    "num": 44,
+    "bag": "Bag 3 \u00b7 Optics Gate",
+    "title": "32 mm Light Tunnel \u2014 Section 1 Walls (Layers 5\u20136)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Black 1\u00d74 Brick",
+        "id": "3010",
+        "icon": "images/parts/3010_0.png"
+      }
+    ],
+    "instructions": [
+      "Stack Layers 5 and 6 of black 1\u00d74 bricks (3010) to bring Section 1 walls to full roof height (y = -144)."
+    ],
+    "check": "Flush with the top of the Film Gate pillars."
+  },
+  {
+    "num": 45,
+    "bag": "Bag 3 \u00b7 Optics Gate",
+    "title": "32 mm Light Tunnel \u2014 Section 2 Walls (Layers 1\u20132, Cols 20\u201323)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Black 1\u00d74 Brick",
+        "id": "3010",
+        "icon": "images/parts/3010_0.png"
+      }
+    ],
+    "instructions": [
+      "Along row 12 (North) and row 17 (South) across cols 20\u201323, snap two layers of black 1\u00d74 bricks (3010) onto the baseplate (creating a 32 mm wide interior optical channel that eliminates lens vignetting).",
+      "Note: Using the Official 16mm C-mount lens? You only need Section 1\u2014skip Sections 2\u20133 and slide the camera sled closer!"
+    ],
+    "check": "Flush against Section 1 walls with zero light seam."
+  },
+  {
+    "num": 46,
+    "bag": "Bag 3 \u00b7 Optics Gate",
+    "title": "32 mm Light Tunnel \u2014 Section 2 Walls (Layers 3\u20134)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Black 1\u00d74 Brick",
+        "id": "3010",
+        "icon": "images/parts/3010_0.png"
+      }
+    ],
+    "instructions": [
+      "Stack Layers 3 and 4 of black 1\u00d74 bricks (3010) onto Section 2 North and South walls."
+    ],
+    "check": "All walls align flush at y = -96."
+  },
+  {
+    "num": 47,
+    "bag": "Bag 3 \u00b7 Optics Gate",
+    "title": "32 mm Light Tunnel \u2014 Section 2 Walls (Layers 5\u20136)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Black 1\u00d74 Brick",
+        "id": "3010",
+        "icon": "images/parts/3010_0.png"
+      }
+    ],
+    "instructions": [
+      "Stack Layers 5 and 6 of black 1\u00d74 bricks (3010) to bring Section 2 walls to full roof height (y = -144)."
+    ],
+    "check": "Flush with the top of the Film Gate pillars."
+  },
+  {
+    "num": 48,
+    "bag": "Bag 3 \u00b7 Optics Gate",
+    "title": "32 mm Light Tunnel \u2014 Section 3 Walls (Layers 1\u20132, Cols 24\u201327)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Black 1\u00d74 Brick",
+        "id": "3010",
+        "icon": "images/parts/3010_0.png"
+      }
+    ],
+    "instructions": [
+      "Along row 12 (North) and row 17 (South) across cols 24\u201327, snap two layers of black 1\u00d74 bricks (3010) onto the baseplate (creating a 32 mm wide interior optical channel that eliminates lens vignetting)."
+    ],
+    "check": "Flush against Section 2 walls with zero light seam."
+  },
+  {
+    "num": 49,
+    "bag": "Bag 3 \u00b7 Optics Gate",
+    "title": "32 mm Light Tunnel \u2014 Section 3 Walls (Layers 3\u20134)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Black 1\u00d74 Brick",
+        "id": "3010",
+        "icon": "images/parts/3010_0.png"
+      }
+    ],
+    "instructions": [
+      "Stack Layers 3 and 4 of black 1\u00d74 bricks (3010) onto Section 3 North and South walls."
+    ],
+    "check": "All walls align flush at y = -96."
+  },
+  {
+    "num": 50,
+    "bag": "Bag 3 \u00b7 Optics Gate",
+    "title": "32 mm Light Tunnel \u2014 Section 3 Walls (Layers 5\u20136)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Black 1\u00d74 Brick",
+        "id": "3010",
+        "icon": "images/parts/3010_0.png"
+      }
+    ],
+    "instructions": [
+      "Stack Layers 5 and 6 of black 1\u00d74 bricks (3010) to bring Section 3 walls to full roof height (y = -144)."
+    ],
+    "check": "Flush with the top of the Film Gate pillars."
+  },
+  {
+    "num": 51,
+    "bag": "Bag 3 \u00b7 Optics Gate",
+    "title": "Cap Light Tunnel Roof \u2014 West Half (3\u00d7 2\u00d76 Cross Plates)",
+    "piece_count": 3,
+    "parts": [
+      {
+        "qty": "3\u00d7",
+        "name": "Black 2\u00d76 Plate",
+        "id": "3795",
+        "icon": "images/parts/3795_0.png"
+      }
+    ],
+    "instructions": [
+      "Span three black 2\u00d76 plates (3795) North\u2013South across rows 12\u201317 over cols 16\u201321 to seal out stray light."
+    ],
+    "check": "Every 2\u00d76 plate rests squarely on BOTH the row-12 and row-17 walls."
+  },
+  {
+    "num": 52,
+    "bag": "Bag 3 \u00b7 Optics Gate",
+    "title": "Cap Light Tunnel Roof \u2014 East Half (3\u00d7 2\u00d76 Cross Plates)",
+    "piece_count": 3,
+    "parts": [
+      {
+        "qty": "3\u00d7",
+        "name": "Black 2\u00d76 Plate",
+        "id": "3795",
+        "icon": "images/parts/3795_0.png"
+      }
+    ],
+    "instructions": [
+      "Span three more black 2\u00d76 plates (3795) across cols 22\u201327 to finish the 96 mm long light-tight optical tunnel."
+    ],
+    "check": "Look down the East tunnel opening\u2014clear 32 mm view straight to the white diffuser."
+  },
+  {
+    "num": 53,
+    "bag": "Bag 4 \u00b7 Camera & LED",
+    "title": "5600K LED Pedestal \u2014 Lower Two Layers (Cols 0\u20133, Rows 13\u201316)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Black 2\u00d74 Brick",
+        "id": "3001",
+        "icon": "images/parts/3001_0.png"
+      }
+    ],
+    "instructions": [
+      "At the Far West edge (cols 0\u20133, rows 13\u201316\u2014leaving a 4-stud / 32 mm air gap behind the diffuser), stack two layers of paired black 2\u00d74 bricks (3001)."
+    ],
+    "check": "Squarely centered on optical axis rows 13\u201316."
+  },
+  {
+    "num": 54,
+    "bag": "Bag 4 \u00b7 Camera & LED",
+    "title": "5600K LED Pedestal \u2014 Upper Two Layers",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Black 2\u00d74 Brick",
+        "id": "3001",
+        "icon": "images/parts/3001_0.png"
+      }
+    ],
+    "instructions": [
+      "Stack two more layers of paired black 2\u00d74 bricks (3001) up to y = -96."
+    ],
+    "check": "Top aligns flush with the diffuser pedestal height."
+  },
+  {
+    "num": 55,
+    "bag": "Bag 4 \u00b7 Camera & LED",
+    "title": "Mount the 5600K CRI 95+ LED Video Light",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "2\u00d7",
+        "name": "Black 1\u00d74 Brick",
+        "id": "3010",
+        "icon": "images/parts/3010_0.png"
+      },
+      {
+        "qty": "2\u00d7",
+        "name": "White 1\u00d74 Brick",
+        "id": "3010",
+        "icon": "images/parts/3010_15.png"
+      }
+    ],
+    "instructions": [
+      "Place your Ulanzi VL49 CRI 95+ LED (black housing + white emitter proxy shown here) squarely facing East on USB-C power at 5600K."
+    ],
+    "check": "Shines straight East through the diffuser and 1.6 mm SNOT Film Gate window."
+  },
+  {
+    "num": 56,
+    "bag": "Bag 4 \u00b7 Camera & LED",
+    "title": "Camera Pedestal \u2014 Calibrated Base + Centerline Shim Plates (On East Deck)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Black 2\u00d74 Brick",
+        "id": "3001",
+        "icon": "images/parts/3001_0.png"
+      }
+    ],
+    "instructions": [
+      "Snap your Sliding Camera Pedestal onto the East Outrigger Deck cleanly BETWEEN the two 1\u00d712 track rails (cols 30\u201333, rows 13\u201316\u2014slide East/West along cols 28\u201339 during focus; for the Official 16mm lens, omit Tunnel Sections 2\u20133 and slide closer!).",
+      "Stack two layers of paired black 2\u00d74 bricks (3001) up to y = -56, then cap with two layers of paired black 2\u00d74 plates (3020) to y = -72 (28.8 mm)\u2014matching the HQ Camera's ~19 mm tripod-base-to-lens offset so the lens aims dead-center at y = -122 (48.8 mm) down the light tunnel!"
+    ],
+    "check": "Rock-solid 4\u00d74 pedestal rides smoothly between the East rails with lens centerline aimed straight into the tunnel."
+  },
+  {
+    "num": 57,
+    "bag": "Bag 4 \u00b7 Camera & LED",
+    "title": "Camera Pedestal \u2014 Centerline Plate Shims (y = -72)",
+    "piece_count": 4,
+    "parts": [
+      {
+        "qty": "4\u00d7",
+        "name": "Black 2\u00d74 Plate",
+        "id": "3020",
+        "icon": "images/parts/3020_0.png"
+      }
+    ],
+    "instructions": [
+      "Add two layers of paired black 2\u00d74 plates (3020) up to y = -72 (28.8 mm). Combined with the ~19 mm silver HQ Camera tripod base, the 16mm/35mm lens center lands dead-on the y = -122 film optical axis!"
+    ],
+    "check": "Pedestal top at y = -72 lets the HQ Camera aim straight down the center of the black light tunnel."
+  },
+  {
+    "num": 58,
+    "bag": "Bag 4 \u00b7 Camera & LED",
+    "title": "Seat 16mm/35mm Lens + RPi HQ Camera PCB",
+    "piece_count": 3,
+    "parts": [
+      {
+        "qty": "1\u00d7",
+        "name": "Dark Gray 2\u00d72 Brick",
+        "id": "3003",
+        "icon": "images/parts/3003_72.png"
+      },
+      {
+        "qty": "2\u00d7",
+        "name": "Green 1\u00d72 Brick",
+        "id": "3004",
+        "icon": "images/parts/3004_2.png"
+      }
+    ],
+    "instructions": [
+      "Seat your Official 16mm (or 35mm) C-mount lens + 10mm+5mm macro extension rings (gray proxy) and Raspberry Pi HQ Camera PCB (green proxy), facing straight West down the 32 mm Light Tunnel and secured with 2 zip-ties around the sliding pedestal ONLY (never over the outer track rails).",
+      "Slide the pedestal East\u2013West until one 8mm frame + top sprocket hole fills ~80\u201385% of the live viewfinder, then tighten both locking thumbscrews."
+    ],
+    "check": "LED \u2192 Milk-Jug Diffuser \u2192 1.6 mm SNOT Film Gate \u2192 32 mm Tunnel \u2192 16mm Lens form one razor-straight optical axis."
+  },
+  {
+    "num": 59,
+    "bag": "Bag 4 \u00b7 Camera & LED",
+    "title": "Thread 8mm Film Strip (Visual Guide Only, North Half)",
+    "piece_count": 3,
+    "parts": [
+      {
+        "qty": "2\u00d7",
+        "name": "8mm Film Strip (Visual Guide)",
+        "id": "Film",
+        "icon": "images/parts/6636_57.png"
+      },
+      {
+        "qty": "1\u00d7",
+        "name": "8mm Film Strip (Visual Guide)",
+        "id": "Film",
+        "icon": "images/parts/3069b_57.png"
+      }
+    ],
+    "instructions": [
+      "NOTE: Translucent amber tiles shown here are NOT LEGO parts\u2014they represent your real 8mm movie film standing on its 8mm edge!",
+      "Draw film tangent off the East rim of the North Supply Reel (locked onto its 40T turntable + 24T\u21928T drag brake) straight down col 13.5 through the 1.6 mm SNOT smooth-tile Film Gate (row 14.5) and DEAD STRAIGHT onto the East rim of Entry Guide Roller G1 (col 13.55)."
+    ],
+    "check": "Zero sideways bend at the Film Gate; Supply drag holds film flat against the West gate cheeks."
+  },
+  {
+    "num": 60,
+    "bag": "Bag 4 \u00b7 Camera & LED",
+    "title": "Complete 3-Roller Omega-Wrap Path (G1 \u2192 M \u2192 G2) & Calibrate",
+    "piece_count": 3,
+    "parts": [
+      {
+        "qty": "1\u00d7",
+        "name": "8mm Film Strip (Visual Guide)",
+        "id": "Film",
+        "icon": "images/parts/3069b_57.png"
+      },
+      {
+        "qty": "2\u00d7",
+        "name": "8mm Film Strip (Visual Guide)",
+        "id": "Film",
+        "icon": "images/parts/6636_57.png"
+      }
+    ],
+    "instructions": [
+      "Thread the outgoing film from Entry Guide G1 clockwise into the 4.8 mm slot around Motorized Capstan M (col 9.5, wrapping ~226\u00b0 counter-clockwise for ~16\u00d7 capstan traction!), then clockwise around Exit Guide G2 (col 12.5) and South-West straight onto the West rim (col 7.5) of the counter-clockwise Take-Up 40T hub!",
+      "Wire ULN2003 per docs/wiring.md, run `uv run python src/scanner.py --calibrate --show-debug`, lock focus, and start scanning!"
+    ],
+    "check": "Straight Gate-to-G1 alignment, ~226\u00b0 Omega capstan wrap on M, smooth zero-rub glide on G1/G2 rims, and straight Take-Up feed!"
+  }
+]
