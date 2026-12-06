@@ -158,22 +158,22 @@
 1 0 -60 -38 140 1 0 0 0 1 0 0 0 1 2780.dat
 0 STEP
 
-0 // STEP 23 (Bag 2 · Film Drive): Mount Dual 3×5 Worm L-Beams (32526) & Horizontal 10L Worm Axle [4 pcs]
+0 // STEP 23 (Bag 2 · Film Drive): Mount Dual 3×5 Worm L-Beams (32526) & Horizontal 12L Worm Axle [4 pcs]
 1 71 -210 -38 220 0 -1 0 -1 0 0 0 0 -1 32526.dat
 1 71 -50 -38 220 0 -1 0 -1 0 0 0 0 -1 32526.dat
-1 0 -130 -58 140 1 0 0 0 1 0 0 0 1 3737.dat
+1 0 -140 -58 140 1 0 0 0 1 0 0 0 1 3708.dat
 1 72 -130 -58 140 0 0 1 0 1 0 -1 0 0 4716.dat
 0 STEP
 
-0 // STEP 24 (Bag 2 · Film Drive): Lock Worm Axial Play & Build West Stepper Cradle Base (Cols 0–3) [4 pcs]
+0 // STEP 24 (Bag 2 · Film Drive): Lock Worm Axial Play & Build West Stepper Outrigger + Cradle Base [4 pcs]
 1 71 -190 -58 140 0 0 1 0 1 0 -1 0 0 3713.dat
 1 71 -30 -58 140 0 0 1 0 1 0 -1 0 0 3713.dat
-1 72 -280 -24 140 1 0 0 0 1 0 0 0 1 3001.dat
-1 71 -280 -32 140 1 0 0 0 1 0 0 0 1 3020.dat
+1 71 -320 -8 140 1 0 0 0 1 0 0 0 1 2445.dat
+1 72 -340 -32 140 1 0 0 0 1 0 0 0 1 3001.dat
 0 STEP
 
-0 // STEP 25 (Bag 2 · Film Drive): Finish Blue Stepper Shelf (y = -40) & Pin East Exoskeleton Anchor [3 pcs]
-1 1 -280 -40 140 1 0 0 0 1 0 0 0 1 3020.dat
+0 // STEP 25 (Bag 2 · Film Drive): Finish Blue Stepper Shelf (Cols -3..0, y = -40) & Pin East Anchor [3 pcs]
+1 1 -340 -40 140 1 0 0 0 1 0 0 0 1 3020.dat
 1 0 0 -38 80 1 0 0 0 1 0 0 0 1 2780.dat
 1 0 0 -38 120 1 0 0 0 1 0 0 0 1 2780.dat
 0 STEP

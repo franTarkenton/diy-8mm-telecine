@@ -133,6 +133,7 @@ PART_NAMES: dict[str, str] = {
     "3022.dat": "2×2 Plate",
     "3023.dat": "1×2 Plate",
     "3024.dat": "1×1 Plate",
+    "3708.dat": "12L Technic Axle",
     "3737.dat": "10L Technic Axle",
     "3706.dat": "6L Technic Axle",
     "3705.dat": "4L Technic Axle",
@@ -613,7 +614,7 @@ class LDrawBookletBuilder:
                             if d < min_dist:
                                 min_dist = d
                                 nearest_label = f"Step {s.num} ({pf})"
-                    elif pf in ("3706.dat", "3737.dat") and _rot == ROT_Z90:
+                    elif pf in ("3706.dat", "3737.dat", "3708.dat") and _rot == ROT_Z90:
                         d = math.hypot(px - sx, pz - sz) - 6.0
                         if d < min_dist:
                             min_dist = d
@@ -658,7 +659,7 @@ class LDrawBookletBuilder:
         self, all_boxes: list[tuple[int, int, str, float, float, float, float, float, float]]
     ) -> None:
         """Verify vertical and horizontal Technic axles never intersect solid bricks."""
-        half_lengths = {"3705.dat": 40.0, "3706.dat": 60.0, "3737.dat": 100.0}
+        half_lengths = {"3705.dat": 40.0, "3706.dat": 60.0, "3737.dat": 100.0, "3708.dat": 120.0}
         bearing_parts = {
             "3738.dat",
             "3709b.dat",
@@ -739,7 +740,7 @@ class LDrawBookletBuilder:
             "3894.dat": (-40, -20, 0, 20, 40),
             "3895.dat": (-100, -80, -60, -40, -20, 0, 20, 40, 60, 80, 100),
         }
-        axle_half_studs = {"3705.dat": 2, "3706.dat": 3, "3737.dat": 5}
+        axle_half_studs = {"3705.dat": 2, "3706.dat": 3, "3737.dat": 5, "3708.dat": 6}
 
         if pf in beam_lens:
             n = beam_lens[pf]
@@ -829,7 +830,7 @@ class LDrawBookletBuilder:
         """Enforce that no step leaves a studless beam floating unpinned or a gear/wheel without an axle."""
         studless_parts = {"32523.dat", "32316.dat", "32524.dat", "40490.dat", "32525.dat", "32526.dat", "48989.dat", "64179.dat"}
         axle_mounted_parts = {"3648.dat", "3647.dat", "3649.dat", "4185.dat", "4716.dat", "55982.dat", "58090.dat"}
-        axle_half_lens = {"3705.dat": 40.0, "3706.dat": 60.0, "3737.dat": 100.0}
+        axle_half_lens = {"3705.dat": 40.0, "3706.dat": 60.0, "3737.dat": 100.0, "3708.dat": 120.0}
         holes_seen: set[tuple[tuple[float, float, float], tuple[float, float, float]]] = set()
         pins_seen: set[tuple[tuple[float, float, float], tuple[float, float, float]]] = set()
         axles_seen: set[tuple[tuple[float, float, float], tuple[float, float, float]]] = set()
@@ -978,6 +979,7 @@ def build_telecine() -> LDrawBookletBuilder:
     # Key coordinates on 32x32 baseplate (cols 0..31, rows 0..31) + plate outriggers:
     # - East Outrigger Deck: cols 28..39, rows 12..17 (4 studs anchored on board, 8 studs East)
     # - South Outriggers: cols 4..5 & cols 13..14, rows 26..37 (6 studs anchored, 6 studs South)
+    # - West Stepper Outrigger: cols -6..5, rows 22..23 (6 studs anchored on board, 6 studs West)
     # - Film Travel Line: col_film = 13.00 (1.6mm SNOT gate slot [12.90, 13.10])
     # - 3-Roller Omega-Wrap Beam Cage: G1(12.0, 18.5) -> M(9.0, 20.5, ~226 deg CCW) -> G2(12.0, 22.5) -> Take-Up(9.0, 35.5)
     # - Optical Axis: row_optics = 14.5 (4-stud interior rows 13..16 between row-12 & row-17 walls)
@@ -1275,42 +1277,42 @@ def build_telecine() -> LDrawBookletBuilder:
 
     b.step(
         "Bag 2 · Film Drive",
-        "Mount Dual 3×5 Worm L-Beams (32526) & Horizontal 10L Worm Axle",
+        "Mount Dual 3×5 Worm L-Beams (32526) & Horizontal 12L Worm Axle",
         [
             "Press two Light Gray 3×5 Bent 90° L-Beams (32526) onto the col 5 (West) and col 13 (East) pins at rows 22.5 & 23.5 with their 3-hole upright legs pointing straight UP at row 22.5.",
-            "Slide the horizontal 10L Worm Axle (3737) straight through BOTH upright L-beam middle holes at (row 22.5, y = -58), capturing the 2L Worm Gear (4716) at col 9.0 while protruding cleanly West to col 4.0!",
+            "Slide the horizontal 12L Worm Axle (3708, centered at col 8.5) straight through BOTH upright L-beam middle holes at (row 22.5, y = -58), capturing the 2L Worm Gear (4716) at col 9.0 while sticking a full 2.0 studs (16.0 mm) cleanly West past the L-beam out to col 2.5!",
         ],
-        "Full-thickness 8.0 mm L-beams hold the worm axle at both ends cleanly 18 LDU above the blue stepper cradle.",
+        "Full-thickness 8.0 mm L-beams hold the worm axle cleanly at both ends; 16.0 mm exposed West tip gives full bite for a 5mm×5mm coupler.",
     )
     b.part(LIGHT_BLUISH_GRAY, stud_x(5), -38, stud_z(26.5), "32526.dat", ROT_32526_WORM)
     b.part(LIGHT_BLUISH_GRAY, stud_x(13), -38, stud_z(26.5), "32526.dat", ROT_32526_WORM)
-    b.part(BLACK, stud_x(9.0), -58, stud_z(22.5), "3737.dat", ROT_ID)
+    b.part(BLACK, stud_x(8.5), -58, stud_z(22.5), "3708.dat", ROT_ID)
     b.part(DARK_BLUISH_GRAY, stud_x(9.0), -58, stud_z(22.5), "4716.dat", ROT_Y90)
 
     b.step(
         "Bag 2 · Film Drive",
-        "Lock Worm Axial Play & Build West Stepper Cradle Base (Cols 0–3)",
+        "Lock Worm Axial Play & Build West Stepper Outrigger + Cradle Base",
         [
-            "Slide 1L bushings (3713) onto the worm axle just outside both L-beams (col 6.0 inside West & col 14.0 East of L-beam—or cols 4.5 & 13.5—locking axial backlash cleanly).",
-            "At the West edge (cols 0–3, rows 22–23, aligned straight with the row-22.5 worm axle!), stack one Dark Gray 2×4 brick (3001) + one Light Gray 2×4 plate (3020) up to y = -32.",
+            "Slide 1L bushings (3713) onto the worm axle at col 6.0 (inside West L-beam) and col 14.0 (flush outside East L-beam) to lock axial play cleanly.",
+            "Snap one Light Gray 2×12 Outrigger Plate (2445) across rows 22–23 at col -0.5 (cols -6..5: 6 studs anchored on baseplate, 6 studs extending West—tuck a ~1.3 mm cardboard shim under the West overhang!), then snap one Dark Gray 2×4 brick (3001) at cols -3..0 (y = -32).",
         ],
-        "Worm axle turns smoothly with zero side play; stepper base sits flush at y = -32.",
+        "Worm axle turns with zero side play; West outrigger leaves a 32 mm open coupler bay East of the stepper cradle.",
     )
     b.part(LIGHT_BLUISH_GRAY, stud_x(6.0), -58, stud_z(22.5), "3713.dat", ROT_Y90)
     b.part(LIGHT_BLUISH_GRAY, stud_x(14.0), -58, stud_z(22.5), "3713.dat", ROT_Y90)
-    b.part(DARK_BLUISH_GRAY, stud_x(1.5), -24, stud_z(22.5), "3001.dat", ROT_ID)
-    b.part(LIGHT_BLUISH_GRAY, stud_x(1.5), -32, stud_z(22.5), "3020.dat", ROT_ID)
+    b.part(LIGHT_BLUISH_GRAY, stud_x(-0.5), -8, stud_z(22.5), "2445.dat", ROT_ID)
+    b.part(DARK_BLUISH_GRAY, stud_x(-1.5), -32, stud_z(22.5), "3001.dat", ROT_ID)
 
     b.step(
         "Bag 2 · Film Drive",
-        "Finish Blue Stepper Shelf (y = -40) & Pin East Exoskeleton Anchor",
+        "Finish Blue Stepper Shelf (Cols -3..0, y = -40) & Pin East Anchor",
         [
-            "Cap the West stepper cradle with one Blue 2×4 plate (3020) at y = -40 (16.0 mm)—leaving 7.2 mm clearance below the y = -58 (23.2 mm) worm axle so the 28BYJ-48's offset 5mm shaft meets col 4.0 dead-center! Join with your 5mm×5mm coupler and secure with 2 zip-ties.",
+            "Cap the West stepper cradle with one Blue 2×4 plate (3020) at cols -3..0 (y = -40 / 16.0 mm)—leaving a wide-open 32 mm coupler bay between the shelf and the col-2.5..4.5 exposed 12L worm tip (plus 2 spare studs at cols -6..-4 for zip-ties!).",
             "Push two Black Friction Pins (2780) West out of the col 16 anchor wall at (col 15.5, y = -38, rows 19.5 & 21.5) ready for the East 1×7 towers.",
         ],
-        "Stepper shelf sits 44 mm South of the LED pedestal; East anchor pins wait at col 15.5.",
+        "Stepper shelf sits 44 mm South of the LED pedestal with a full 4-stud coupler bay; East anchor pins wait at col 15.5.",
     )
-    b.part(BLUE, stud_x(1.5), -40, stud_z(22.5), "3020.dat", ROT_ID)
+    b.part(BLUE, stud_x(-1.5), -40, stud_z(22.5), "3020.dat", ROT_ID)
     b.part(BLACK, stud_x(15.5), -38, stud_z(19.5), "2780.dat", ROT_ID)
     b.part(BLACK, stud_x(15.5), -38, stud_z(21.5), "2780.dat", ROT_ID)
 

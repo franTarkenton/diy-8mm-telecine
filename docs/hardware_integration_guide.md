@@ -35,10 +35,10 @@ The black `4×4` sliding LEGO pedestal on the East Outrigger Deck (`cols 28–39
 
 ## 2. Installing the 28BYJ-48 Stepper Motor & `5mm × 5mm` Shaft Coupler
 
-1. **Prepare the motor shelf (Step 25):** The blue `2×4` plate shelf at `cols 0–3, rows 22–23` (`y = -40`, `16.0 mm` tall) sits on the West edge—`44 mm` clear South of the LED pedestal—and places the 28BYJ-48's offset `5.0 mm` shaft inline with the Step 23 West-protruding `10L` worm axle (`y = -58`, `23.2 mm`). *(See Pages 23–25 of [docs/telecine_lego_booklet.pdf](telecine_lego_booklet.pdf) for the unobstructed view of the dual `3×5` L-beam worm mount and blue motor shelf before the exoskeleton cage and light tunnel are built.)*
+1. **Prepare the motor shelf (Step 25):** The blue `2×4` plate shelf sits out on the West Stepper Outrigger (`2445`, `cols -3..0, rows 22–23`, `y = -40` / `16.0 mm` tall)—tuck a `~1.3 mm` cardboard shim under the overhanging West plate end. This leaves a **wide-open `32 mm` (`4`-stud) coupler bay** inline with the **`16.0 mm` (`2.0`-stud) exposed West end** of the `12L` (`3708`) worm axle (`cols 2.5–4.5`, `y = -58` / `23.2 mm`) plus `2` spare studs behind (`cols -6..-4`) for zip-ties! *(See Pages 23–25 of [docs/telecine_lego_booklet.pdf](telecine_lego_booklet.pdf) for the unobstructed view of the dual `3×5` L-beam worm mount, `12L` axle stub, and West outrigger shelf before the exoskeleton cage is built.)*
 2. **Couple the two shafts:**
    * Slide one end of your **`5mm × 5mm` flexible aluminum shaft coupler** onto the flat `5.0 mm` metal shaft of the 28BYJ-48 (facing East) and tighten its set screws (with the included Allen key) against the flat sides of the shaft.
-   * Slide the other end onto the protruding West tip (`col 4.0`) of the black LEGO `10L` worm axle (`3737`) and tighten the set screws gently (snug, not crushed).
+   * Slide the other end **`~12–15 mm` deep** onto the **`16.0 mm` exposed West end (`cols 2.5–4.5`)** of the black LEGO `12L` worm axle (`3708`) and tighten the set screws gently (snug, not crushed).
    * *(Hardware-store fallback: push `~25 mm` of `3/16"` ID clear vinyl tubing over both shafts and cinch 2 small zip-ties.)*
 3. **Anchor the motor body:**
    * Seat the cylindrical 28BYJ-48 body onto the blue shelf (blue wire plug facing UP) so the shaft spins freely without binding.
@@ -93,7 +93,7 @@ Gentle back-tension on the North Supply Reel pulls the film **flat against the W
    * **Omega-Wrap Around Motorized Capstan `M` (`G1` → `M`):** Curve clockwise around `G1` (`~113°`) through the `4.76 mm` threading gap onto Motorized Capstan `M` `(col 9.0, row 20.5)` and wrap **`~226°` counter-clockwise** around `M`'s rubber tire (`58090`: North → West → South rim) for **`~15.8×` capstan traction**!
    * **Exit Guide `G2` → Take-Up:** Pass back through the `4.76 mm` gap clockwise around bare plastic Exit Guide `G2` `(col 12.0, row 22.5)` and glide smoothly South-West onto the **West rim** of the counter-clockwise Take-Up `40T` hub `(9.0, 35.5)`. That gentle Take-Up pull locks the `~226°` Omega-wrap tight onto `M`'s rubber tire with zero slip and zero gate pull!
 3. **Cantilevered overhang shims:**
-   * Tuck a small scrap of **`~1.3 mm` cardboard/cardstock** underneath the outer ends of the cantilevered East and South outrigger plates so they rest solidly on your table.
+   * Tuck small scraps of **`~1.3 mm` cardboard/cardstock** underneath the outer ends of the cantilevered East, South, and West outrigger plates so all decks rest solidly on your table.
 
 ---
 

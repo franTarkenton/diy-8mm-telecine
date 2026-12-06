@@ -522,7 +522,7 @@
   {
     "num": 23,
     "bag": "Bag 2 \u00b7 Film Drive",
-    "title": "Mount Dual 3\u00d75 Worm L-Beams (32526) & Horizontal 10L Worm Axle",
+    "title": "Mount Dual 3\u00d75 Worm L-Beams (32526) & Horizontal 12L Worm Axle",
     "piece_count": 4,
     "parts": [
       {
@@ -533,9 +533,9 @@
       },
       {
         "qty": "1\u00d7",
-        "name": "Black 10L Technic Axle",
-        "id": "3737",
-        "icon": "images/parts/3737_0.png"
+        "name": "Black 12L Technic Axle",
+        "id": "3708",
+        "icon": "images/parts/3708_0.png"
       },
       {
         "qty": "1\u00d7",
@@ -546,14 +546,14 @@
     ],
     "instructions": [
       "Press two Light Gray 3\u00d75 Bent 90\u00b0 L-Beams (32526) onto the col 5 (West) and col 13 (East) pins at rows 22.5 & 23.5 with their 3-hole upright legs pointing straight UP at row 22.5.",
-      "Slide the horizontal 10L Worm Axle (3737) straight through BOTH upright L-beam middle holes at (row 22.5, y = -58), capturing the 2L Worm Gear (4716) at col 9.0 while protruding cleanly West to col 4.0!"
+      "Slide the horizontal 12L Worm Axle (3708, centered at col 8.5) straight through BOTH upright L-beam middle holes at (row 22.5, y = -58), capturing the 2L Worm Gear (4716) at col 9.0 while sticking a full 2.0 studs (16.0 mm) cleanly West past the L-beam out to col 2.5!"
     ],
-    "check": "Full-thickness 8.0 mm L-beams hold the worm axle at both ends cleanly 18 LDU above the blue stepper cradle."
+    "check": "Full-thickness 8.0 mm L-beams hold the worm axle cleanly at both ends; 16.0 mm exposed West tip gives full bite for a 5mm\u00d75mm coupler."
   },
   {
     "num": 24,
     "bag": "Bag 2 \u00b7 Film Drive",
-    "title": "Lock Worm Axial Play & Build West Stepper Cradle Base (Cols 0\u20133)",
+    "title": "Lock Worm Axial Play & Build West Stepper Outrigger + Cradle Base",
     "piece_count": 4,
     "parts": [
       {
@@ -564,27 +564,27 @@
       },
       {
         "qty": "1\u00d7",
-        "name": "Dark Gray 2\u00d74 Brick",
-        "id": "3001",
-        "icon": "images/parts/3001_72.png"
+        "name": "Light Gray 2\u00d712 Plate (Outrigger)",
+        "id": "2445",
+        "icon": "images/parts/2445_71.png"
       },
       {
         "qty": "1\u00d7",
-        "name": "Light Gray 2\u00d74 Plate",
-        "id": "3020",
-        "icon": "images/parts/3020_71.png"
+        "name": "Dark Gray 2\u00d74 Brick",
+        "id": "3001",
+        "icon": "images/parts/3001_72.png"
       }
     ],
     "instructions": [
-      "Slide 1L bushings (3713) onto the worm axle just outside both L-beams (col 6.0 inside West & col 14.0 East of L-beam\u2014or cols 4.5 & 13.5\u2014locking axial backlash cleanly).",
-      "At the West edge (cols 0\u20133, rows 22\u201323, aligned straight with the row-22.5 worm axle!), stack one Dark Gray 2\u00d74 brick (3001) + one Light Gray 2\u00d74 plate (3020) up to y = -32."
+      "Slide 1L bushings (3713) onto the worm axle at col 6.0 (inside West L-beam) and col 14.0 (flush outside East L-beam) to lock axial play cleanly.",
+      "Snap one Light Gray 2\u00d712 Outrigger Plate (2445) across rows 22\u201323 at col -0.5 (cols -6..5: 6 studs anchored on baseplate, 6 studs extending West\u2014tuck a ~1.3 mm cardboard shim under the West overhang!), then snap one Dark Gray 2\u00d74 brick (3001) at cols -3..0 (y = -32)."
     ],
-    "check": "Worm axle turns smoothly with zero side play; stepper base sits flush at y = -32."
+    "check": "Worm axle turns with zero side play; West outrigger leaves a 32 mm open coupler bay East of the stepper cradle."
   },
   {
     "num": 25,
     "bag": "Bag 2 \u00b7 Film Drive",
-    "title": "Finish Blue Stepper Shelf (y = -40) & Pin East Exoskeleton Anchor",
+    "title": "Finish Blue Stepper Shelf (Cols -3..0, y = -40) & Pin East Anchor",
     "piece_count": 3,
     "parts": [
       {
@@ -601,10 +601,10 @@
       }
     ],
     "instructions": [
-      "Cap the West stepper cradle with one Blue 2\u00d74 plate (3020) at y = -40 (16.0 mm)\u2014leaving 7.2 mm clearance below the y = -58 (23.2 mm) worm axle so the 28BYJ-48's offset 5mm shaft meets col 4.0 dead-center! Join with your 5mm\u00d75mm coupler and secure with 2 zip-ties.",
+      "Cap the West stepper cradle with one Blue 2\u00d74 plate (3020) at cols -3..0 (y = -40 / 16.0 mm)\u2014leaving a wide-open 32 mm coupler bay between the shelf and the col-2.5..4.5 exposed 12L worm tip (plus 2 spare studs at cols -6..-4 for zip-ties!).",
       "Push two Black Friction Pins (2780) West out of the col 16 anchor wall at (col 15.5, y = -38, rows 19.5 & 21.5) ready for the East 1\u00d77 towers."
     ],
-    "check": "Stepper shelf sits 44 mm South of the LED pedestal; East anchor pins wait at col 15.5."
+    "check": "Stepper shelf sits 44 mm South of the LED pedestal with a full 4-stud coupler bay; East anchor pins wait at col 15.5."
   },
   {
     "num": 26,
