@@ -1,6 +1,6 @@
 # Non-LEGO Hardware Assembly & Integration Guide
 
-Once you finish building the 71-step Zero-Technic-Plate LEGO frame from [docs/telecine_lego_booklet.pdf](telecine_lego_booklet.pdf), use this guide to install all the **non-LEGO hardware** onto the flatbed:
+Once you finish building the 73-step Zero-Technic-Plate LEGO frame from [docs/telecine_lego_booklet.pdf](telecine_lego_booklet.pdf), use this guide to install all the **non-LEGO hardware** onto the flatbed:
 
 1. **HQ Camera (`IMX477`) + C-Mount Rings + Official 16mm Lens**
 2. **28BYJ-48 Stepper Motor + `5mm × 5mm` Shaft Coupler**
@@ -25,7 +25,7 @@ The black `4×4` sliding LEGO pedestal on the East Outrigger Deck (`cols 28–39
    * **Camera end (15-pin):** Lift the black latch, slide the ribbon in with **metal contacts facing the green PCB**, and press the latch down.
    * **Pi 5 end (22-pin):** Lift the latch on **`CAM/DISP 0`**, slide the narrow end in with **metal contacts facing the Ethernet/USB ports**, and press the latch down.
 3. **Height & tunnel adjustment for the 16mm lens:**
-   * **The 71-step CAD pedestal (`y = -72`, 2 bricks + 2 plates) is already pre-calibrated** so the HQ Camera's `~19 mm` aluminum tripod base places the lens barrel dead-center inside the square opening of the black LEGO light tunnel *(if you built the older taller pedestal shown above, simply remove 1–2 black brick layers down to 2 bricks + 2 plates)*.
+   * **The 73-step CAD pedestal (`y = -72`, 2 bricks + 2 plates) is already pre-calibrated** so the HQ Camera's `~19 mm` aluminum tripod base places the lens barrel dead-center inside the square opening of the black LEGO light tunnel *(if you built the older taller pedestal shown above, simply remove 1–2 black brick layers down to 2 bricks + 2 plates)*.
    * Because the 16mm lens focuses closer (`~25–30 mm` working distance) than a 35mm lens, **leave off 2 of the 3 black light-tunnel sections** (keep just Section 1 closest to the film gate) and slide the camera pedestal closer along the East rails.
 4. **Secure the camera to the sliding pedestal:**
    * Set the camera's flat silver aluminum tripod block squarely on top of the black `4×4` LEGO pedestal.
