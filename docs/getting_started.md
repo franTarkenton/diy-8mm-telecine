@@ -48,12 +48,13 @@ Always test the camera and motor loose on your desk before putting them into LEG
    ```bash
    rpicam-hello -t 0
    ```
-   Hold a textured object (like a printed page or coin) ~25–30 mm in front of the 16mm lens—you should see a sharp live preview window on your monitor! Press `Ctrl+C` to stop.
+   *(If you're connected remotely over **Raspberry Pi Connect** or **VNC** without a monitor attached, run `rpicam-hello -t 0 --qt-preview` so the preview renders in a normal desktop window.)*
+   Hold a textured object (like a printed page or coin) ~25–30 mm in front of the 16mm lens—you should see a sharp live preview window! Press `Ctrl+C` to stop.
 
 ### 2B. Test the Stepper Motor (`28BYJ-48` + `ULN2003`)
 1. **Shut down & unplug** the Raspberry Pi 5.
 2. **Plug the motor's white 5-pin connector** into the white socket on the green **ULN2003** driver board (it only fits one way).
-3. **Connect 6 Female-to-Female DuPont wires** between the Pi 5 GPIO pins and the ULN2003 board per [docs/wiring.md](wiring.md):
+3. **Connect 6 Female-to-Female DuPont wires** between the Pi 5 GPIO pins and the ULN2003 board per [docs/wiring.md](wiring.md) *(visual diagram: [docs/wiring_diagram.html](wiring_diagram.html))*:
    * `IN1` → **GPIO 17** (Physical Pin 11)
    * `IN2` → **GPIO 27** (Physical Pin 13)
    * `IN3` → **GPIO 22** (Physical Pin 15)

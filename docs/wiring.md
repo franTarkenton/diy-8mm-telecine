@@ -35,6 +35,10 @@ The default pin assignment matches `src/scanner.py` (`--pins 17,27,22,23`):
 
 ## Wiring Diagram
 
+![Raspberry Pi 5 to ULN2003 Stepper Board Wiring Diagram](images/uln2003_pi5_wiring.svg)
+
+> **Full-screen browser view:** Open [docs/wiring_diagram.html](wiring_diagram.html) for a zoomable full-width view of the exact pin-to-pin wiring between the Raspberry Pi 5 and ULN2003 board.
+
 ```mermaid
 flowchart LR
     subgraph RPi["Raspberry Pi 4 / 5 (40-Pin Header)"]

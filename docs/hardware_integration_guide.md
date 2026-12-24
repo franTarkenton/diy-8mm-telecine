@@ -101,5 +101,5 @@ Gentle back-tension on the North Supply Reel pulls the film **flat against the W
 
 1. Set your **Raspberry Pi 5** (in the bottom half of its clear case with the **Active Cooler** attached and top lid left off) on the desk just to the right of the East camera outrigger deck.
 2. Plug the 28BYJ-48's white 5-pin connector into the white socket on the green **ULN2003** driver board.
-3. Connect **6 Female-to-Female DuPont wires** between the Pi 5 GPIO header and the ULN2003 per **[docs/wiring.md](wiring.md)** (`BCM 17, 27, 22, 23` + `5V` + `GND`).
+3. Connect **6 Female-to-Female DuPont wires** between the Pi 5 GPIO header and the ULN2003 per **[docs/wiring.md](wiring.md)** *(visual diagram: [docs/wiring_diagram.html](wiring_diagram.html))* (`BCM 17, 27, 22, 23` + `5V` + `GND`).
 4. Power on the Pi 5 and continue to **Phase 5 (One-Time Focus & Sprocket Calibration)** in **[docs/getting_started.md](getting_started.md)**!

@@ -11,7 +11,7 @@ A solderless, frame-by-frame Standard 8mm (Regular 8) film scanner built with co
 - **[Shopping List (Canada / AliExpress)](docs/shopping_list.md)** — Full parts list with verified CanaKit / Canadian distributor / Amazon.ca / AliExpress links, subtotals, and CAD estimates.
 - **[73-Page Printable LEGO Instruction Booklet (PDF)](docs/telecine_lego_booklet.pdf)** — Step-by-step LPub3D build manual (`<= 4` pieces/step, `32×32` baseplate + outriggers, Zero-Technic-Plate 3-Rail Full-Box Cage enclosing all 3 rollers `G1`, `M`, and `G2` top & bottom + `40T` turntable hubs).
 - **[Printable LEGO Build Guide](docs/lego_build_guide.md)** — Master BrickLink part IDs (`245` real LEGO pieces + `2` diffuser slots) and 4-Bag build summary.
-- **[ULN2003 GPIO Wiring Guide](docs/wiring.md)** — Solderless Raspberry Pi 4/5 pinout (`BCM 17, 27, 22, 23`), power guidance, and `gpiozero` bench test.
+- **[ULN2003 GPIO Wiring Guide](docs/wiring.md)** & **[Visual Wiring Diagram](docs/wiring_diagram.html)** — Solderless Raspberry Pi 4/5 pin-to-pin diagram (`BCM 17, 27, 22, 23`), power guidance, and `gpiozero` bench test.
 
 ## 3D CAD & Software
 - **[`cad/telecine_flatbed.ldr`](cad/telecine_flatbed.ldr)** — Stud-accurate 73-step LDraw 3D model (open with `leocad -l /usr/share/ldraw cad/telecine_flatbed.ldr` or BrickLink Studio).

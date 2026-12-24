@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ULN2003 to Raspberry Pi 5 Wiring Diagram</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+      overflow: hidden;
+      max-width: 1340px;
+      width: 100%;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 780" width="1340" height="780" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1340" height="780" fill="#f8fafc"/>
+
+  <!-- Header Banner -->
+  <rect x="0" y="0" width="1340" height="74" fill="#0f172a"/>
+  <text x="36" y="34" fill="#ffffff" font-size="22" font-weight="700">Raspberry Pi 5  ↔  ULN2003 Stepper Board Wiring Diagram</text>
+  <text x="36" y="57" fill="#cbd5e1" font-size="14">6 Female-to-Female DuPont wires · Unplug USB-C power while wiring · Wire color does not matter—just match the pins</text>
+
+
+  <!-- Raspberry Pi 5 Board -->
+  <g filter="url(#shadow)">
+    <rect x="74" y="252" width="666" height="386" rx="18" fill="#15803d" stroke="#14532d" stroke-width="3"/>
+  </g>
+  <!-- Corner Mounting Holes -->
+  <circle cx="96" cy="274" r="9" fill="#f8fafc" stroke="#eab308" stroke-width="3"/>
+  <circle cx="718" cy="274" r="9" fill="#f8fafc" stroke="#eab308" stroke-width="3"/>
+  <circle cx="96" cy="616" r="9" fill="#f8fafc" stroke="#eab308" stroke-width="3"/>
+  <circle cx="718" cy="616" r="9" fill="#f8fafc" stroke="#eab308" stroke-width="3"/>
+
+  <!-- Left edge: microSD card & Power Button -->
+  <rect x="56" y="402" width="26" height="84" rx="4" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+  <text x="92" y="436" fill="#fef08a" font-size="13" font-weight="700">◀ microSD slot</text>
+  <text x="92" y="454" fill="#dcfce7" font-size="12">(underneath board)</text>
+  <text x="92" y="474" fill="#fef08a" font-size="12" font-weight="700">START COUNTING</text>
+  <text x="92" y="489" fill="#fef08a" font-size="12" font-weight="700">FROM THIS END</text>
+
+  <!-- Active Cooler / Fan visual landmark -->
+  <rect x="299" y="384" width="210" height="145" rx="14" fill="#334155" stroke="#1e293b" stroke-width="2.5"/>
+  <circle cx="404" cy="456" r="54" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+  <circle cx="404" cy="456" r="18" fill="#475569"/>
+  <text x="404" y="407" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">RASPBERRY PI 5</text>
+  <text x="404" y="518" text-anchor="middle" fill="#cbd5e1" font-size="11">(Active Cooler / CPU)</text>
+
+  <!-- Right edge: USB 2.0, USB 3.0, Ethernet ports -->
+  <rect x="676" y="352" width="76" height="62" rx="5" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+  <text x="714" y="388" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">USB 2.0</text>
+
+  <rect x="676" y="434" width="76" height="62" rx="5" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="714" y="470" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">USB 3.0</text>
+
+  <rect x="668" y="516" width="84" height="78" rx="5" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+  <text x="710" y="560" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Ethernet</text>
+
+  <!-- Bottom edge: USB-C, HDMI0, HDMI1, CAM/DISP -->
+  <rect x="122" y="614" width="66" height="32" rx="5" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+  <text x="155" y="634" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">USB-C</text>
+
+  <rect x="222" y="614" width="58" height="32" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+  <text x="251" y="634" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">HDMI0</text>
+
+  <rect x="304" y="614" width="58" height="32" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+  <text x="333" y="634" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">HDMI1</text>
+
+  <rect x="406" y="582" width="26" height="46" rx="3" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <rect x="406" y="582" width="8" height="46" fill="#0f172a"/>
+  <text x="419" y="576" text-anchor="middle" fill="#dcfce7" font-size="10" font-weight="600">CAM1</text>
+
+  <rect x="456" y="582" width="26" height="46" rx="3" fill="#fef08a" stroke="#0f172a" stroke-width="2"/>
+  <rect x="456" y="582" width="8" height="46" fill="#0f172a"/>
+  <text x="469" y="576" text-anchor="middle" fill="#fef08a" font-size="10" font-weight="700">CAM0</text>
+
+  <!-- 40-pin GPIO black shroud -->
+  <rect x="96" y="262" width="606" height="74" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+  <!-- Pin 1 white corner indicator -->
+  <path d="M 100 332 L 110 332 M 100 332 L 100 322" stroke="#fef08a" stroke-width="2.5" fill="none"/>
+  <text x="114" y="352" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="700">Pin 1 (skip!)</text>
+  <text x="504" y="352" text-anchor="middle" fill="#bbf7d0" font-size="12" font-weight="600">40-Pin GPIO Header (Top Edge) — Unused pins 17–40</text>
+
+  <circle cx="114" cy="280" r="9" fill="#0f172a"/>
+  <circle cx="114" cy="318" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <text x="114" y="321.5" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">1</text>
+  <circle cx="144" cy="280" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <text x="144" y="283.5" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">4</text>
+  <circle cx="144" cy="318" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <text x="144" y="321.5" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">3</text>
+  <circle cx="174" cy="280" r="9" fill="#0f172a"/>
+  <circle cx="174" cy="318" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <text x="174" y="321.5" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">5</text>
+  <circle cx="204" cy="280" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <text x="204" y="283.5" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">8</text>
+  <circle cx="204" cy="318" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <text x="204" y="321.5" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">7</text>
+  <circle cx="234" cy="280" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <text x="234" y="283.5" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">10</text>
+  <circle cx="234" cy="318" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <text x="234" y="321.5" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">9</text>
+  <circle cx="264" cy="280" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <text x="264" y="283.5" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">12</text>
+  <circle cx="264" cy="318" r="9" fill="#0f172a"/>
+  <circle cx="294" cy="280" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <text x="294" y="283.5" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">14</text>
+  <circle cx="294" cy="318" r="9" fill="#0f172a"/>
+  <circle cx="324" cy="280" r="9" fill="#0f172a"/>
+  <circle cx="324" cy="318" r="9" fill="#0f172a"/>
+  <circle cx="354" cy="280" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="354" cy="318" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="384" cy="280" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="384" cy="318" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="414" cy="280" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="414" cy="318" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="444" cy="280" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="444" cy="318" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="474" cy="280" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="474" cy="318" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="504" cy="280" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="504" cy="318" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="534" cy="280" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="534" cy="318" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="564" cy="280" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="564" cy="318" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="594" cy="280" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="594" cy="318" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="624" cy="280" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="624" cy="318" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="654" cy="280" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="654" cy="318" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="684" cy="280" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <text x="684" y="283.5" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">40</text>
+  <circle cx="684" cy="318" r="5.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <text x="684" y="321.5" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">39</text>
+
+  <!-- ULN2003 Stepper Motor Driver Board -->
+  <g filter="url(#shadow)">
+    <rect x="910" y="252" width="376" height="376" rx="12" fill="#15803d" stroke="#14532d" stroke-width="3"/>
+  </g>
+  <!-- Corner Mounting Holes -->
+  <circle cx="932" cy="274" r="9" fill="#f8fafc" stroke="#eab308" stroke-width="3"/>
+  <circle cx="1264" cy="274" r="9" fill="#f8fafc" stroke="#eab308" stroke-width="3"/>
+  <circle cx="932" cy="606" r="9" fill="#f8fafc" stroke="#eab308" stroke-width="3"/>
+  <circle cx="1264" cy="606" r="9" fill="#f8fafc" stroke="#eab308" stroke-width="3"/>
+
+  <!-- Motor wires exiting UP from white 5-pin socket -->
+  <rect x="1088" y="154" width="180" height="44" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="1178" y="174" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">28BYJ-48 Stepper Motor</text>
+  <text x="1178" y="190" text-anchor="middle" fill="#15803d" font-size="11" font-weight="700">✓ Already plugged in!</text>
+  <!-- 5 colored wires -->
+  <line x1="1142" y1="294" x2="1142" y2="198" stroke="#2563eb" stroke-width="4"/>
+  <line x1="1154" y1="294" x2="1154" y2="198" stroke="#ec4899" stroke-width="4"/>
+  <line x1="1166" y1="294" x2="1166" y2="198" stroke="#eab308" stroke-width="4"/>
+  <line x1="1178" y1="294" x2="1178" y2="198" stroke="#f97316" stroke-width="4"/>
+  <line x1="1190" y1="294" x2="1190" y2="198" stroke="#dc2626" stroke-width="4"/>
+
+  <!-- White 5-pin JST motor connector -->
+  <rect x="1126" y="286" width="80" height="128" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5"/>
+  <text x="1166" y="356" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">5-Pin</text>
+  <text x="1166" y="370" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">Motor</text>
+
+  <!-- 4 LEDs A B C D on right -->
+  <circle cx="1234" cy="314" r="11" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="1234" y="318" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">A</text>
+  <circle cx="1234" cy="350" r="11" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="1234" y="354" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">B</text>
+  <circle cx="1234" cy="386" r="11" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="1234" y="390" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">C</text>
+  <circle cx="1234" cy="422" r="11" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="1234" y="426" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">D</text>
+
+  <!-- Center ULN2003AN IC Chip -->
+  <rect x="1018" y="304" width="84" height="196" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="1060" y="407" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" transform="rotate(90 1060 407)">ULN2003AN</text>
+
+  <!-- Left IN1-IN4 header shroud -->
+  <rect x="958" y="316" width="28" height="156" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+  <!-- Placed slightly above each horizontal wire so wires never cover the labels -->
+  <text x="922" y="324" fill="#ffffff" font-size="13.5" font-weight="800">IN1</text>
+  <text x="922" y="364" fill="#ffffff" font-size="13.5" font-weight="800">IN2</text>
+  <text x="922" y="404" fill="#ffffff" font-size="13.5" font-weight="800">IN3</text>
+  <text x="922" y="444" fill="#ffffff" font-size="13.5" font-weight="800">IN4</text>
+
+  <!-- Unused IN5-IN7 solder pads -->
+  <text x="922" y="488" fill="#86efac" font-size="11">IN5</text>
+  <circle cx="972" cy="484" r="4.5" fill="#cbd5e1"/>
+  <text x="922" y="508" fill="#86efac" font-size="11">IN6</text>
+  <circle cx="972" cy="504" r="4.5" fill="#cbd5e1"/>
+  <text x="922" y="528" fill="#86efac" font-size="11">IN7</text>
+  <circle cx="972" cy="524" r="4.5" fill="#cbd5e1"/>
+  <text x="958" y="508" fill="#86efac" font-size="10" font-style="italic">(skip)</text>
+
+  <!-- Yellow capacitor above power pins -->
+  <ellipse cx="1024" cy="530" rx="18" ry="10" fill="#eab308" stroke="#a16207" stroke-width="2"/>
+  <text x="1016.0" y="553" text-anchor="middle" fill="#fef08a" font-size="11.5" font-weight="800">5--12V</text>
+
+  <!-- Bottom power pins (- and +) -->
+  <rect x="978" y="560" width="76" height="32" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+  <!-- Placed slightly outside the vertical wires so wires never cover - or + -->
+  <text x="976" y="610" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="900">−</text>
+  <text x="1056" y="610" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="900">+</text>
+
+  <!-- Black 2-pin jumper cap to the right of + -->
+  <rect x="1072" y="560" width="44" height="32" rx="4" fill="#0f172a" stroke="#fef08a" stroke-width="2.5"/>
+  <text x="1094" y="580" text-anchor="middle" fill="#fef08a" font-size="10" font-weight="700">CAP</text>
+
+  <!-- Callout pointing to jumper cap -->
+  <line x1="1094" y1="594" x2="1130" y2="660" stroke="#b45309" stroke-width="2.5"/>
+  <rect x="1086" y="656" width="212" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="1192" y="675" text-anchor="middle" fill="#92400e" font-size="12" font-weight="800">Leave black jumper cap ON!</text>
+  <text x="1192" y="691" text-anchor="middle" fill="#92400e" font-size="11">(already installed in your photo)</text>
+
+  <!-- 4 tiny resistors on bottom-right -->
+  <rect x="1130" y="558" width="12" height="36" rx="3" fill="#d6d3d1" stroke="#78716c" stroke-width="1.5"/>
+  <rect x="1154" y="558" width="12" height="36" rx="3" fill="#d6d3d1" stroke="#78716c" stroke-width="1.5"/>
+  <rect x="1178" y="558" width="12" height="36" rx="3" fill="#d6d3d1" stroke="#78716c" stroke-width="1.5"/>
+  <rect x="1202" y="558" width="12" height="36" rx="3" fill="#d6d3d1" stroke="#78716c" stroke-width="1.5"/>
+
+  <path d="M 264.0 318.0 L 256.5 318.0 Q 249.0 318.0 249.0 310.5 L 249.0 119.0 Q 249.0 108.0 260.0 108.0 L 855.0 108.0 Q 866.0 108.0 866.0 119.0 L 866.0 323.0 Q 866.0 334.0 877.0 334.0 L 972.0 334.0" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 264.0 318.0 L 256.5 318.0 Q 249.0 318.0 249.0 310.5 L 249.0 119.0 Q 249.0 108.0 260.0 108.0 L 855.0 108.0 Q 866.0 108.0 866.0 119.0 L 866.0 323.0 Q 866.0 334.0 877.0 334.0 L 972.0 334.0" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 294.0 318.0 L 286.5 318.0 Q 279.0 318.0 279.0 310.5 L 279.0 149.0 Q 279.0 138.0 290.0 138.0 L 831.0 138.0 Q 842.0 138.0 842.0 149.0 L 842.0 363.0 Q 842.0 374.0 853.0 374.0 L 972.0 374.0" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 294.0 318.0 L 286.5 318.0 Q 279.0 318.0 279.0 310.5 L 279.0 149.0 Q 279.0 138.0 290.0 138.0 L 831.0 138.0 Q 842.0 138.0 842.0 149.0 L 842.0 363.0 Q 842.0 374.0 853.0 374.0 L 972.0 374.0" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 324.0 318.0 L 316.0 318.0 Q 308.0 318.0 308.0 310.0 L 308.0 179.0 Q 308.0 168.0 319.0 168.0 L 807.0 168.0 Q 818.0 168.0 818.0 179.0 L 818.0 403.0 Q 818.0 414.0 829.0 414.0 L 972.0 414.0" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 324.0 318.0 L 316.0 318.0 Q 308.0 318.0 308.0 310.0 L 308.0 179.0 Q 308.0 168.0 319.0 168.0 L 807.0 168.0 Q 818.0 168.0 818.0 179.0 L 818.0 403.0 Q 818.0 414.0 829.0 414.0 L 972.0 414.0" fill="none" stroke="#9333ea" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 324.0 280.0 L 324.0 209.0 Q 324.0 198.0 335.0 198.0 L 783.0 198.0 Q 794.0 198.0 794.0 209.0 L 794.0 443.0 Q 794.0 454.0 805.0 454.0 L 972.0 454.0" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 324.0 280.0 L 324.0 209.0 Q 324.0 198.0 335.0 198.0 L 783.0 198.0 Q 794.0 198.0 794.0 209.0 L 794.0 443.0 Q 794.0 454.0 805.0 454.0 L 972.0 454.0" fill="none" stroke="#ea580c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 174.0 280.0 L 174.0 241.0 Q 174.0 230.0 163.0 230.0 L 55.0 230.0 Q 44.0 230.0 44.0 241.0 L 44.0 683.0 Q 44.0 694.0 55.0 694.0 L 983.0 694.0 Q 994.0 694.0 994.0 683.0 L 994.0 576.0" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 174.0 280.0 L 174.0 241.0 Q 174.0 230.0 163.0 230.0 L 55.0 230.0 Q 44.0 230.0 44.0 241.0 L 44.0 683.0 Q 44.0 694.0 55.0 694.0 L 983.0 694.0 Q 994.0 694.0 994.0 683.0 L 994.0 576.0" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 114.0 280.0 L 114.0 221.0 Q 114.0 210.0 103.0 210.0 L 33.0 210.0 Q 22.0 210.0 22.0 221.0 L 22.0 719.0 Q 22.0 730.0 33.0 730.0 L 1027.0 730.0 Q 1038.0 730.0 1038.0 719.0 L 1038.0 576.0" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 114.0 280.0 L 114.0 221.0 Q 114.0 210.0 103.0 210.0 L 33.0 210.0 Q 22.0 210.0 22.0 221.0 L 22.0 719.0 Q 22.0 730.0 33.0 730.0 L 1027.0 730.0 Q 1038.0 730.0 1038.0 719.0 L 1038.0 576.0" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="264" cy="318" r="11.5" fill="#2563eb" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="264" y="322" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">11</text>
+  <circle cx="972" cy="334" r="9.5" fill="#2563eb" stroke="#ffffff" stroke-width="2.5"/>
+  <rect x="472.8" y="96" width="204.4" height="24" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="575" y="112" text-anchor="middle" fill="#2563eb" font-size="12.5" font-weight="800">Pin 11 (GPIO 17)  →  IN1</text>
+  <circle cx="294" cy="318" r="11.5" fill="#16a34a" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="294" y="322" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">13</text>
+  <circle cx="972" cy="374" r="9.5" fill="#16a34a" stroke="#ffffff" stroke-width="2.5"/>
+  <rect x="472.8" y="126" width="204.4" height="24" rx="12" fill="#ffffff" stroke="#16a34a" stroke-width="2.2"/>
+  <text x="575" y="142" text-anchor="middle" fill="#16a34a" font-size="12.5" font-weight="800">Pin 13 (GPIO 27)  →  IN2</text>
+  <circle cx="324" cy="318" r="11.5" fill="#9333ea" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="324" y="322" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">15</text>
+  <circle cx="972" cy="414" r="9.5" fill="#9333ea" stroke="#ffffff" stroke-width="2.5"/>
+  <rect x="472.8" y="156" width="204.4" height="24" rx="12" fill="#ffffff" stroke="#9333ea" stroke-width="2.2"/>
+  <text x="575" y="172" text-anchor="middle" fill="#9333ea" font-size="12.5" font-weight="800">Pin 15 (GPIO 22)  →  IN3</text>
+  <circle cx="324" cy="280" r="11.5" fill="#ea580c" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="324" y="284" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">16</text>
+  <circle cx="972" cy="454" r="9.5" fill="#ea580c" stroke="#ffffff" stroke-width="2.5"/>
+  <rect x="472.8" y="186" width="204.4" height="24" rx="12" fill="#ffffff" stroke="#ea580c" stroke-width="2.2"/>
+  <text x="575" y="202" text-anchor="middle" fill="#ea580c" font-size="12.5" font-weight="800">Pin 16 (GPIO 23)  →  IN4</text>
+  <circle cx="174" cy="280" r="11.5" fill="#1e293b" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="174" y="284" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">6</text>
+  <circle cx="994" cy="576" r="9.5" fill="#1e293b" stroke="#ffffff" stroke-width="2.5"/>
+  <rect x="369.8" y="682" width="280.4" height="24" rx="12" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="510" y="698" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="800">Pin 6 (GND)  →  - (left power pin)</text>
+  <circle cx="114" cy="280" r="11.5" fill="#dc2626" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="114" y="284" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">2</text>
+  <circle cx="1038" cy="576" r="9.5" fill="#dc2626" stroke="#ffffff" stroke-width="2.5"/>
+  <rect x="369.8" y="718" width="280.4" height="24" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="510" y="734" text-anchor="middle" fill="#dc2626" font-size="12.5" font-weight="800">Pin 2 (5V)  →  + (right power pin)</text>
+</svg>
+
+  </div>
+</body>
+</html>
