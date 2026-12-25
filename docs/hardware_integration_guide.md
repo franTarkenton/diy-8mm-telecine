@@ -16,7 +16,11 @@ Once you finish building the 73-step Zero-Technic-Plate LEGO frame from [docs/te
 
 The black `4×4` sliding LEGO pedestal on the East Outrigger Deck (`cols 28–39`) replaces a mini tripod—it glides smoothly East–West between the two dark-gray `1×12` Technic track rails so you can frame your 8mm film cleanly.
 
-![HQ Camera & 16mm Lens Mounted on Sliding LEGO Pedestal](images/telecine_camera_mounted.jpg)
+![Option A — 90° Sideways Arducam IMX477 LEGO U-Cradle Mount](images/camera_cradle_diagram.svg)
+
+> **Full-screen browser view:** Open [docs/camera_cradle_diagram.html](camera_cradle_diagram.html) for the end-on cross-section and side profile of the **90° sideways U-cradle** *(recommended for the Arducam `B0D3WYQF2Q` so the protruding black tripod mount and bottom-exit ribbon cable float 100% free in open air while aligning the `4056 px` sensor axis with the `4.5 mm` Standard 8mm frame width)*.
+
+*(Legacy upright concept reference: [images/telecine_camera_mounted.jpg](images/telecine_camera_mounted.jpg))*
 
 ### Assembly Steps
 1. **Screw the optical stack together (finger-tight):**
@@ -24,12 +28,14 @@ The black `4×4` sliding LEGO pedestal on the East Outrigger Deck (`cols 28–39
 2. **Connect the Pi 5 camera ribbon cable** (`CBL-CAM-MINI-200`, 22-pin to 15-pin):
    * **Camera end (15-pin):** Lift the black latch, slide the ribbon in with **metal contacts facing the green PCB**, and press the latch down.
    * **Pi 5 end (22-pin):** Lift the latch on **`CAM/DISP 0`**, slide the narrow end in with **metal contacts facing the Ethernet/USB ports**, and press the latch down.
-3. **Height & tunnel adjustment for the 16mm lens:**
-   * **The 73-step CAD pedestal (`y = -72`, 2 bricks + 2 plates) is already pre-calibrated** so the HQ Camera's `~19 mm` aluminum tripod base places the lens barrel dead-center inside the square opening of the black LEGO light tunnel *(if you built the older taller pedestal shown above, simply remove 1–2 black brick layers down to 2 bricks + 2 plates)*.
+3. **Build the self-centering 2-stud U-cradle & shorten the tunnel for the 16mm lens:**
+   * On top of the black `4×4` sliding pedestal base (2 layers of `2×4` bricks between the gray `1×12` rails on rows `13–16`), snap **two black `1×4` bricks** along the outer North (`row 13`) and South (`row 16`) edges—leaving the **center `2` studs (`16 mm`) completely open** as a self-centering V-trough!
+   * *(Height fine-tune: `3` bricks total on the cheek walls centers the `Ø 39 mm` 16mm lens barrel right on the `48.8 mm` optical axis; cap each cheek with a single `1×4` plate or tile if cradling the slightly narrower `Ø 30 mm` extension rings.)*
    * Because the 16mm lens focuses closer (`~25–30 mm` working distance) than a 35mm lens, **leave off 2 of the 3 black light-tunnel sections** (keep just Section 1 closest to the film gate) and slide the camera pedestal closer along the East rails.
-4. **Secure the camera to the sliding pedestal:**
-   * Set the camera's flat silver aluminum tripod block squarely on top of the black `4×4` LEGO pedestal.
-   * Secure it with **2 small black zip-ties wrapped ONLY around the black sliding pedestal** (do *not* wrap over the outer dark-gray `1×12` track rails!)—or use a thin strip of double-sided mounting tape under the aluminum block—so the pedestal slides freely East–West during focus calibration.
+4. **Seat the camera 90° sideways & strap the barrel down:**
+   * Rotate the Arducam **90° sideways** so its protruding black tripod block and bottom-exit ribbon cable float **100% free in open air** out to the side toward your Pi 5 (zero ribbon pinch, and aligns the `4056 px` sensor axis with the `4.5 mm` Standard 8mm frame width!), with the **two silver lens locking thumbscrews pointing UP** so you can still turn them easily.
+   * Rest the round metal **lens / extension-ring barrel** inside the 2-stud open trough, letting the green PCB hang completely clear behind the East end of the sled.
+   * Loop **1–2 zip-ties (or a snug rubber band)** over the barrel and under the **inner `4`-stud sliding sled ONLY** (never over the outer dark-gray `1×12` track rails!) so the entire sled still glides smoothly East–West during focus calibration.
 
 ---
 
@@ -48,6 +54,10 @@ The black `4×4` sliding LEGO pedestal on the East Outrigger Deck (`cols 28–39
 ---
 
 ## 3. Installing the Ulanzi VL49 LED & Recycled Milk-Jug Diffuser
+
+![Ulanzi VL49 LED and Milk-Jug Diffuser Mounting Diagram](images/led_diffuser_diagram.svg)
+
+> **Full-screen browser view:** Open [docs/led_diffuser_diagram.html](led_diffuser_diagram.html) for the side profile, exact `32 mm` / `24 mm` stud gaps, and zero-tape LEGO brick-pinch diffuser detail.
 
 ![Ulanzi VL49 LED and Recycled Milk-Jug Diffuser](images/telecine_led_diffuser_mounted.jpg)
 

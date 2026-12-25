@@ -6,7 +6,7 @@ A solderless, frame-by-frame Standard 8mm (Regular 8) film scanner built with co
 
 ## Documentation & Build Guides
 - **[Getting Started Walkthrough](docs/getting_started.md)** — End-to-end guide from unboxing the Pi 5 to bench-testing camera & motor, calibrating focus, and scanning your first reel.
-- **[Non-LEGO Hardware Integration Guide](docs/hardware_integration_guide.md)** — Illustrated guide for mounting the HQ Camera + 16mm lens, 28BYJ-48 stepper + 5mm coupler, Ulanzi VL49 + milk-jug diffuser, `40T` reel hubs + `24T → 8T` Supply brake, and 3-Roller Omega-Wrap (`G1 → M → G2`) capstan threading.
+- **[Non-LEGO Hardware Integration Guide](docs/hardware_integration_guide.md)** · **[90° Camera U-Cradle Diagram](docs/camera_cradle_diagram.html)** · **[LED & Diffuser Diagram](docs/led_diffuser_diagram.html)** — Illustrated guides for mounting the Arducam HQ Camera + 16mm lens (90° sideways self-centering LEGO U-cradle), 28BYJ-48 stepper + 5mm coupler, Ulanzi VL49 + milk-jug diffuser, `40T` reel hubs + `24T → 8T` Supply brake, and 3-Roller Omega-Wrap (`G1 → M → G2`) capstan threading.
 - **[Project Specification](PROJECT_SPEC.md)** — Optical architecture, hardware BOM, and software goals.
 - **[Shopping List (Canada / AliExpress)](docs/shopping_list.md)** — Full parts list with verified CanaKit / Canadian distributor / Amazon.ca / AliExpress links, subtotals, and CAD estimates.
 - **[73-Page Printable LEGO Instruction Booklet (PDF)](docs/telecine_lego_booklet.pdf)** — Step-by-step LPub3D build manual (`<= 4` pieces/step, `32×32` baseplate + outriggers, Zero-Technic-Plate 3-Rail Full-Box Cage enclosing all 3 rollers `G1`, `M`, and `G2` top & bottom + `40T` turntable hubs).

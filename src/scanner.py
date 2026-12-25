@@ -20,6 +20,17 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional, Protocol
 
+# Allow `uv run python src/scanner.py` on Raspberry Pi OS to seamlessly discover
+# apt-provided native bindings (picamera2, libcamera, lgpio) without requiring
+# a manual `uv venv --system-site-packages` setup step.
+_RPI_DIST_PACKAGES = "/usr/lib/python3/dist-packages"
+if (
+    sys.platform.startswith("linux")
+    and Path(_RPI_DIST_PACKAGES).is_dir()
+    and _RPI_DIST_PACKAGES not in sys.path
+):
+    sys.path.append(_RPI_DIST_PACKAGES)
+
 try:
     import cv2
     import numpy as np
@@ -86,9 +97,10 @@ class ScannerConfig:
     max_frames: int = 0  # 0 = run until end-of-reel or Ctrl+C
 
     # Locked manual camera settings (5600K high-CRI LED backlight)
-    exposure_us: int = 12000
+    exposure_us: int = 40000
     analogue_gain: float = 1.0
     wb_gains: tuple[float, float] = (1.8, 1.5)
+    auto_exposure: bool = False
     save_preview_jpg: bool = False
 
     # Modes
@@ -190,14 +202,14 @@ class SprocketDetector:
         self.config = config
         self._morph_kernel = np.ones((3, 3), dtype=np.uint8)
 
-    def detect(self, frame_rgb: "np.ndarray") -> SprocketDetection:
+    def detect(self, frame_bgr: "np.ndarray") -> SprocketDetection:
         x, y, w, h = self.config.roi
-        roi_img = frame_rgb[y : y + h, x : x + w]
+        roi_img = frame_bgr[y : y + h, x : x + w]
         if roi_img.size == 0:
             return SprocketDetection(found=False)
 
         if roi_img.ndim == 3:
-            gray = cv2.cvtColor(roi_img, cv2.COLOR_RGB2GRAY)
+            gray = cv2.cvtColor(roi_img, cv2.COLOR_BGR2GRAY)
         else:
             gray = roi_img
 
@@ -249,10 +261,17 @@ class SprocketDetector:
         return best if best is not None else SprocketDetection(found=False)
 
     def draw_overlay(
-        self, frame_rgb: "np.ndarray", detection: SprocketDetection
+        self,
+        frame_bgr: "np.ndarray",
+        detection: SprocketDetection,
+        status_text: str = "",
     ) -> "np.ndarray":
-        """Render ROI, target alignment line, and sprocket detection overlay."""
-        vis = cv2.cvtColor(frame_rgb, cv2.COLOR_RGB2BGR)
+        """Render ROI, target alignment line, and sprocket detection overlay.
+
+        Note: picamera2's ``RGB888`` format stores pixels in OpenCV's native BGR
+        channel order, so no RGB->BGR swap is needed here.
+        """
+        vis = frame_bgr.copy()
         rx, ry, rw, rh = self.config.roi
 
         # ROI boundary
@@ -290,6 +309,16 @@ class SprocketDetector:
             (0, 255, 0) if detection.found else (0, 165, 255),
             2,
         )
+        if status_text:
+            cv2.putText(
+                vis,
+                status_text,
+                (10, vis.shape[0] - 14),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.55,
+                (255, 255, 255),
+                2,
+            )
         return vis
 
 
@@ -299,6 +328,7 @@ class CameraDriver(Protocol):
     def start(self) -> None: ...
     def stop(self) -> None: ...
     def get_preview_frame(self) -> "np.ndarray": ...
+    def get_status_text(self) -> str: ...
     def capture_dng(self, dng_path: Path, jpg_path: Optional[Path] = None) -> None: ...
 
 
@@ -325,27 +355,46 @@ class TelecineCamera:
         self._picam2.configure(still_config)
         self._picam2.start()
 
-        # Lock manual exposure, analogue gain, and white balance to prevent flicker
-        self._picam2.set_controls(
-            {
-                "AeEnable": False,
-                "AwbEnable": False,
-                "ExposureTime": self.config.exposure_us,
-                "AnalogueGain": self.config.analogue_gain,
-                "ColourGains": self.config.wb_gains,
-            }
-        )
-        # Allow sensor controls to settle for a few frames
-        time.sleep(0.5)
-        LOGGER.info(
-            "HQ Camera started (exposure=%dus, gain=%.2f, wb=%s)",
-            self.config.exposure_us,
-            self.config.analogue_gain,
-            self.config.wb_gains,
-        )
+        if self.config.auto_exposure:
+            # Auto exposure & white balance (useful in --calibrate to meter your light)
+            self._picam2.set_controls({"AeEnable": True, "AwbEnable": True})
+            time.sleep(0.5)
+            LOGGER.info("HQ Camera started (auto-exposure & auto-WB enabled)")
+        else:
+            # Lock manual exposure, analogue gain, and white balance to prevent flicker
+            max_frame_us = max(100000, self.config.exposure_us + 20000)
+            self._picam2.set_controls(
+                {
+                    "AeEnable": False,
+                    "AwbEnable": False,
+                    "FrameDurationLimits": (100, max_frame_us),
+                    "ExposureTime": self.config.exposure_us,
+                    "AnalogueGain": self.config.analogue_gain,
+                    "ColourGains": self.config.wb_gains,
+                }
+            )
+            # Allow sensor controls to settle for a few frames
+            time.sleep(0.5)
+            LOGGER.info(
+                "HQ Camera started (exposure=%dus, gain=%.2f, wb=%s)",
+                self.config.exposure_us,
+                self.config.analogue_gain,
+                self.config.wb_gains,
+            )
 
     def get_preview_frame(self) -> "np.ndarray":
         return self._picam2.capture_array("lores")
+
+    def get_status_text(self) -> str:
+        try:
+            md = self._picam2.capture_metadata()
+            exp = int(md.get("ExposureTime", self.config.exposure_us))
+            gain = float(md.get("AnalogueGain", self.config.analogue_gain))
+            cg = md.get("ColourGains", self.config.wb_gains)
+            mode = "AUTO" if self.config.auto_exposure else "LOCK"
+            return f"{mode} exp={exp}us gain={gain:.2f} wb=({cg[0]:.2f},{cg[1]:.2f})"
+        except Exception:
+            return ""
 
     def capture_dng(self, dng_path: Path, jpg_path: Optional[Path] = None) -> None:
         request = self._picam2.capture_request()
@@ -393,6 +442,9 @@ class MockCamera:
         cv2.rectangle(frame, (x1, y1), (x2, y2), (255, 255, 255), -1)
         return frame
 
+    def get_status_text(self) -> str:
+        return f"MOCK exp={self.config.exposure_us}us gain={self.config.analogue_gain:.2f}"
+
     def capture_dng(self, dng_path: Path, jpg_path: Optional[Path] = None) -> None:
         dng_path.write_text(
             f"MOCK_DNG step={self._stepper.position_steps}\n", encoding="utf-8"
@@ -433,7 +485,9 @@ class TelecineScanner:
                 frame = self.camera.get_preview_frame()
                 det = self.detector.detect(frame)
                 if self.config.show_debug_window:
-                    vis = self.detector.draw_overlay(frame, det)
+                    vis = self.detector.draw_overlay(
+                        frame, det, status_text=self.camera.get_status_text()
+                    )
                     cv2.imshow("8mm Telecine Calibration", vis)
                     if (cv2.waitKey(30) & 0xFF) == ord("q"):
                         break
@@ -461,7 +515,9 @@ class TelecineScanner:
             det = self.detector.detect(frame)
 
             if self.config.show_debug_window:
-                vis = self.detector.draw_overlay(frame, det)
+                vis = self.detector.draw_overlay(
+                    frame, det, status_text=self.camera.get_status_text()
+                )
                 cv2.imshow("8mm Telecine Live", vis)
                 if (cv2.waitKey(1) & 0xFF) == ord("q"):
                     self.request_stop()
@@ -625,8 +681,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Stop after N frames (0 = scan until end of reel).",
     )
     parser.add_argument(
-        "--exposure-us", type=int, default=12000,
-        help="Locked manual shutter exposure in microseconds (default: 12000).",
+        "--exposure-us", type=int, default=40000,
+        help="Locked manual shutter exposure in microseconds (default: 40000).",
     )
     parser.add_argument(
         "--gain", type=float, default=1.0,
@@ -635,6 +691,10 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--wb-gains", default="1.8,1.5",
         help="Locked manual ColourGains as R,B for 5600K LED (default: 1.8,1.5).",
+    )
+    parser.add_argument(
+        "--auto-exposure", action="store_true",
+        help="Let the camera auto-meter exposure & white balance (great in --calibrate to read target values).",
     )
     parser.add_argument(
         "--save-jpg", action="store_true",
@@ -689,6 +749,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         exposure_us=args.exposure_us,
         analogue_gain=args.gain,
         wb_gains=(wb_gains[0], wb_gains[1]),
+        auto_exposure=args.auto_exposure,
         save_preview_jpg=args.save_jpg,
         calibrate_only=args.calibrate,
         show_debug_window=args.show_debug,

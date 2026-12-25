@@ -38,10 +38,10 @@ Always test the camera and motor loose on your desk before putting them into LEG
    ```bash
    sudo nano /boot/firmware/config.txt
    ```
-   Under `[all]` at the bottom, make sure you have:
+   Under `[all]` at the bottom, make sure you have (include `,cam0` when plugged into `CAM/DISP 0` on Pi 5, or omit `,cam0` if using `CAM/DISP 1`):
    ```ini
    camera_auto_detect=0
-   dtoverlay=imx477
+   dtoverlay=imx477,cam0
    ```
    Save (`Ctrl+O`, `Enter`, `Ctrl+X`) and reboot (`sudo reboot`).
 6. **Verify live video:**
@@ -78,14 +78,14 @@ source ~/.local/bin/env
 git clone https://github.com/franTarkenton/diy-8mm-telecine.git
 cd diy-8mm-telecine
 
-# Install system camera + OpenCV packages (uses Raspberry Pi's prebuilt binaries)
+# Install system camera + GPIO bindings (picamera2/libcamera/lgpio come via apt)
 sudo apt update
 sudo apt install -y python3-picamera2 python3-opencv python3-gpiozero python3-lgpio
 ```
 
-Verify the script starts cleanly in dry-run mode:
+Verify the script starts cleanly in dry-run mode (`uv run` automatically creates `.venv` and syncs dependencies):
 ```bash
-python3 src/scanner.py --dry-run --max-frames 5
+uv run python src/scanner.py --dry-run --max-frames 5
 ```
 
 ---
@@ -102,7 +102,7 @@ python3 src/scanner.py --dry-run --max-frames 5
 Launch calibration mode with a live preview window:
 
 ```bash
-python3 src/scanner.py --calibrate --show-debug
+uv run python src/scanner.py --calibrate --show-debug
 ```
 
 1. **Framing:** Slide the camera sled East/West on its LEGO track rails until **one full Standard 8mm frame + its adjacent sprocket hole** fills ~80–85% of the view.
@@ -118,7 +118,7 @@ python3 src/scanner.py --calibrate --show-debug
 Start a capture run:
 
 ```bash
-python3 src/scanner.py --output-dir ./captures/reel_01
+uv run python src/scanner.py --output-dir ./captures/reel_01
 ```
 
 * `scanner.py` steps the film forward frame-by-frame, centers the sprocket hole, waits `0.35 s` for zero vibration, releases motor coils, captures a full-res 12-bit RAW `.dng` frame, and loops automatically until the end of the reel (or `Ctrl+C`).

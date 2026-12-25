@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 740" width="1360" height="740" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1360" height="740" fill="#f8fafc"/>
+
+  <!-- Top Title Banner -->
+  <rect x="0" y="0" width="1360" height="76" fill="#0f172a"/>
+  <text x="36" y="34" fill="#ffffff" font-size="22" font-weight="800">Option A: 90° Sideways Arducam Mount — Self-Centering LEGO U-Cradle</text>
+  <text x="36" y="58" fill="#cbd5e1" font-size="14">Cradles the round lens/extension barrel in a 2-stud trough · Tripod block &amp; ribbon float 100% free in open air · Aligns 4056px sensor to 4.5mm 8mm frame</text>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 1 (LEFT): END-ON VIEW (LOOKING WEST DOWN THE OPTICAL AXIS)      -->
+  <!-- ===================================================================== -->
+  <rect x="28" y="98" width="636" height="614" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="28" y="98" width="636" height="44" rx="14" fill="#eff6ff"/>
+  <rect x="28" y="128" width="636" height="14" fill="#eff6ff"/>
+  <text x="50" y="126" fill="#1e3a8a" font-size="16" font-weight="800">1. End-On View (Looking West Toward Film Gate)</text>
+
+  <!-- Desk / Baseplate line -->
+  <line x1="62" y1="628" x2="626" y2="628" stroke="#94a3b8" stroke-width="3"/>
+  <text x="72" y="648" fill="#64748b" font-size="12" font-weight="600">East Outrigger Deck (2×12 plates, rows 12–17)</text>
+
+  <!-- East Outrigger Plate (6 studs wide = 360px at 60px/stud, centered at x=344 -> x=164..524) -->
+  <rect x="164" y="608" width="360" height="20" rx="2" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Outer Gray 1x12 Track Rails (Row 12 left: x=164..224, Row 17 right: x=464..524, height=60px = 1 brick) -->
+  <rect x="164" y="548" width="60" height="60" rx="3" fill="#64748b" stroke="#334155" stroke-width="2.5"/>
+  <circle cx="194" cy="578" r="14" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+  <text x="194" y="668" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="700">Row 12 Rail</text>
+  <text x="194" y="683" text-anchor="middle" fill="#64748b" font-size="10.5">(fixed 1×12)</text>
+
+  <rect x="464" y="548" width="60" height="60" rx="3" fill="#64748b" stroke="#334155" stroke-width="2.5"/>
+  <circle cx="494" cy="578" r="14" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+  <text x="494" y="668" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="700">Row 17 Rail</text>
+  <text x="494" y="683" text-anchor="middle" fill="#64748b" font-size="10.5">(fixed 1×12)</text>
+
+  <!-- Sliding Sled Base (Rows 13–16 = 4 studs wide = x=228..460, 2 bricks tall = 120px: y=488..608) -->
+  <!-- Layer 1 brick -->
+  <rect x="228" y="548" width="232" height="60" rx="2" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="344" y="582" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">Sliding Sled Base — Layer 1 (2×4 black)</text>
+  <!-- Layer 2 brick -->
+  <rect x="228" y="488" width="232" height="60" rx="2" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="344" y="522" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">Sliding Sled Base — Layer 2 (2×4 black)</text>
+
+  <!-- Layer 3 U-Cradle Cheek Walls (Row 13 left: x=228..286, Row 16 right: x=402..460, height=60px -> y=428..488) -->
+  <rect x="228" y="428" width="58" height="60" rx="2" fill="#0f172a" stroke="#334155" stroke-width="2.5"/>
+  <rect x="402" y="428" width="58" height="60" rx="2" fill="#0f172a" stroke="#334155" stroke-width="2.5"/>
+  <!-- Optional thin 1x4 smooth tile/plate cap on cheeks (height=14px -> y=414..428) -->
+  <rect x="228" y="414" width="58" height="14" rx="2" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+  <rect x="402" y="414" width="58" height="14" rx="2" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+  <text x="257" y="462" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">1×4</text>
+  <text x="431" y="462" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">1×4</text>
+
+  <!-- 2-stud open trough dimension callout -->
+  <line x1="288" y1="472" x2="400" y2="472" stroke="#2563eb" stroke-width="2" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+  <text x="344" y="464" text-anchor="middle" fill="#1d4ed8" font-size="11.5" font-weight="800">2-stud gap (16 mm)</text>
+  <text x="344" y="483" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="600">Self-centering V-trough!</text>
+
+  <!-- Zip-tie / Rubber band loop wrapping ONLY around the inner sled & over the lens barrel -->
+  <path d="M 226 612 L 226 412 Q 226 250 344 250 Q 462 250 462 412 L 462 612 Z" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="10,6"/>
+
+  <!-- Green Arducam PCB (rotated 90° sideways! Centered on optical axis (344, 344), size 150x150px behind barrel) -->
+  <rect x="269" y="269" width="150" height="150" rx="8" fill="#15803d" stroke="#14532d" stroke-width="3" opacity="0.92"/>
+  <!-- 4 gold mounting holes on Arducam PCB -->
+  <circle cx="285" cy="285" r="5" fill="#f8fafc" stroke="#eab308" stroke-width="2"/>
+  <circle cx="403" cy="285" r="5" fill="#f8fafc" stroke="#eab308" stroke-width="2"/>
+  <circle cx="285" cy="403" r="5" fill="#f8fafc" stroke="#eab308" stroke-width="2"/>
+  <circle cx="403" cy="403" r="5" fill="#f8fafc" stroke="#eab308" stroke-width="2"/>
+
+  <!-- Brown Ribbon Cable exiting HORIZONTALLY out the RIGHT side straight toward the Pi 5! -->
+  <path d="M 419 322 L 626 322 L 626 366 L 419 366 Z" fill="#b45309" stroke="#78350f" stroke-width="2.5" opacity="0.95"/>
+  <line x1="425" y1="334" x2="620" y2="334" stroke="#d97706" stroke-width="1.5"/>
+  <line x1="425" y1="344" x2="620" y2="344" stroke="#d97706" stroke-width="1.5"/>
+  <line x1="425" y1="354" x2="620" y2="354" stroke="#d97706" stroke-width="1.5"/>
+  <text x="548" y="349" text-anchor="middle" fill="#fef3c7" font-size="11.5" font-weight="800">Ribbon → Pi 5</text>
+
+  <!-- Black Arducam Tripod Mount Block (rotated 90° sideways -> sticking cleanly out the RIGHT side in open air!) -->
+  <rect x="415" y="318" width="52" height="52" rx="5" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+  <circle cx="445" cy="344" r="12" fill="#ca8a04" stroke="#854d0e" stroke-width="2"/>
+  <circle cx="445" cy="344" r="5" fill="#0f172a"/>
+
+  <!-- Round C-Mount Extension Rings / 16mm Lens Barrel sitting in the 2-stud trough! -->
+  <!-- Radius ~92px so it rests right on the two cheek corners (286,414) and (402,414)! -->
+  <!-- Distance from (344,344) to (286,414) = sqrt(58^2 + 70^2) = 90.9px -> PERFECT TANGENT REST! -->
+  <circle cx="344" cy="344" r="91" fill="#1e293b" stroke="#0f172a" stroke-width="3.5"/>
+  <circle cx="344" cy="344" r="72" fill="#334155" stroke="#475569" stroke-width="2"/>
+  <circle cx="344" cy="344" r="46" fill="#0f172a" stroke="#0ea5e9" stroke-width="3"/>
+  <circle cx="344" cy="344" r="24" fill="#1e3a8a" opacity="0.7"/>
+  <!-- Crosshair on Optical Center -->
+  <line x1="322" y1="344" x2="366" y2="344" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="344" y1="322" x2="344" y2="366" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Two locking thumbscrews pointing UP-LEFT (easy to reach, away from LEGO trough!) -->
+  <rect x="275" y="252" width="16" height="28" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="2" transform="rotate(-35 283 266)"/>
+  <rect x="386" y="248" width="16" height="28" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="2" transform="rotate(30 394 262)"/>
+
+  <!-- Callouts on Panel 1 -->
+  <!-- Optical axis label -->
+  <line x1="128" y1="344" x2="246" y2="344" stroke="#0284c7" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="52" y="338" fill="#0369a1" font-size="12" font-weight="800">Optical Axis</text>
+  <text x="52" y="354" fill="#0369a1" font-size="11">(48.8 mm high)</text>
+
+  <!-- Thumbscrews label -->
+  <text x="344" y="172" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Keep locking thumbscrews pointing UP</text>
+  <text x="344" y="188" text-anchor="middle" fill="#475569" font-size="11.5">(easy to turn &amp; never hit the LEGO walls)</text>
+
+  <!-- Zip-tie callout -->
+  <rect x="52" y="210" width="174" height="54" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="139" y="230" text-anchor="middle" fill="#92400e" font-size="12" font-weight="800">Zip-tie / Rubber band</text>
+  <text x="139" y="246" text-anchor="middle" fill="#92400e" font-size="10.5">Wraps INNER sled ONLY</text>
+  <text x="139" y="259" text-anchor="middle" fill="#92400e" font-size="10.5">(never over outer rails!)</text>
+  <line x1="226" y1="242" x2="262" y2="270" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <!-- Tripod block + Ribbon callout -->
+  <rect x="466" y="210" width="182" height="68" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="557" y="230" text-anchor="middle" fill="#166534" font-size="12" font-weight="800">Tripod Block &amp; Ribbon</text>
+  <text x="557" y="246" text-anchor="middle" fill="#166534" font-size="11">Rotated 90° sideways →</text>
+  <text x="557" y="261" text-anchor="middle" fill="#166534" font-size="11">100% open air, zero pinch!</text>
+  <line x1="518" y1="278" x2="462" y2="318" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 2 (RIGHT): SIDE VIEW (LOOKING NORTH ACROSS THE FLATBED)         -->
+  <!-- ===================================================================== -->
+  <rect x="692" y="98" width="640" height="614" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="692" y="98" width="640" height="44" rx="14" fill="#eff6ff"/>
+  <rect x="692" y="128" width="640" height="14" fill="#eff6ff"/>
+  <text x="714" y="126" fill="#1e3a8a" font-size="16" font-weight="800">2. Side View (Looking North — Film Gate on Left, Pi 5 on Right)</text>
+
+  <!-- Baseplate / Deck line -->
+  <line x1="718" y1="628" x2="1306" y2="628" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="730" y="608" width="560" height="20" rx="2" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+  <text x="1010" y="650" text-anchor="middle" fill="#64748b" font-size="12" font-weight="600">32×32 Baseplate + East Outrigger Track Deck</text>
+
+  <!-- Film Gate + Light Tunnel (Section 1 ONLY for 16mm lens!) -->
+  <!-- Film strip vertical bar -->
+  <rect x="748" y="280" width="12" height="160" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+  <text x="754" y="268" text-anchor="middle" fill="#b45309" font-size="11.5" font-weight="800">8mm Film</text>
+  <!-- Gate pedestal + Tunnel Section 1 -->
+  <rect x="766" y="268" width="96" height="340" rx="3" fill="#0f172a" stroke="#334155" stroke-width="2.5"/>
+  <!-- Window opening through tunnel at optical axis y=344 -->
+  <rect x="766" y="302" width="96" height="84" fill="#334155" stroke="#64748b" stroke-width="2"/>
+  <text x="814" y="340" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">Tunnel</text>
+  <text x="814" y="355" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">Sec. 1 Only</text>
+  <text x="814" y="545" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">Film Gate</text>
+  <text x="814" y="560" text-anchor="middle" fill="#94a3b8" font-size="10.5">(skip Sec. 2 &amp; 3)</text>
+
+  <!-- Optical axis dashed line across Side View -->
+  <line x1="734" y1="344" x2="1205" y2="344" stroke="#38bdf8" stroke-width="2" stroke-dasharray="7,5"/>
+
+  <!-- Working distance callout (~25-30 mm) -->
+  <line x1="866" y1="242" x2="942" y2="242" stroke="#2563eb" stroke-width="2" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+  <text x="904" y="220" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="800">~25–30 mm</text>
+  <text x="904" y="235" text-anchor="middle" fill="#2563eb" font-size="10.5">focus distance</text>
+
+  <!-- 16mm Lens + 10mm+5mm Extension Rings (Side Profile, centered on y=344) -->
+  <!-- Front 16mm lens barrel (x=944..1056, h=140 -> y=274..414) -->
+  <rect x="944" y="278" width="112" height="132" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+  <!-- Blue accent ring on 16mm lens -->
+  <rect x="962" y="278" width="16" height="132" fill="#0284c7"/>
+  <!-- Focus & Aperture grip bands -->
+  <rect x="988" y="278" width="24" height="132" fill="#334155"/>
+  <rect x="1024" y="278" width="18" height="132" fill="#334155"/>
+  <!-- Locking thumbscrews pointing UP -->
+  <rect x="994" y="256" width="12" height="22" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+  <rect x="1027" y="256" width="12" height="22" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+  <text x="1000" y="348" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="800">16mm Lens</text>
+
+  <!-- C-Mount Extension Rings: 10mm + 5mm + 5mm CS adapter (x=1056..1136, h=104 -> y=292..396) -->
+  <rect x="1056" y="292" width="42" height="104" rx="3" fill="#475569" stroke="#0f172a" stroke-width="2.5"/>
+  <rect x="1098" y="292" width="22" height="104" rx="2" fill="#334155" stroke="#0f172a" stroke-width="2.5"/>
+  <rect x="1120" y="292" width="20" height="104" rx="2" fill="#475569" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="1098" y="282" text-anchor="middle" fill="#334155" font-size="11" font-weight="800">10+5+5mm Rings</text>
+
+  <!-- Arducam Green PCB hanging COMPLETELY CLEAR behind the cradle (x=1140..1156, y=268..420) -->
+  <rect x="1140" y="268" width="16" height="152" rx="3" fill="#15803d" stroke="#14532d" stroke-width="2.5"/>
+  <!-- Black tripod block on the side (facing viewer, completely clear of LEGO!) -->
+  <rect x="1116" y="320" width="28" height="48" rx="4" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+  <circle cx="1130" cy="344" r="9" fill="#ca8a04"/>
+
+  <!-- Ribbon exiting straight out the side/back toward the Pi 5 -->
+  <path d="M 1156 326 Q 1218 326 1245 362 L 1285 362" fill="none" stroke="#b45309" stroke-width="14" stroke-linecap="round"/>
+  <text x="1248" y="324" text-anchor="middle" fill="#92400e" font-size="12" font-weight="800">Ribbon floats</text>
+  <text x="1248" y="340" text-anchor="middle" fill="#92400e" font-size="11">cleanly to Pi 5!</text>
+
+  <!-- Sliding LEGO U-Cradle underneath the lens + extension rings (x=974..1110) -->
+  <!-- Base Layer 1 & 2 (x=974..1110, y=488..608) -->
+  <rect x="974" y="548" width="136" height="60" rx="2" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+  <rect x="974" y="488" width="136" height="60" rx="2" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+  <!-- Side U-cradle cheek wall (x=974..1110, y=396..488 — cradling the underside of lens/rings!) -->
+  <rect x="974" y="410" width="136" height="78" rx="2" fill="#0f172a" stroke="#334155" stroke-width="2.5"/>
+  <rect x="974" y="396" width="136" height="14" rx="2" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+
+  <!-- Zip-tie band around barrel & sled -->
+  <rect x="1064" y="286" width="12" height="328" rx="4" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="8,5"/>
+
+  <text x="1042" y="522" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">Sliding U-Cradle</text>
+  <text x="1042" y="582" text-anchor="middle" fill="#cbd5e1" font-size="11">(4×4 base + 1×4 walls)</text>
+
+  <!-- Open Air Callout behind cradle -->
+  <rect x="1156" y="472" width="154" height="66" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="1233" y="494" text-anchor="middle" fill="#166534" font-size="12" font-weight="800">100% OPEN AIR</text>
+  <text x="1233" y="511" text-anchor="middle" fill="#166534" font-size="11">Zero bricks under</text>
+  <text x="1233" y="526" text-anchor="middle" fill="#166534" font-size="11">the PCB or ribbon!</text>
+
+  <!-- Slide East/West Arrow -->
+  <line x1="948" y1="678" x2="1136" y2="678" stroke="#2563eb" stroke-width="3" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+  <text x="1042" y="698" text-anchor="middle" fill="#1d4ed8" font-size="12.5" font-weight="800">Slide sled East ↔ West to frame 1 full 8mm frame</text>
+</svg>

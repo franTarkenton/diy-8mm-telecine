@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ulanzi VL49 LED &amp; Milk-Jug Diffuser Mounting Diagram</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+      overflow: hidden;
+      max-width: 1360px;
+      width: 100%;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 740" width="1360" height="740" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="ledGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#fef9c3" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="diffGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.80"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.15"/>
+    </linearGradient>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1360" height="740" fill="#f8fafc"/>
+
+  <!-- Header Banner -->
+  <rect x="0" y="0" width="1360" height="76" fill="#0f172a"/>
+  <text x="36" y="34" fill="#ffffff" font-size="22" font-weight="800">Ulanzi VL49 Backlight &amp; Milk-Jug Diffuser — LEGO Mounting Diagram</text>
+  <text x="36" y="58" fill="#cbd5e1" font-size="14">5600K CRI 95+ LED (Cols 0–3) → 32 mm Air Gap → HDPE Diffuser (Col 8) → 24 mm Defocus Gap → 1.6 mm Film Gate (Col 13)</text>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 1 (LEFT): SIDE PROFILE ALONG THE OPTICAL AXIS                   -->
+  <!-- ===================================================================== -->
+  <rect x="28" y="98" width="844" height="614" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="28" y="98" width="844" height="44" rx="14" fill="#eff6ff"/>
+  <rect x="28" y="128" width="844" height="14" fill="#eff6ff"/>
+  <text x="50" y="126" fill="#1e3a8a" font-size="16" font-weight="800">1. Side View Along Optical Axis (Looking North — Rows 13–16)</text>
+
+  <!-- Baseplate -->
+  <line x1="56" y1="620" x2="844" y2="620" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="70" y="600" width="760" height="20" rx="2" fill="#64748b" stroke="#334155" stroke-width="2"/>
+  <text x="450" y="644" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">32×32 LEGO Baseplate (Stud Columns 0 → 16, Rows 13–16)</text>
+
+  <!-- Stud column ruler labels -->
+  <text x="190" y="668" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">Cols 0–3</text>
+  <text x="190" y="684" text-anchor="middle" fill="#64748b" font-size="11">(LED Pedestal)</text>
+
+  <text x="462" y="668" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">Col 8</text>
+  <text x="462" y="684" text-anchor="middle" fill="#64748b" font-size="11">(Diffuser Stand)</text>
+
+  <text x="694" y="668" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">Cols 12–15</text>
+  <text x="694" y="684" text-anchor="middle" fill="#64748b" font-size="11">(1.6 mm Film Gate)</text>
+
+  <!-- Light beam cones (LED -> Diffuser -> Film Gate) -->
+  <polygon points="274,254 452,262 452,438 274,446" fill="url(#ledGlow)"/>
+  <polygon points="472,272 674,310 674,390 472,428" fill="url(#diffGlow)"/>
+
+  <!-- Optical Axis dashed line (y = 350 = 48.8 mm above baseplate!) -->
+  <line x1="76" y1="350" x2="832" y2="350" stroke="#0284c7" stroke-width="2" stroke-dasharray="8,5"/>
+  <text x="774" y="340" text-anchor="middle" fill="#0369a1" font-size="11.5" font-weight="800">Optical Axis</text>
+  <text x="774" y="368" text-anchor="middle" fill="#0369a1" font-size="11">(48.8 mm high)</text>
+
+  <!-- 1A. FAR-WEST LED PEDESTAL (Cols 0–3: x=106..274, 2–3 bricks tall so VL49 emitter centers on y=350!) -->
+  <!-- Base Layer 1 & 2 (always used: y=512..600) -->
+  <rect x="106" y="556" width="168" height="44" rx="2" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+  <rect x="106" y="512" width="168" height="44" rx="2" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+  <!-- Optional height-adjust Layer 3 (dashed outline note: use 2-3 bricks so VL49 center aligns with optical axis!) -->
+  <rect x="106" y="468" width="168" height="44" rx="2" fill="#334155" stroke="#0f172a" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="190" y="494" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">Adjust height (2–4 bricks)</text>
+  <text x="190" y="538" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="700">Black 2×4 Bricks (4×4)</text>
+  <text x="190" y="582" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="700">Cols 0–3, Rows 13–16</text>
+
+  <!-- Back bumper brick (optional 1x4 behind VL49 so it never slides West!) -->
+  <rect x="106" y="424" width="38" height="44" rx="2" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+  <text x="86" y="450" text-anchor="end" fill="#475569" font-size="10.5" font-weight="700">Back</text>
+  <text x="86" y="463" text-anchor="end" fill="#475569" font-size="10.5" font-weight="700">stop</text>
+
+  <!-- ULANZI VL49 LED VIDEO LIGHT (sitting on top of pedestal at y=468, centered on y=350!) -->
+  <!-- Cold shoe foot (y=446..468) -->
+  <rect x="180" y="446" width="56" height="22" rx="3" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+  <!-- Main black VL49 housing (x=154..264, y=250..446) -->
+  <rect x="154" y="250" width="110" height="196" rx="14" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+  <!-- Glowing front diffuser face of VL49 (facing East!) -->
+  <rect x="254" y="264" width="18" height="168" rx="4" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+  <text x="204" y="338" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="800">Ulanzi</text>
+  <text x="204" y="357" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="800">VL49</text>
+  <text x="204" y="378" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="700">5600K · 50%</text>
+
+  <!-- Rubber band / poster putty hold-down callout -->
+  <path d="M 152 350 L 152 598 L 270 598 L 270 468" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="8,5"/>
+
+  <!-- USB-C cable going out the left/back of VL49 to separate 5V wall charger -->
+  <path d="M 154 396 C 110 396 90 364 56 364" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+  <rect x="136" y="388" width="18" height="16" rx="3" fill="#475569"/>
+  <rect x="44" y="294" width="102" height="58" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="95" y="313" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">USB-C Power</text>
+  <text x="95" y="328" text-anchor="middle" fill="#475569" font-size="10">Separate 5V</text>
+  <text x="95" y="341" text-anchor="middle" fill="#475569" font-size="10">wall charger</text>
+
+  <!-- 1B. DIFFUSER STAND (Col 8: x=442..482, 4 black 1x4 bricks tall -> y=424..600) -->
+  <rect x="442" y="556" width="40" height="44" rx="2" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+  <rect x="442" y="512" width="40" height="44" rx="2" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+  <rect x="442" y="468" width="40" height="44" rx="2" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+  <rect x="442" y="424" width="40" height="44" rx="2" fill="#0f172a" stroke="#334155" stroke-width="2.5"/>
+  <!-- Top 1x4 clamping plate (pinching the bottom of the milk-jug plastic!) -->
+  <rect x="442" y="408" width="40" height="16" rx="2" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+
+  <!-- White Translucent Milk-Jug HDPE Diffuser Square (~35 x 25 mm, standing upright from y=266..424!) -->
+  <rect x="456" y="266" width="12" height="158" rx="2" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+  <text x="462" y="220" text-anchor="middle" fill="#0369a1" font-size="13" font-weight="800">Milk-Jug HDPE Diffuser</text>
+  <text x="462" y="237" text-anchor="middle" fill="#475569" font-size="11.5">(cut ~35 × 25 mm flat square)</text>
+  <line x1="462" y1="244" x2="462" y2="264" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- 1C. FILM GATE (Cols 12–15: x=630..758) -->
+  <rect x="630" y="424" width="128" height="176" rx="2" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+  <!-- Upper gate roof & pillars -->
+  <rect x="630" y="274" width="128" height="24" rx="2" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <rect x="630" y="298" width="128" height="126" fill="#334155" opacity="0.25" stroke="#475569" stroke-width="2"/>
+  <!-- 8mm Film standing vertically inside 1.6mm slot at col 13 (x=676) -->
+  <rect x="676" y="302" width="10" height="118" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+  <text x="694" y="262" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">1.6 mm Film Gate</text>
+  <text x="694" y="518" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">Film Gate</text>
+  <text x="694" y="535" text-anchor="middle" fill="#94a3b8" font-size="11">Pedestal</text>
+
+  <!-- Gap Dimensions: 32 mm (LED to Diffuser) & 24 mm (Diffuser to Film Gate) -->
+  <line x1="278" y1="186" x2="452" y2="186" stroke="#2563eb" stroke-width="2.5" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+  <text x="365" y="168" text-anchor="middle" fill="#1d4ed8" font-size="12.5" font-weight="800">32 mm gap (4 studs)</text>
+  <text x="365" y="182" text-anchor="middle" fill="#2563eb" font-size="10.5">Evens out LED diodes</text>
+
+  <line x1="472" y1="186" x2="672" y2="186" stroke="#15803d" stroke-width="2.5" marker-start="url(#arrow-green)" marker-end="url(#arrow-green)"/>
+  <text x="572" y="168" text-anchor="middle" fill="#166534" font-size="12.5" font-weight="800">24 mm gap (3 studs)</text>
+  <text x="572" y="182" text-anchor="middle" fill="#15803d" font-size="10.5">Completely blurs plastic grain!</text>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 2 (RIGHT): TWO EASY WAYS TO HOLD THE DIFFUSER + VL49 TIPS       -->
+  <!-- ===================================================================== -->
+  <rect x="896" y="98" width="436" height="614" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="896" y="98" width="436" height="44" rx="14" fill="#eff6ff"/>
+  <rect x="896" y="128" width="436" height="14" fill="#eff6ff"/>
+  <text x="918" y="126" fill="#1e3a8a" font-size="16" font-weight="800">2. Securing the Diffuser &amp; VL49 Light</text>
+
+  <!-- Sub-card A: Zero-Tape LEGO Brick Pinch Clamp -->
+  <rect x="920" y="164" width="388" height="234" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+  <text x="940" y="190" fill="#166534" font-size="14" font-weight="800">A. Diffuser "LEGO Pinch" (Zero Tape!)</text>
+  <text x="940" y="210" fill="#15803d" font-size="12">Fold a 6 mm lip at the bottom of your milk-jug</text>
+  <text x="940" y="226" fill="#15803d" font-size="12">square and snap a 1×4 plate right on top of it:</text>
+
+  <!-- Close-up illustration of the LEGO pinch clamp -->
+  <!-- Bottom 1x4 black brick -->
+  <rect x="1038" y="330" width="148" height="46" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="1112" y="358" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="700">Top 1×4 Brick (Col 8)</text>
+  <!-- Milk-jug L-fold plastic sheet -->
+  <path d="M 1068 242 L 1068 326 L 1168 326" fill="none" stroke="#0284c7" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 1068 242 L 1068 326 L 1168 326" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Top 1x4 clamping plate/tile -->
+  <rect x="1076" y="302" width="110" height="20" rx="2" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+  <text x="1131" y="316" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700">1×4 Plate/Tile</text>
+  <!-- Labels -->
+  <text x="1056" y="276" text-anchor="end" fill="#0369a1" font-size="11.5" font-weight="800">Milk-jug</text>
+  <text x="1056" y="291" text-anchor="end" fill="#0369a1" font-size="11.5" font-weight="800">square</text>
+  <text x="1202" y="318" fill="#166534" font-size="11" font-weight="700">Pinched</text>
+  <text x="1202" y="332" fill="#166534" font-size="11" font-weight="700">tight!</text>
+  <text x="940" y="391" fill="#475569" font-size="11" font-style="italic">(Or simply stick a small strip of clear tape to the top 1×4 brick!)</text>
+
+  <!-- Sub-card B: Securing & Aiming the Ulanzi VL49 -->
+  <rect x="920" y="418" width="388" height="270" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="2"/>
+  <text x="940" y="446" fill="#92400e" font-size="14" font-weight="800">B. Positioning &amp; Settings for Ulanzi VL49</text>
+
+  <text x="940" y="476" fill="#0f172a" font-size="12.5" font-weight="800">1. Match the 48.8 mm center height:</text>
+  <text x="956" y="495" fill="#334155" font-size="12">The VL49 is ~66 mm tall—so 2 to 3 bricks high</text>
+  <text x="956" y="512" fill="#334155" font-size="12">(instead of 4) puts the brightest center of the</text>
+  <text x="956" y="529" fill="#334155" font-size="12">LED panel dead-center on the 8mm film window!</text>
+
+  <text x="940" y="560" fill="#0f172a" font-size="12.5" font-weight="800">2. Keep it from sliding:</text>
+  <text x="956" y="579" fill="#334155" font-size="12">Snap a black 1×4 brick behind the VL49 as a</text>
+  <text x="956" y="596" fill="#334155" font-size="12">backstop, and loop a rubber band (or add a</text>
+  <text x="956" y="613" fill="#334155" font-size="12">dot of poster putty / tape) underneath.</text>
+
+  <text x="940" y="644" fill="#0f172a" font-size="12.5" font-weight="800">3. Recommended light settings:</text>
+  <text x="956" y="663" fill="#334155" font-size="12">• Color temp: 5600K (daylight white)</text>
+  <text x="956" y="680" fill="#334155" font-size="12">• Brightness: ~40–60% on USB-C wall power</text>
+</svg>
+
+  </div>
+</body>
+</html>

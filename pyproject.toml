@@ -1,0 +1,13 @@
+[project]
+name = "diy-8mm-telecine"
+version = "0.1.0"
+description = "DIY Technic Standard 8mm Telecine Film Scanner"
+requires-python = ">=3.11"
+dependencies = [
+    "gpiozero>=2.0.1.post3",
+    "numpy>=2.4.6",
+    "opencv-python>=5.1.0.95",
+]
+
+[tool.uv]
+python-preference = "system"
