@@ -86,10 +86,10 @@ class ScannerConfig:
     max_aspect: float = 2.8
 
     # Motion state-machine parameters (in full-steps; 24:1 worm + 30.4mm capstan ≈ 1960 steps/frame)
-    coarse_steps: int = 120
+    coarse_steps: int = 250
     fine_steps: int = 10
-    fine_zone_px: float = 25.0
-    clear_zone_px: float = 35.0  # Visual clear distance (> fine_zone_px) so capstan slip never double-captures
+    fine_zone_px: float = 30.0
+    clear_zone_px: float = 38.0  # Visual clear distance (> fine_zone_px) so capstan slip never double-captures
     max_steps_per_frame: int = 25000
     max_frames: int = 0  # 0 = run until end-of-reel or Ctrl+C
 
@@ -536,20 +536,18 @@ class TelecineScanner:
                 )
                 return False
 
-            # Choose step size: fine stepping when close to target_y, coarse otherwise.
-            # signed_err < 0 means the hole hasn't reached target_y yet; > 0 means it slightly overshot.
-            signed_err = -det.error_y if self.config.travel_up else det.error_y
-            if det.found and abs(signed_err) <= self.config.fine_zone_px:
-                step_delta = (
-                    self.config.fine_steps
-                    if signed_err < 0
-                    else -self.config.fine_steps
-                )
+            # Strictly forward-only 3-speed approach (never backs up, zero worm-gear backlash,
+            # and works identically whether sprocket holes travel upward or downward on screen).
+            dist_px = abs(det.error_y)
+            if det.found and dist_px <= self.config.fine_zone_px:
+                step_delta = self.config.fine_steps
+            elif det.found and dist_px <= self.config.fine_zone_px * 2.0:
+                step_delta = max(self.config.fine_steps, self.config.coarse_steps // 4)
             else:
                 step_delta = self.config.coarse_steps
 
             self.stepper.step(step_delta)
-            steps_taken += abs(step_delta)
+            steps_taken += step_delta
 
         return False
 
@@ -718,16 +716,16 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Maximum sprocket contour area in px^2 (default: 18000).",
     )
     parser.add_argument(
-        "--coarse-steps", type=int, default=120,
-        help="Full-steps per coarse alignment move (default: 120).",
+        "--coarse-steps", type=int, default=250,
+        help="Full-steps per coarse alignment move (default: 250).",
     )
     parser.add_argument(
         "--fine-steps", type=int, default=10,
         help="Full-steps per fine alignment nudge (default: 10).",
     )
     parser.add_argument(
-        "--clear-zone-px", type=float, default=35.0,
-        help="Pixels the captured sprocket hole must visually move past target_y before hunting the next frame (default: 35.0).",
+        "--clear-zone-px", type=float, default=38.0,
+        help="Pixels the captured sprocket hole must visually move past target_y before hunting the next frame (default: 38.0).",
     )
     parser.add_argument(
         "--max-steps-per-frame", type=int, default=25000,
