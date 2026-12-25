@@ -70,8 +70,9 @@ class ScannerConfig:
 
     output_dir: Path = Path("./captures")
     gpio_pins: tuple[int, int, int, int] = (17, 27, 22, 23)
-    step_delay_s: float = 0.002
+    step_delay_s: float = 0.0025
     reverse_direction: bool = False
+    travel_up: bool = False
     release_coils_on_capture: bool = True
     settle_delay_s: float = 0.35
 
@@ -88,12 +89,12 @@ class ScannerConfig:
     min_aspect: float = 0.35
     max_aspect: float = 2.8
 
-    # Motion state-machine parameters (in half-steps)
-    coarse_steps: int = 8
-    fine_steps: int = 1
-    fine_zone_px: float = 20.0
-    advance_past_steps: int = 45
-    max_steps_per_frame: int = 1200
+    # Motion state-machine parameters (in half-steps; 24:1 worm + 30.4mm capstan ≈ 3920 steps/frame)
+    coarse_steps: int = 200
+    fine_steps: int = 20
+    fine_zone_px: float = 25.0
+    advance_past_steps: int = 1600
+    max_steps_per_frame: int = 8000
     max_frames: int = 0  # 0 = run until end-of-reel or Ctrl+C
 
     # Locked manual camera settings (5600K high-CRI LED backlight)
@@ -418,8 +419,8 @@ class MockCamera:
             raise RuntimeError("OpenCV (cv2) and numpy are required even in --dry-run mode.")
         self.config = config
         self._stepper = stepper
-        # Simulate one Standard 8mm frame pitch every 160 half-steps
-        self._steps_per_frame = 160
+        # Simulate one Standard 8mm frame pitch (~3920 half-steps on 24:1 worm + 30.4mm capstan)
+        self._steps_per_frame = 3920
 
     def start(self) -> None:
         LOGGER.info("MockCamera started (dry-run mode, pitch=%d steps/frame)", self._steps_per_frame)
@@ -540,11 +541,12 @@ class TelecineScanner:
                 return False
 
             # Choose step size: fine stepping when close to target_y, coarse otherwise.
-            # If the hole has already passed target_y slightly, step backward by 1 fine step.
-            if det.found and abs(det.error_y) <= self.config.fine_zone_px:
+            # signed_err < 0 means the hole hasn't reached target_y yet; > 0 means it slightly overshot.
+            signed_err = -det.error_y if self.config.travel_up else det.error_y
+            if det.found and abs(signed_err) <= self.config.fine_zone_px:
                 step_delta = (
                     self.config.fine_steps
-                    if det.error_y < 0
+                    if signed_err < 0
                     else -self.config.fine_steps
                 )
             else:
@@ -641,8 +643,12 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Reverse stepper motor direction.",
     )
     parser.add_argument(
-        "--step-delay", type=float, default=0.002,
-        help="Delay in seconds between half-steps (default: 0.002).",
+        "--travel-up", action="store_true",
+        help="Set if forward film travel moves sprocket holes UPWARD (decreasing Y) on screen.",
+    )
+    parser.add_argument(
+        "--step-delay", type=float, default=0.0025,
+        help="Delay in seconds between half-steps (default: 0.0025).",
     )
     parser.add_argument(
         "--settle-delay", type=float, default=0.35,
@@ -673,8 +679,20 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Maximum sprocket contour area in px^2 (default: 18000).",
     )
     parser.add_argument(
-        "--advance-past-steps", type=int, default=45,
-        help="Half-steps to advance after capture to clear current sprocket hole (default: 45).",
+        "--coarse-steps", type=int, default=200,
+        help="Half-steps per coarse alignment move (default: 200).",
+    )
+    parser.add_argument(
+        "--fine-steps", type=int, default=20,
+        help="Half-steps per fine alignment nudge (default: 20).",
+    )
+    parser.add_argument(
+        "--advance-past-steps", type=int, default=1600,
+        help="Half-steps to advance after capture to clear current sprocket hole (default: 1600).",
+    )
+    parser.add_argument(
+        "--max-steps-per-frame", type=int, default=8000,
+        help="Maximum half-steps to search before assuming end-of-reel (default: 8000).",
     )
     parser.add_argument(
         "--max-frames", type=int, default=0,
@@ -737,6 +755,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         gpio_pins=(pins[0], pins[1], pins[2], pins[3]),
         step_delay_s=args.step_delay,
         reverse_direction=args.reverse,
+        travel_up=args.travel_up,
         settle_delay_s=args.settle_delay,
         roi=(roi[0], roi[1], roi[2], roi[3]),
         target_y=args.target_y,
@@ -744,7 +763,10 @@ def main(argv: Optional[list[str]] = None) -> int:
         threshold=args.threshold,
         min_area=args.min_area,
         max_area=args.max_area,
+        coarse_steps=args.coarse_steps,
+        fine_steps=args.fine_steps,
         advance_past_steps=args.advance_past_steps,
+        max_steps_per_frame=args.max_steps_per_frame,
         max_frames=args.max_frames,
         exposure_us=args.exposure_us,
         analogue_gain=args.gain,
