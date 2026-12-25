@@ -51,15 +51,11 @@ except ImportError:  # pragma: no cover - not present off-Pi
 
 LOGGER = logging.getLogger("telecine.scanner")
 
-# 8-phase half-step sequence for 28BYJ-48 (~4096 half-steps per revolution)
-HALF_STEP_SEQUENCE: tuple[tuple[int, int, int, int], ...] = (
-    (1, 0, 0, 0),
+# 4-phase 2-coil full-step sequence for 28BYJ-48 (~2048 steps/rev; higher torque & 2x faster)
+FULL_STEP_SEQUENCE: tuple[tuple[int, int, int, int], ...] = (
     (1, 1, 0, 0),
-    (0, 1, 0, 0),
     (0, 1, 1, 0),
-    (0, 0, 1, 0),
     (0, 0, 1, 1),
-    (0, 0, 0, 1),
     (1, 0, 0, 1),
 )
 
@@ -70,7 +66,7 @@ class ScannerConfig:
 
     output_dir: Path = Path("./captures")
     gpio_pins: tuple[int, int, int, int] = (17, 27, 22, 23)
-    step_delay_s: float = 0.0025
+    step_delay_s: float = 0.002
     reverse_direction: bool = False
     travel_up: bool = False
     release_coils_on_capture: bool = True
@@ -89,12 +85,12 @@ class ScannerConfig:
     min_aspect: float = 0.35
     max_aspect: float = 2.8
 
-    # Motion state-machine parameters (in half-steps; 24:1 worm + 30.4mm capstan ≈ 3920 steps/frame)
-    coarse_steps: int = 200
-    fine_steps: int = 20
+    # Motion state-machine parameters (in full-steps; 24:1 worm + 30.4mm capstan ≈ 1960 steps/frame)
+    coarse_steps: int = 120
+    fine_steps: int = 10
     fine_zone_px: float = 25.0
-    advance_past_steps: int = 1600
-    max_steps_per_frame: int = 8000
+    clear_zone_px: float = 35.0  # Visual clear distance (> fine_zone_px) so capstan slip never double-captures
+    max_steps_per_frame: int = 25000
     max_frames: int = 0  # 0 = run until end-of-reel or Ctrl+C
 
     # Locked manual camera settings (5600K high-CRI LED backlight)
@@ -119,7 +115,7 @@ class StepperDriver(Protocol):
 
 
 class ULN2003Stepper:
-    """Half-step 28BYJ-48 driver using gpiozero (Pi 4 & Pi 5 compatible)."""
+    """2-phase full-step 28BYJ-48 driver using gpiozero (Pi 4 & Pi 5 compatible)."""
 
     def __init__(
         self,
@@ -146,8 +142,8 @@ class ULN2003Stepper:
             direction = -direction
 
         for _ in range(abs(steps)):
-            self._phase_index = (self._phase_index + direction) % len(HALF_STEP_SEQUENCE)
-            pattern = HALF_STEP_SEQUENCE[self._phase_index]
+            self._phase_index = (self._phase_index + direction) % len(FULL_STEP_SEQUENCE)
+            pattern = FULL_STEP_SEQUENCE[self._phase_index]
             for device, value in zip(self._pins, pattern):
                 device.value = value
             self.total_steps += 1 if steps > 0 else -1
@@ -419,8 +415,8 @@ class MockCamera:
             raise RuntimeError("OpenCV (cv2) and numpy are required even in --dry-run mode.")
         self.config = config
         self._stepper = stepper
-        # Simulate one Standard 8mm frame pitch (~3920 half-steps on 24:1 worm + 30.4mm capstan)
-        self._steps_per_frame = 3920
+        # Simulate one Standard 8mm frame pitch (~1960 full-steps on 24:1 worm + 30.4mm capstan)
+        self._steps_per_frame = 1960
 
     def start(self) -> None:
         LOGGER.info("MockCamera started (dry-run mode, pitch=%d steps/frame)", self._steps_per_frame)
@@ -557,6 +553,47 @@ class TelecineScanner:
 
         return False
 
+    def _advance_past_current_hole(self) -> bool:
+        """Keep stepping forward until the just-captured sprocket hole visually clears target_y.
+
+        Using optical feedback instead of a blind fixed step count guarantees we never
+        double-capture the same frame even if the rubber capstan slips occasionally.
+        """
+        steps_taken = 0
+        while not self._stop_requested:
+            self.stepper.step(self.config.coarse_steps)
+            steps_taken += self.config.coarse_steps
+
+            frame = self.camera.get_preview_frame()
+            det = self.detector.detect(frame)
+
+            if self.config.show_debug_window:
+                vis = self.detector.draw_overlay(
+                    frame, det, status_text=self.camera.get_status_text()
+                )
+                cv2.imshow("8mm Telecine Live", vis)
+                if (cv2.waitKey(1) & 0xFF) == ord("q"):
+                    self.request_stop()
+                    return False
+
+            if not det.found or abs(det.error_y) >= self.config.clear_zone_px:
+                LOGGER.debug(
+                    "Cleared current sprocket hole after %d steps (found=%s, error_y=%+.1fpx)",
+                    steps_taken,
+                    det.found,
+                    det.error_y,
+                )
+                return True
+
+            if steps_taken >= self.config.max_steps_per_frame:
+                LOGGER.warning(
+                    "Film did not clear sprocket hole after %d steps; check capstan traction or end of reel.",
+                    self.config.max_steps_per_frame,
+                )
+                return False
+
+        return False
+
     def run_scan(self) -> int:
         """Execute automated frame-by-frame scanning loop. Returns frames captured."""
         self.config.output_dir.mkdir(parents=True, exist_ok=True)
@@ -590,8 +627,10 @@ class TelecineScanner:
                 self.camera.capture_dng(dng_path, jpg_path=jpg_path)
                 LOGGER.info("Captured frame %06d -> %s", captured, dng_path)
 
-                # Advance past the current sprocket hole so we don't re-trigger on it
-                self.stepper.step(self.config.advance_past_steps)
+                # Visually confirm the old sprocket hole moves clear before hunting the next frame
+                if self.config.max_frames == 0 or captured < self.config.max_frames:
+                    if not self._advance_past_current_hole():
+                        break
         finally:
             if self.config.show_debug_window:
                 cv2.destroyAllWindows()
@@ -647,8 +686,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Set if forward film travel moves sprocket holes UPWARD (decreasing Y) on screen.",
     )
     parser.add_argument(
-        "--step-delay", type=float, default=0.0025,
-        help="Delay in seconds between half-steps (default: 0.0025).",
+        "--step-delay", type=float, default=0.002,
+        help="Delay in seconds between full-steps (default: 0.002).",
     )
     parser.add_argument(
         "--settle-delay", type=float, default=0.35,
@@ -679,20 +718,20 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Maximum sprocket contour area in px^2 (default: 18000).",
     )
     parser.add_argument(
-        "--coarse-steps", type=int, default=200,
-        help="Half-steps per coarse alignment move (default: 200).",
+        "--coarse-steps", type=int, default=120,
+        help="Full-steps per coarse alignment move (default: 120).",
     )
     parser.add_argument(
-        "--fine-steps", type=int, default=20,
-        help="Half-steps per fine alignment nudge (default: 20).",
+        "--fine-steps", type=int, default=10,
+        help="Full-steps per fine alignment nudge (default: 10).",
     )
     parser.add_argument(
-        "--advance-past-steps", type=int, default=1600,
-        help="Half-steps to advance after capture to clear current sprocket hole (default: 1600).",
+        "--clear-zone-px", type=float, default=35.0,
+        help="Pixels the captured sprocket hole must visually move past target_y before hunting the next frame (default: 35.0).",
     )
     parser.add_argument(
-        "--max-steps-per-frame", type=int, default=8000,
-        help="Maximum half-steps to search before assuming end-of-reel (default: 8000).",
+        "--max-steps-per-frame", type=int, default=25000,
+        help="Maximum full-steps to search before assuming end-of-reel (default: 25000).",
     )
     parser.add_argument(
         "--max-frames", type=int, default=0,
@@ -765,7 +804,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         max_area=args.max_area,
         coarse_steps=args.coarse_steps,
         fine_steps=args.fine_steps,
-        advance_past_steps=args.advance_past_steps,
+        clear_zone_px=args.clear_zone_px,
         max_steps_per_frame=args.max_steps_per_frame,
         max_frames=args.max_frames,
         exposure_us=args.exposure_us,
